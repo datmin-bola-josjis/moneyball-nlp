@@ -83,3 +83,30 @@ def test_comment_inherits_best_sentence_confidence():
     out = score_links(df, OWNERS).set_index("text_id")
     assert out.loc["c1", "link_confidence"] == out.loc["c1_s0", "link_confidence"]
     assert out.loc["c1_s1", "link_confidence"] < out.loc["c1_s0", "link_confidence"]
+
+
+def test_filter_corpus_strips_urls_and_blocks_negative_collisions():
+    from src.link.resolve import filter_corpus, strip_urls
+    from src.scrape.aliases import AliasIndex
+    from src.scrape.players import Player
+
+    assert strip_urls("Great game https://example.com/a today") == "Great game today"
+    players = [
+        Player(player_id="fotmob_1174296", name="André", club="Wolverhampton Wanderers", aliases=("André", "Andre")),
+        Player(player_id="fotmob_1053838", name="Morato", club="Nottingham Forest", aliases=("Morato",)),
+    ]
+    index = AliasIndex.build(players)
+    cfg = {
+        "league": {"clubs": ["Wolverhampton Wanderers", "Nottingham Forest"]},
+        "retrieval": {"require_english": True, "drop_bots": True},
+        "text_sources": {"reddit": {"min_words": 5}, "youtube": {"min_words": 5}, "article": {"min_words": 5}},
+    }
+    df = pd.DataFrame([
+        {"text_id": "1", "player_id": "fotmob_1174296", "source": "reddit_arctic", "source_group": "reddit", "unit_type": "sentence", "text_clean": "Andre Silva scored a great goal for them today", "matched_alias": "Andre", "parent_text_id": None, "language": "en"},
+        {"text_id": "2", "player_id": "fotmob_1053838", "source": "article", "source_group": "article", "unit_type": "sentence", "text_clean": "Morato was very solid in midfield yesterday", "matched_alias": "Morato", "parent_text_id": None, "language": "en"},
+        {"text_id": "3", "player_id": "fotmob_1053838", "source": "article", "source_group": "article", "unit_type": "sentence", "text_clean": "Morato was very solid for Nottingham Forest yesterday", "matched_alias": "Morato", "parent_text_id": None, "language": "en"},
+    ])
+    out, stats = filter_corpus(df, index, cfg)
+    assert list(out["text_id"]) == ["3"]
+    assert stats["dropped_negative_collision"] == 1
+    assert stats["dropped_article_context"] == 1
