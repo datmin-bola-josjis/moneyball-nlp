@@ -1,6 +1,6 @@
 # Tabel Cleaning YouTube (Tahap B)
 
-Run: `full-20261113-150050`. Angka diambil dari `summary.json` run itu, dihitung oleh
+Run: `full-20261120-063332`. Angka diambil dari `summary.json` run itu, dihitung oleh
 `src/scrape/cleaning.py` dari penghitung yang ada di
 `src/scrape/youtube.py::records_from_comment` — bukan ditulis manual.
 
@@ -18,7 +18,7 @@ Run: `full-20261113-150050`. Angka diambil dari `summary.json` run itu, dihitung
 | **Diperiksa** | **36657** | 100% | pasangan (pemain, komentar) |
 | **Lolos menjadi komentar** | **951** | 2,6% | |
 
-Kalimat yang lolos: **1010**.
+Kalimat yang lolos: **1034**.
 
 ## Kalimat
 
@@ -28,6 +28,15 @@ tidak membatalkan komentarnya.
 | Filter | Dibuang | Alasan |
 |---|---|---|
 | Nama tidak teratasi | 957 | aturan 17 / `AliasIndex` |
+
+## Transkrip
+
+| Filter | Dibuang | Alasan |
+|---|---|---|
+| Transkrip terlalu pendek | 1 | kurang dari `min_words` kata (config) |
+| Transkrip bukan bahasa Inggris | 2 | deteksi bahasa |
+| Kalimat transkrip terlalu pendek | 4188 | kurang dari `min_words` kata (config) |
+| Nama di transkrip tidak teratasi | 8210 | aturan 17 / `AliasIndex` |
 
 ## Sebaran kanal
 
