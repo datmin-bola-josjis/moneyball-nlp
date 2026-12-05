@@ -26,7 +26,7 @@ Skrip `src/link/resolve.py` (`make link`) membersihkan URL, menjaga filter bahas
 
 - **Entity linking (100 kalimat manual):** presisi **98.0%** (98/100, 95% CI 93.0%–99.4%, target ≥ 85% tercapai).
 - **Sentimen VADER (98 kalimat valid):** akurasi **52.0%** (51/98, 95% CI 42.3%–61.7%, macro-F1 `0.497`, di bawah target ≥ 75%).
-- **Aspek (kamus kata kunci):** presisi **52.4%**, recall **28.2%**; kesepakatan sentimen antar-anotator Cohen's κ = **0.61**.
+- **Aspek (kamus kata kunci):** presisi **52.4%**, recall **28.2%**; kesepakatan sentimen antar-anotator Cohen's κ = **0.61** (κ membahas pemain = **0.00** akibat *kappa paradox* pada prevalensi `y` ~98%, di mana $p_e \approx 1$).
 - **Metrik bukti utama:** dari **4** kandidat awal sinyal teks + harga (`bukti cukup`), **1** berstatus `<NA>` (*tidak ada rating*) dan **1/3 (33.3%)** kandidat tervalidasi berada di atas median rating posisi.
 
 ## 6. Hasil Utama dan Kasus Kontras
