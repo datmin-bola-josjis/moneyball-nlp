@@ -24,14 +24,14 @@ Yang sudah jalan (semua ini ada di `main`):
 |---|---|
 | Populasi + sampel terkunci (A) | 340 pemain, 20 klub; `data/processed/text_sample.parquet` 70 pemain |
 | Metrik numerik + z-score rating | 340 baris, 288 pemain punya z-score |
-| Test suite | `make check` → 402 passed di working tree ini; 378 passed bila hanya file test berstatus tracked yang dijalankan (`pytest $(git ls-files tests/)`); satu test bersyarat memerlukan `data/raw/fotmob/mins_played.json` |
+| Test suite | `make check` → **461 passed** pada `feat/unify-stage-c-f-and-audit-fixes` (semua tahap A–F + eval); satu test bersyarat memerlukan `data/raw/fotmob/mins_played.json` |
 | Validasi config | `make config` → 12 sections, 20 clubs, source=fotmob |
 | Reddit retrieval (3 provider) | kode + test ada; full run 70 pemain selesai via Arctic Shift |
 | YouTube retrieval (komentar) | `make scrape-youtube` + `make cleaning` ada; full run 951 komentar sudah jalan |
 | Cross-source dedupe (Tahap C) | `make dedupe` (`src/link/dedupe.py`) ada |
 | Batas kolom numerik | `check_numeric_cap()` di `src/validate_config.py` + test batas & negatif |
 
-Yang belum ada di repo: `src/link/resolve.py` (entity linking), `src/nlp/analyze.py`, `src/score/rank.py`, dan `src/viz/report.py`; `src/score/` baru berisi metrik numerik. `output.dashboard: true` dan `output.numeric_cap` sudah ada di config, tapi belum ada kode yang membangkitkan dashboard. Transkrip YouTube (`src/scrape/youtube.py`) dan artikel (`src/scrape/article.py`) sudah ada kodenya tetapi transkrip belum pernah dijalankan penuh dan artikel masih `enabled: false` — lihat [`docs/tahap-b-youtube.md`](docs/tahap-b-youtube.md). `make pipeline` sekarang memakai `scrape-arctic` (bukan `scrape`, yang butuh kredensial Reddit) dan menyertakan `dedupe` serta `metrics`, tetapi masih berhenti di `link` karena modul Role D belum masuk repo. Perlu dicatat: `scrape-youtube` tetap memerlukan `YOUTUBE_API_KEY` di `.env` dan `population` memerlukan cache FotMob, jadi `make pipeline` **bukan** jaminan jalan dari clone bersih.
+Tahap C–F (`src/link/resolve.py`, `src/nlp/analyze.py`, `src/score/rank.py`, `src/viz/report.py`, `src/viz/dashboard_assets.py`, `src/eval/labeling.py`) kini sudah ada dan terhubung penuh di `make link nlp score viz` serta `make pipeline`. Evaluasi manual 136/136 kalimat di `reports/evaluasi_pemodelan.md` menunjukkan presisi entity linking **98,0%** (lolos ≥ 85%) dan akurasi sentimen VADER **52,0%** (di bawah target ≥ 75%; keputusan bertahan di VADER dicatat di `docs/decisions.md`). Lembar relevansi retrieval (`review_relevance.csv` & `review_relevance_youtube.csv`) masih **0/100**. Perlu dicatat: `scrape-youtube` tetap memerlukan `YOUTUBE_API_KEY` di `.env` dan `population` memerlukan cache FotMob, jadi `make pipeline` **bukan** jaminan jalan dari clone bersih.
 
 Rincian status per area ada di [`README.md`](README.md) bagian Development Status.
 

@@ -85,3 +85,27 @@ def test_analyze_emits_one_row_per_aspect_and_one_for_none():
     assert (out["text_id"] == "a").sum() == 2
     row_b = out[out["text_id"] == "b"].iloc[0]
     assert not row_b["is_aspect_bearing"] and pd.isna(row_b["aspect"])
+
+
+def test_analyze_respects_tier1_numeric_cap_and_preserves_text_clean():
+    from src.nlp.analyze import _count_numeric_cols
+    from src.validate_config import check_numeric_cap
+
+    frame = pd.DataFrame([
+        {
+            "text_id": "a",
+            "player_id": "p1",
+            "source": "reddit_arctic",
+            "source_group": "reddit",
+            "unit_type": "sentence",
+            "text_clean": "Great header and a big tackle",
+            "matched_alias": "Mount",
+            "engagement": 10,
+            "link_confidence": 0.8,
+        }
+    ])
+    out = analyze(frame, ASPECTS, build_analyzer())
+    assert "text_clean" in out.columns
+    assert "engagement" not in out.columns and "link_confidence" not in out.columns
+    num_cols = _count_numeric_cols(out, treat_id_as_string=True)
+    assert check_numeric_cap(num_cols, len(out.columns), 0.20) == []
