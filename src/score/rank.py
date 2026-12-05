@@ -28,6 +28,7 @@ Things this module refuses to do silently:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import logging
 from pathlib import Path
 
@@ -35,9 +36,38 @@ import numpy as np
 import pandas as pd
 
 from src.config import ROOT, load_config
+from src.validate_config import check_numeric_cap
 
 log = logging.getLogger("score.rank")
 PROCESSED = ROOT / "data" / "processed"
+
+PLAYER_SUMMARY_COLUMNS = [
+    "player_id",
+    "name_canonical",
+    "club",
+    "position_group",
+    "season",
+    "price_quartile",
+    "evidence_level",
+    "dominant_sentiment",
+    "top_aspects",
+    "rating_above_median",
+    "undervalued_flag",
+    "hidden_gem_flag",
+    "overhyped_flag",
+    "n_texts",
+    "text_quality_score",
+    "buzz_percentile",
+    "market_value_eur",
+    "value_pos_percentile",
+    "rating_pos_zscore",
+]
+
+EVIDENCE_LABEL_MAP = {
+    "cukup": "bukti cukup",
+    "terbatas": "bukti terbatas",
+    "tidak cukup": "bukti tidak cukup",
+}
 
 PARAMS = {
     "aspect_boost": 1.5,  # sentence names an aspect relevant to the position
@@ -65,7 +95,11 @@ def engagement_weight(engagement: pd.Series, params: dict) -> pd.Series:
 
 
 def sentence_frame(
-    analysis: pd.DataFrame, players: pd.DataFrame, scoring_cfg: dict, params: dict
+    analysis: pd.DataFrame,
+    players: pd.DataFrame,
+    scoring_cfg: dict,
+    params: dict,
+    linked: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """One row per sentence with its weight. `players` is indexed by player_id."""
     sent = analysis.drop_duplicates("text_id").set_index("text_id").copy()
@@ -75,6 +109,13 @@ def sentence_frame(
     if sent["position_group"].isna().any():
         raise ValueError("sentences for players missing from the player table")
 
+    if linked is not None and not linked.empty:
+        link_idx = linked.drop_duplicates("text_id").set_index("text_id")
+        if "link_confidence" not in sent.columns and "link_confidence" in link_idx.columns:
+            sent["link_confidence"] = sent.index.map(link_idx["link_confidence"])
+        if "engagement" not in sent.columns and "engagement" in link_idx.columns:
+            sent["engagement"] = sent.index.map(link_idx["engagement"])
+
     weights = scoring_cfg["source_weights"]
     unknown = set(sent["source_group"]) - set(weights)
     if unknown:
@@ -82,9 +123,8 @@ def sentence_frame(
     relevance = scoring_cfg["position_relevance"]
 
     link = sent["link_confidence"].fillna(1.0) if "link_confidence" in sent else 1.0
-    sent["w_base"] = sent["source_group"].map(weights) * link * engagement_weight(
-        sent["engagement"], params
-    )
+    eng = sent["engagement"] if "engagement" in sent else pd.Series(0.0, index=sent.index)
+    sent["w_base"] = sent["source_group"].map(weights) * link * engagement_weight(eng, params)
     relevant = [
         bool(set(a) & set(relevance[g])) for a, g in zip(sent["aspects"], sent["position_group"])
     ]
@@ -174,7 +214,7 @@ def build_player_summary(
     k = float(scoring["confidence_shrinkage_k"])
     players = players.set_index("player_id", drop=False)
 
-    sent = sentence_frame(analysis, players, scoring, params)
+    sent = sentence_frame(analysis, players, scoring, params, linked=linked)
     priors = group_priors(sent)
     aspects = aspect_table(sent)
 
@@ -200,6 +240,7 @@ def build_player_summary(
             "n_eff": float(mine["w"].sum()),
             "evidence_level": evidence_level(n, scoring),
             "market_value_eur": player.get("market_value_eur"),
+            "price_quartile": player.get("price_quartile", "NA"),
         }
         if len(mine):
             sw, sws = float(mine["w"].sum()), float((mine["w"] * mine["sentiment_score"]).sum())
@@ -266,9 +307,14 @@ def _add_flags(
     full = summary["evidence_level"] == "cukup"
 
     summary["text_quality_percentile"] = percent_rank_within(summary, "text_quality_score", full)
-    summary["value_percentile"] = percent_rank_within(
-        summary, "market_value_eur", pd.Series(True, index=summary.index)
-    )
+    if metrics is not None and "value_pos_percentile" in metrics.columns:
+        m_val = metrics.set_index("player_id")["value_pos_percentile"]
+        summary["value_percentile"] = m_val.reindex(summary.index)
+    else:
+        summary["value_percentile"] = percent_rank_within(
+            summary, "market_value_eur", pd.Series(True, index=summary.index)
+        )
+    summary["value_pos_percentile"] = summary["value_percentile"]
     summary["candidate_initial"] = (
         full
         & (summary["text_quality_percentile"] >= thr["text_quality_percentile"])
@@ -276,6 +322,7 @@ def _add_flags(
     )
 
     above = _above_median(summary, metrics)
+    summary["rating_above_median"] = above.astype("boolean")
     has_rating = bool(above.notna().any())
     candidate = summary["candidate_initial"].astype("boolean")
     # Unrated players are "not validated" (NA), whether or not they are candidates.
@@ -344,9 +391,72 @@ def validation_rate(summary: pd.DataFrame) -> float | None:
     return float(cand["undervalued_flag"].astype(bool).mean())
 
 
+def _dominant_sentiment_for_players(analysis: pd.DataFrame) -> dict[str, str]:
+    if analysis.empty:
+        return {}
+    per_sent = analysis.drop_duplicates("text_id").copy()
+    if "sentiment_label" not in per_sent.columns:
+        scores = per_sent["sentiment_score"].astype(float)
+        per_sent["sentiment_label"] = np.where(
+            scores >= 0.05, "positive", np.where(scores <= -0.05, "negative", "neutral")
+        )
+    order = {"positive": 0, "neutral": 1, "negative": 2}
+    out: dict[str, str] = {}
+    for pid, grp in per_sent.groupby("player_id", sort=False):
+        counts = Counter(grp["sentiment_label"].dropna().astype(str))
+        out[str(pid)] = min(counts, key=lambda lbl: (-counts[lbl], order.get(lbl, 9))) if counts else "none"
+    return out
+
+
+def _count_numeric_cols(df: pd.DataFrame, treat_id_as_string: bool = True) -> int:
+    count = 0
+    for col in df.columns:
+        if treat_id_as_string and col in {"player_id", "fotmob_id"}:
+            continue
+        dtype = df[col].dtype
+        if pd.api.types.is_bool_dtype(dtype) or str(dtype) == "boolean":
+            continue
+        if pd.api.types.is_numeric_dtype(dtype):
+            count += 1
+    return count
+
+
+def project_tier2_summary(summary: pd.DataFrame, analysis: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Project the strict 19-column Tier-2 `player_summary` table (6 numeric = 31.6% <= 35%)."""
+    df = summary.copy()
+    dom_map = _dominant_sentiment_for_players(analysis)
+    df["dominant_sentiment"] = df["player_id"].astype(str).map(lambda pid: dom_map.get(pid, "none"))
+    df["evidence_level"] = df["evidence_level"].map(lambda v: EVIDENCE_LABEL_MAP.get(str(v), str(v)))
+    df.loc[df["evidence_level"] == "bukti tidak cukup", "text_quality_score"] = np.nan
+    if "price_quartile" not in df.columns:
+        df["price_quartile"] = "NA"
+    df["price_quartile"] = df["price_quartile"].fillna("NA").astype(str)
+    df["top_aspects"] = df["top_aspects"].fillna("general").replace("", "general").astype(str)
+    df["rating_above_median"] = df["rating_above_median"].astype("boolean")
+    for flag in ("undervalued_flag", "hidden_gem_flag", "overhyped_flag"):
+        df[flag] = df[flag].fillna(False).astype(bool)
+
+    tier2 = df[PLAYER_SUMMARY_COLUMNS].copy()
+    cap_cfg = cfg.get("output", {}).get("numeric_cap")
+    if cap_cfg:
+        num_cols = _count_numeric_cols(tier2, treat_id_as_string=cap_cfg["treat_id_as_string"])
+        issues = check_numeric_cap(
+            num_cols, len(tier2.columns), cap_cfg["tier2_max_ratio"], cap_cfg["tier2_max_numeric_cols"]
+        )
+        if issues:
+            raise SystemExit(f"Tier 2 numeric cap violated in player_summary: {issues}")
+    return tier2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Stage E: scores and candidates")
-    parser.add_argument("--metrics", help="parquet with player_id, rating_pos_zscore (from A)")
+    default_metrics = PROCESSED / "metrics_numeric.parquet"
+    parser.add_argument(
+        "--metrics",
+        default=str(default_metrics) if default_metrics.exists() else None,
+        help="parquet with player_id, rating_pos_zscore (from A)",
+    )
+    parser.add_argument("--no-metrics", action="store_true", help="skip loading metrics_numeric.parquet")
     parser.add_argument("--buzz-counts", help="CSV player_id,raw_count (matches before the quota)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)-7s %(name)s: %(message)s")
@@ -355,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis = pd.read_parquet(PROCESSED / "text_analysis.parquet")
     linked = pd.read_parquet(PROCESSED / "texts_linked.parquet")
     players = pd.read_parquet(ROOT / cfg["text_sample"]["locked_file"])
-    metrics = pd.read_parquet(args.metrics) if args.metrics else None
+    metrics = None if args.no_metrics or not args.metrics else pd.read_parquet(args.metrics)
     buzz = (
         pd.read_csv(args.buzz_counts).set_index("player_id")["raw_count"]
         if args.buzz_counts
@@ -366,7 +476,9 @@ def main(argv: list[str] | None = None) -> int:
     # Evidence first, before any score is looked at (AGENTS.md rule 16).
     log.info("evidence levels: %s", summary["evidence_level"].value_counts().to_dict())
 
-    summary.to_parquet(PROCESSED / "player_summary.parquet", index=False)
+    summary.to_parquet(PROCESSED / "player_diagnostics.parquet", index=False)
+    tier2 = project_tier2_summary(summary, analysis, cfg)
+    tier2.to_parquet(PROCESSED / "player_summary.parquet", index=False)
     table = candidate_table(summary, int(cfg["output"]["top_n_candidates"]))
     table.to_csv(PROCESSED / "candidates.csv", index=False)
     rate = validation_rate(summary)
