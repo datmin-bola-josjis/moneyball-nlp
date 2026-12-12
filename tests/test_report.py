@@ -98,3 +98,31 @@ def test_dashboard_assets_separate_comment_sentence_units_and_include_edaml_tab(
     assert "komentar · kalimat:" in DASHBOARD_JS
     assert "eda_ml_summary.json" in DASHBOARD_JS
     assert "fallback-fig" in DASHBOARD_JS
+
+
+def test_unified_crispdm_report_includes_eda_and_ml_sections() -> None:
+    summary, analysis, candidates = _sample_frames()
+    ml_comp = pd.DataFrame([
+        {
+            "model_label": "Logistic Regression (L2 + SelectKBest)",
+            "oof_macro_f1": 0.78,
+            "oof_macro_f1_ci_low": 0.65,
+            "oof_macro_f1_ci_high": 0.89,
+            "p_vs_dummy_stratified": 0.002,
+            "oof_accuracy": 0.78,
+            "overfit_gap_macro_f1": 0.11,
+        }
+    ])
+    md = render_crispdm_report(
+        summary,
+        analysis,
+        candidates,
+        CFG,
+        eda_summary={"most_informative_aspect": {"aspect": "passing", "spearman_rho": 0.507}},
+        ml_comparison=ml_comp,
+    )
+    assert "Klasifikasi Supervised" in md
+    assert "Logistic Regression (L2 + SelectKBest)" in md
+    assert "[0.650, 0.890]" in md
+    assert "membuktikan" not in md.lower()
+    assert "terbukti" not in md.lower()
