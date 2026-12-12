@@ -53,7 +53,8 @@ A player is flagged undervalued when the text quality score is at or above the 7
 | **C.** Linking | Sentence-level entity linking confidence, URL/language/min-words/collision guards, article disambiguation, and cross-source dedupe. | `src/link/` | Runs end to end (`make dedupe`, `make link`) |
 | **D.** NLP | VADER + `FOOTBALL_LEXICON` + `mask_alias` sentiment per sentence, 8-aspect keyword matching, Tier-1 cap. | `src/nlp/` | Runs end to end (`make nlp`) |
 | **E.** Scoring | Text Quality Score (position-prior shrinkage + bootstrap CI), evidence labels, `buzz_censored` guard, Tier-2 19-col `player_summary`. | `src/score/` | Runs end to end (`make metrics`, `make score`) |
-| **F.** Output | Publication figures, candidate shortlist, dynamic CRISP-DM report, and offline Demo Dashboard. | `src/viz/` | Runs end to end (`make viz`) |
+| **F.** Output | Publication figures, candidate shortlist, unified CRISP-DM report (`reports/laporan.md`), and offline 5-tab Demo Dashboard. | `src/viz/` | Runs end to end (`make viz`) |
+| **UAS.** EDA & ML | Reproducible 4-pillar EDA (`make eda`), Nested 5-Fold CV 6-model classification with `SelectKBest` & 1,000× bootstrap CI (`make classify`), offline workflow (`make uas-offline`). | `src/eda/`, `src/ml/` | Runs end to end (`make uas-offline`) |
 
 `make pipeline` chains all six stages. It uses the archive retrieval path (`scrape-arctic` for Reddit) instead of the OAuth one, and now runs `dedupe` and `metrics` before the stages that read their artifacts. It still stops at `link`, because the Stage C-F modules are not in the repository yet. Two prerequisites need external state, so this is not a clean-clone guarantee: `scrape-youtube` requires `YOUTUBE_API_KEY` in `.env`, and `population` requires cached FotMob payloads from `make fetch-players`. Per-stage targets exist so a failure is cheap to isolate.
 
@@ -87,7 +88,7 @@ make check              # config validation plus the test suite
 
 On a machine where the root filesystem is read-only, `pip install` into the user site-packages fails. Keep the virtualenv inside the repository, as above; the `Makefile` picks up `.venv/bin/python` automatically.
 
-At the time of writing this README, `make check` reports **461 passed** across all stages A–F and evaluation tests. `make config` reports `config ok: 12 sections, 20 clubs, source=fotmob`.
+At the time of writing this README, `make check` reports **477 passed** across all stages A–F, evaluation, EDA, and ML nested CV tests. `make config` reports `config ok: 14 sections, 20 clubs, source=fotmob`.
 
 One test is conditionally skipped whenever `data/raw/fotmob/mins_played.json` is absent, which is the case on a fresh clone because the file is not tracked: `tests/test_positions.py::test_mapping_covers_every_code_in_real_data`. A fresh clone therefore reports 377 passed and 1 skipped. Reproduce the current figures with `.venv/bin/python -m pytest $(git ls-files tests/)` and `.venv/bin/python -m pytest` respectively.
 

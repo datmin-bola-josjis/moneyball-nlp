@@ -24,7 +24,7 @@ Yang sudah jalan (semua ini ada di `main`):
 |---|---|
 | Populasi + sampel terkunci (A) | 340 pemain, 20 klub; `data/processed/text_sample.parquet` 70 pemain |
 | Metrik numerik + z-score rating | 340 baris, 288 pemain punya z-score |
-| Test suite | `make check` → **461 passed** pada `feat/unify-stage-c-f-and-audit-fixes` (semua tahap A–F + eval); satu test bersyarat memerlukan `data/raw/fotmob/mins_played.json` |
+| Test suite | `make check` → **477 passed** pada `feat/uas-final-polish-and-ml-upgrade` (semua tahap A–F, eval, EDA, dan ML nested CV); satu test bersyarat memerlukan `data/raw/fotmob/mins_played.json` |
 | Validasi config | `make config` → 12 sections, 20 clubs, source=fotmob |
 | Reddit retrieval (3 provider) | kode + test ada; full run 70 pemain selesai via Arctic Shift |
 | YouTube retrieval (komentar) | `make scrape-youtube` + `make cleaning` ada; full run 951 komentar sudah jalan |
