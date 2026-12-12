@@ -1,56 +1,56 @@
-player_id,name_canonical,club,position_group,evidence_level,y_true,cv_fold,pred_dummy_most_frequent,score_dummy_most_frequent,pred_dummy_stratified,score_dummy_stratified,pred_logistic_regression,score_logistic_regression,pred_linear_svm,score_linear_svm,pred_random_forest,score_random_forest,best_model,best_model_correct,best_model_outcome,n_ml_models_wrong
-fotmob_1010426,Keane Lewis-Potter,Brentford,DEF,bukti cukup,0,3,0,0.0,1,1.0,0,0.0688,0,-1.8495,0,0.214,logistic_regression,True,TN,0
-fotmob_1021586,Gabriel Martinelli,Arsenal,FWD,bukti cukup,0,4,0,0.0,1,1.0,0,0.3353,0,-0.2628,1,0.6176,logistic_regression,True,TN,1
-fotmob_1031325,Martín Zubimendi,Arsenal,MID,bukti cukup,1,1,0,0.0,1,1.0,1,0.8343,1,0.6478,1,0.7102,logistic_regression,True,TP,0
-fotmob_1047676,Yéremi Pino,Crystal Palace,MID,bukti cukup,0,2,0,0.0,1,1.0,0,0.4247,0,-0.4071,0,0.4139,logistic_regression,True,TN,0
-fotmob_1052898,Destiny Udogie,Tottenham Hotspur,DEF,bukti cukup,0,5,0,0.0,1,1.0,0,0.4299,0,-0.1177,0,0.4076,logistic_regression,True,TN,0
-fotmob_1067763,Trai Hume,Sunderland,FWD,bukti cukup,1,5,0,0.0,0,0.0,0,0.3201,0,-0.5159,0,0.3488,logistic_regression,False,FN,3
-fotmob_1098607,Jake O'Brien,Everton,DEF,bukti cukup,0,2,0,0.0,0,0.0,1,0.5613,1,0.2678,1,0.527,logistic_regression,False,FP,3
-fotmob_1125720,Robin Roefs,Sunderland,GK,bukti cukup,0,5,0,0.0,0,0.0,1,0.6001,1,0.1222,1,0.5883,logistic_regression,False,FP,3
-fotmob_1128945,Rodrigo Muniz,Fulham,FWD,bukti cukup,0,5,0,0.0,0,0.0,0,0.4891,0,-0.4464,0,0.4708,logistic_regression,True,TN,0
-fotmob_1131987,Bart Verbruggen,Brighton,GK,bukti cukup,0,3,0,0.0,0,0.0,0,0.2133,0,-0.9726,0,0.236,logistic_regression,True,TN,0
-fotmob_1137667,Piero Hincapié,Arsenal,DEF,bukti cukup,1,1,0,0.0,0,0.0,0,0.3025,0,-0.3725,0,0.4615,logistic_regression,False,FN,3
-fotmob_1152455,Florian Wirtz,Liverpool,MID,bukti cukup,1,3,0,0.0,0,0.0,1,0.7184,1,0.5168,1,0.5813,logistic_regression,True,TP,0
-fotmob_1174296,André,Wolverhampton Wanderers,MID,bukti cukup,0,2,0,0.0,0,0.0,0,0.4905,0,-0.1042,0,0.4213,logistic_regression,True,TN,0
-fotmob_1178602,Senne Lammens,Manchester United,GK,bukti cukup,1,2,0,0.0,0,0.0,1,0.5925,1,0.512,1,0.6023,logistic_regression,True,TP,0
-fotmob_1192166,Rodrigo Gomes,Wolverhampton Wanderers,FWD,bukti terbatas,0,1,0,0.0,0,0.0,0,0.4184,0,-0.1365,0,0.4531,logistic_regression,True,TN,0
-fotmob_1203665,Alejandro Garnacho,Chelsea,FWD,bukti cukup,1,5,0,0.0,0,0.0,1,0.7426,1,0.9396,1,0.5921,logistic_regression,True,TP,0
-fotmob_1210943,Jackson Tchatchoua,Wolverhampton Wanderers,MID,bukti cukup,0,3,0,0.0,0,0.0,0,0.0961,0,-1.6579,0,0.1831,logistic_regression,True,TN,0
-fotmob_1285866,Habib Diarra,Sunderland,MID,bukti cukup,0,4,0,0.0,0,0.0,0,0.2099,0,-0.5725,0,0.1472,logistic_regression,True,TN,0
-fotmob_1288111,Mathys Tel,Tottenham Hotspur,FWD,bukti cukup,0,1,0,0.0,0,0.0,0,0.2219,0,-0.5092,0,0.3602,logistic_regression,True,TN,0
-fotmob_1341387,Wilson Odobert,Tottenham Hotspur,FWD,bukti cukup,0,3,0,0.0,0,0.0,0,0.2844,0,-0.3255,0,0.2067,logistic_regression,True,TN,0
-fotmob_1354561,Diego Gómez,Brighton,FWD,bukti cukup,1,4,0,0.0,0,0.0,0,0.2261,0,-0.4964,0,0.3454,logistic_regression,False,FN,3
-fotmob_1526560,Patrick Dorgu,Manchester United,FWD,bukti cukup,1,2,0,0.0,0,0.0,1,0.5952,1,0.3928,1,0.7056,logistic_regression,True,TP,0
-fotmob_156008,Jordan Henderson,Brentford,MID,bukti terbatas,0,3,0,0.0,1,1.0,0,0.3648,0,-0.3226,0,0.4455,logistic_regression,True,TN,0
-fotmob_163604,Karl Darlow,Leeds United,GK,bukti cukup,1,3,0,0.0,0,0.0,0,0.3012,0,-0.4256,0,0.1887,logistic_regression,False,FN,3
-fotmob_184321,Callum Wilson,West Ham United,FWD,bukti terbatas,0,5,0,0.0,1,1.0,0,0.3508,0,-1.0121,0,0.4148,logistic_regression,True,TN,0
-fotmob_215168,Bernd Leno,Fulham,GK,bukti cukup,0,4,0,0.0,0,0.0,0,0.3297,0,-0.3025,0,0.4332,logistic_regression,True,TN,0
-fotmob_280484,Nick Pope,Newcastle United,GK,bukti cukup,0,3,0,0.0,1,1.0,0,0.4122,0,-0.3568,1,0.525,logistic_regression,True,TN,1
-fotmob_292462,Mohamed Salah,Liverpool,FWD,bukti cukup,1,5,0,0.0,0,0.0,1,0.721,1,0.6831,1,0.6904,logistic_regression,True,TP,0
-fotmob_416175,José Sá,Wolverhampton Wanderers,GK,bukti terbatas,0,2,0,0.0,1,1.0,0,0.4854,0,-0.0684,0,0.4271,logistic_regression,True,TN,0
-fotmob_422685,Bruno Fernandes,Manchester United,MID,bukti cukup,1,4,0,0.0,0,0.0,1,0.6141,1,0.1887,0,0.4058,logistic_regression,True,TP,1
-fotmob_538501,Guglielmo Vicario,Tottenham Hotspur,GK,bukti cukup,0,1,0,0.0,0,0.0,1,0.5186,1,0.0384,1,0.5451,logistic_regression,False,FP,3
-fotmob_562727,David Raya,Arsenal,GK,bukti cukup,1,1,0,0.0,1,1.0,1,0.8268,1,0.6289,1,0.7089,logistic_regression,True,TP,0
-fotmob_602304,Nordi Mukiele,Sunderland,DEF,bukti cukup,1,4,0,0.0,1,1.0,1,0.6869,1,0.3207,0,0.4688,logistic_regression,True,TP,1
-fotmob_618878,Gianluigi Donnarumma,Manchester City,GK,bukti cukup,1,4,0,0.0,0,0.0,1,0.6592,1,0.2615,1,0.7091,logistic_regression,True,TP,0
-fotmob_620618,Rodrigo Bentancur,Tottenham Hotspur,MID,bukti cukup,1,5,0,0.0,1,1.0,1,0.6434,1,0.5088,1,0.5034,logistic_regression,True,TP,0
-fotmob_650616,Mathias Jensen,Brentford,MID,bukti cukup,0,4,0,0.0,1,1.0,0,0.2778,0,-0.3933,0,0.1944,logistic_regression,True,TN,0
-fotmob_688273,Vitaly Janelt,Brentford,MID,bukti cukup,0,1,0,0.0,0,0.0,0,0.2054,0,-0.5524,0,0.2249,logistic_regression,True,TN,0
-fotmob_719330,Dean Henderson,Crystal Palace,GK,bukti terbatas,1,3,0,0.0,0,0.0,0,0.3067,0,-0.6289,0,0.3131,logistic_regression,False,FN,3
-fotmob_72241,Martin Dúbravka,Burnley,GK,bukti cukup,0,1,0,0.0,1,1.0,0,0.3737,0,-0.2279,0,0.4045,logistic_regression,True,TN,0
-fotmob_744494,Gabriel Gudmundsson,Leeds United,DEF,bukti cukup,0,2,0,0.0,0,0.0,1,0.5041,1,0.0042,0,0.4317,logistic_regression,False,FP,2
-fotmob_776689,Caoimhín Kelleher,Brentford,GK,bukti cukup,0,5,0,0.0,0,0.0,0,0.3232,0,-0.5734,0,0.218,logistic_regression,True,TN,0
-fotmob_789502,Morgan Gibbs-White,Nottingham Forest,MID,bukti cukup,1,4,0,0.0,0,0.0,1,0.589,1,0.1326,1,0.6671,logistic_regression,True,TP,0
-fotmob_792645,Pau Torres,Aston Villa,DEF,bukti cukup,0,2,0,0.0,1,1.0,0,0.4994,0,-0.1632,0,0.3459,logistic_regression,True,TN,0
-fotmob_818975,Eberechi Eze,Arsenal,MID,bukti cukup,1,2,0,0.0,0,0.0,1,0.6195,1,0.5477,1,0.6943,logistic_regression,True,TP,0
-fotmob_820140,Ibrahima Konaté,Liverpool,DEF,bukti cukup,1,1,0,0.0,0,0.0,1,0.8128,1,0.6354,1,0.6464,logistic_regression,True,TP,0
-fotmob_848034,Santiago Bueno,Wolverhampton Wanderers,DEF,bukti cukup,0,4,0,0.0,0,0.0,0,0.27,0,-0.4258,0,0.2264,logistic_regression,True,TN,0
-fotmob_850354,Bruno Guimarães,Newcastle United,MID,bukti terbatas,1,5,0,0.0,0,0.0,1,0.5592,1,0.5323,0,0.3173,logistic_regression,True,TP,1
-fotmob_873559,Zian Flemming,Burnley,FWD,bukti terbatas,0,1,0,0.0,0,0.0,0,0.3342,0,-0.313,0,0.4531,logistic_regression,True,TN,0
-fotmob_877401,Calvin Bassey,Fulham,DEF,bukti cukup,0,1,0,0.0,0,0.0,0,0.2419,0,-0.4697,0,0.3999,logistic_regression,True,TN,0
-fotmob_917802,Wesley Fofana,Chelsea,DEF,bukti cukup,0,5,0,0.0,0,0.0,1,0.5909,1,0.8795,0,0.4146,logistic_regression,False,FP,2
-fotmob_923312,Bryan Mbeumo,Manchester United,FWD,bukti cukup,1,3,0,0.0,0,0.0,1,0.699,1,0.1356,1,0.6847,logistic_regression,True,TP,0
-fotmob_933576,Antoine Semenyo,Manchester City,FWD,bukti cukup,1,2,0,0.0,0,0.0,1,0.6814,1,0.8744,1,0.8374,logistic_regression,True,TP,0
-fotmob_940446,Brian Brobbey,Sunderland,FWD,bukti cukup,0,4,0,0.0,0,0.0,1,0.6808,1,0.2966,1,0.7008,logistic_regression,False,FP,3
-fotmob_941213,Crysencio Summerville,West Ham United,FWD,bukti cukup,1,3,0,0.0,0,0.0,0,0.3221,0,-0.5659,0,0.3471,logistic_regression,False,FN,3
-fotmob_952322,Brenden Aaronson,Leeds United,MID,bukti cukup,0,2,0,0.0,0,0.0,1,0.5899,1,0.3095,1,0.5197,logistic_regression,False,FP,3
+player_id,name_canonical,club,position_group,evidence_level,y_true,cv_fold,pred_dummy_most_frequent,score_dummy_most_frequent,pred_dummy_stratified,score_dummy_stratified,pred_logistic_regression,score_logistic_regression,pred_logistic_regression_selected,score_logistic_regression_selected,pred_linear_svm,score_linear_svm,pred_random_forest,score_random_forest,best_model,best_model_correct,best_model_outcome,n_ml_models_wrong
+fotmob_1010426,Keane Lewis-Potter,Brentford,DEF,bukti cukup,0,3,0,0.0,1,1.0,0,0.1278,0,0.0051,0,-0.8,0,0.2664,linear_svm,True,TN,0
+fotmob_1021586,Gabriel Martinelli,Arsenal,FWD,bukti cukup,0,4,0,0.0,1,1.0,0,0.2265,0,0.163,0,-0.2748,1,0.5996,linear_svm,True,TN,1
+fotmob_1031325,Martín Zubimendi,Arsenal,MID,bukti cukup,1,1,0,0.0,1,1.0,1,0.8422,1,0.7852,1,0.6747,1,0.6768,linear_svm,True,TP,0
+fotmob_1047676,Yéremi Pino,Crystal Palace,MID,bukti cukup,0,2,0,0.0,1,1.0,0,0.4245,0,0.4242,0,-0.3952,0,0.349,linear_svm,True,TN,0
+fotmob_1052898,Destiny Udogie,Tottenham Hotspur,DEF,bukti cukup,0,5,0,0.0,1,1.0,0,0.4325,0,0.3208,0,-0.1195,0,0.4087,linear_svm,True,TN,0
+fotmob_1067763,Trai Hume,Sunderland,FWD,bukti cukup,1,5,0,0.0,0,0.0,0,0.3226,0,0.2725,0,-0.3108,0,0.3429,linear_svm,False,FN,4
+fotmob_1098607,Jake O'Brien,Everton,DEF,bukti cukup,0,2,0,0.0,0,0.0,1,0.5587,1,0.6018,1,0.2643,0,0.4958,linear_svm,False,FP,3
+fotmob_1125720,Robin Roefs,Sunderland,GK,bukti cukup,0,5,0,0.0,0,0.0,1,0.6019,1,0.5162,1,0.1585,1,0.5587,linear_svm,False,FP,4
+fotmob_1128945,Rodrigo Muniz,Fulham,FWD,bukti cukup,0,5,0,0.0,0,0.0,0,0.4858,1,0.6376,0,-0.0256,0,0.488,linear_svm,True,TN,1
+fotmob_1131987,Bart Verbruggen,Brighton,GK,bukti cukup,0,3,0,0.0,0,0.0,0,0.2874,0,0.0568,0,-0.3737,0,0.2611,linear_svm,True,TN,0
+fotmob_1137667,Piero Hincapié,Arsenal,DEF,bukti cukup,1,1,0,0.0,0,0.0,0,0.3008,0,0.2578,0,-0.3792,0,0.4933,linear_svm,False,FN,4
+fotmob_1152455,Florian Wirtz,Liverpool,MID,bukti cukup,1,3,0,0.0,0,0.0,1,0.6156,1,0.5792,1,0.2006,1,0.6335,linear_svm,True,TP,0
+fotmob_1174296,André,Wolverhampton Wanderers,MID,bukti cukup,0,2,0,0.0,0,0.0,0,0.4924,0,0.4139,0,-0.0941,0,0.3917,linear_svm,True,TN,0
+fotmob_1178602,Senne Lammens,Manchester United,GK,bukti cukup,1,2,0,0.0,0,0.0,1,0.5885,1,0.7023,1,0.4916,1,0.5727,linear_svm,True,TP,0
+fotmob_1192166,Rodrigo Gomes,Wolverhampton Wanderers,FWD,bukti terbatas,0,1,0,0.0,0,0.0,0,0.4107,0,0.3481,0,-0.153,0,0.451,linear_svm,True,TN,0
+fotmob_1203665,Alejandro Garnacho,Chelsea,FWD,bukti cukup,1,5,0,0.0,0,0.0,1,0.7392,1,0.7266,1,0.4313,1,0.6719,linear_svm,True,TP,0
+fotmob_1210943,Jackson Tchatchoua,Wolverhampton Wanderers,MID,bukti cukup,0,3,0,0.0,0,0.0,0,0.1628,0,0.0203,0,-0.6784,0,0.2287,linear_svm,True,TN,0
+fotmob_1285866,Habib Diarra,Sunderland,MID,bukti cukup,0,4,0,0.0,0,0.0,0,0.1512,0,0.0479,0,-0.575,0,0.1413,linear_svm,True,TN,0
+fotmob_1288111,Mathys Tel,Tottenham Hotspur,FWD,bukti cukup,0,1,0,0.0,0,0.0,0,0.2278,0,0.386,0,-0.4966,0,0.4123,linear_svm,True,TN,0
+fotmob_1341387,Wilson Odobert,Tottenham Hotspur,FWD,bukti cukup,0,3,0,0.0,0,0.0,0,0.3259,0,0.2475,0,-0.3122,0,0.2409,linear_svm,True,TN,0
+fotmob_1354561,Diego Gómez,Brighton,FWD,bukti cukup,1,4,0,0.0,0,0.0,0,0.1325,0,0.0486,0,-0.5176,0,0.2805,linear_svm,False,FN,4
+fotmob_1526560,Patrick Dorgu,Manchester United,FWD,bukti cukup,1,2,0,0.0,0,0.0,1,0.5911,1,0.767,1,0.3627,1,0.6851,linear_svm,True,TP,0
+fotmob_156008,Jordan Henderson,Brentford,MID,bukti terbatas,0,3,0,0.0,1,1.0,0,0.3917,1,0.5308,0,-0.1817,0,0.484,linear_svm,True,TN,1
+fotmob_163604,Karl Darlow,Leeds United,GK,bukti cukup,1,3,0,0.0,0,0.0,0,0.3598,0,0.1767,0,-0.2432,0,0.361,linear_svm,False,FN,4
+fotmob_184321,Callum Wilson,West Ham United,FWD,bukti terbatas,0,5,0,0.0,1,1.0,0,0.472,0,0.4629,0,-0.0411,0,0.3867,linear_svm,True,TN,0
+fotmob_215168,Bernd Leno,Fulham,GK,bukti cukup,0,4,0,0.0,0,0.0,0,0.2779,0,0.2826,0,-0.2784,0,0.3736,linear_svm,True,TN,0
+fotmob_280484,Nick Pope,Newcastle United,GK,bukti cukup,0,3,0,0.0,1,1.0,0,0.4103,0,0.1501,0,-0.1432,1,0.5222,linear_svm,True,TN,1
+fotmob_292462,Mohamed Salah,Liverpool,FWD,bukti cukup,1,5,0,0.0,0,0.0,1,0.7214,1,0.6384,1,0.3966,1,0.6579,linear_svm,True,TP,0
+fotmob_416175,José Sá,Wolverhampton Wanderers,GK,bukti terbatas,0,2,0,0.0,1,1.0,0,0.4805,0,0.3465,0,-0.0977,0,0.388,linear_svm,True,TN,0
+fotmob_422685,Bruno Fernandes,Manchester United,MID,bukti cukup,1,4,0,0.0,0,0.0,1,0.6853,1,0.5293,1,0.2308,0,0.3798,linear_svm,True,TP,1
+fotmob_538501,Guglielmo Vicario,Tottenham Hotspur,GK,bukti cukup,0,1,0,0.0,0,0.0,1,0.5285,1,0.5641,1,0.0562,1,0.501,linear_svm,False,FP,4
+fotmob_562727,David Raya,Arsenal,GK,bukti cukup,1,1,0,0.0,1,1.0,1,0.8246,1,0.796,1,0.6234,1,0.6932,linear_svm,True,TP,0
+fotmob_602304,Nordi Mukiele,Sunderland,DEF,bukti cukup,1,4,0,0.0,1,1.0,1,0.7617,1,0.784,1,0.3108,0,0.4234,linear_svm,True,TP,1
+fotmob_618878,Gianluigi Donnarumma,Manchester City,GK,bukti cukup,1,4,0,0.0,0,0.0,1,0.7134,1,0.5867,1,0.2517,1,0.683,linear_svm,True,TP,0
+fotmob_620618,Rodrigo Bentancur,Tottenham Hotspur,MID,bukti cukup,1,5,0,0.0,1,1.0,1,0.6413,1,0.5683,1,0.2386,1,0.5481,linear_svm,True,TP,0
+fotmob_650616,Mathias Jensen,Brentford,MID,bukti cukup,0,4,0,0.0,1,1.0,0,0.1915,0,0.1505,0,-0.3846,0,0.1893,linear_svm,True,TN,0
+fotmob_688273,Vitaly Janelt,Brentford,MID,bukti cukup,0,1,0,0.0,0,0.0,0,0.2032,0,0.3489,0,-0.5565,0,0.2407,linear_svm,True,TN,0
+fotmob_719330,Dean Henderson,Crystal Palace,GK,bukti terbatas,1,3,0,0.0,0,0.0,0,0.3534,0,0.058,0,-0.2483,0,0.4251,linear_svm,False,FN,4
+fotmob_72241,Martin Dúbravka,Burnley,GK,bukti cukup,0,1,0,0.0,1,1.0,0,0.3683,0,0.3518,0,-0.2413,0,0.4777,linear_svm,True,TN,0
+fotmob_744494,Gabriel Gudmundsson,Leeds United,DEF,bukti cukup,0,2,0,0.0,0,0.0,1,0.5045,0,0.4042,1,0.0088,0,0.3862,linear_svm,False,FP,2
+fotmob_776689,Caoimhín Kelleher,Brentford,GK,bukti cukup,0,5,0,0.0,0,0.0,0,0.3208,0,0.2879,0,-0.315,0,0.2979,linear_svm,True,TN,0
+fotmob_789502,Morgan Gibbs-White,Nottingham Forest,MID,bukti cukup,1,4,0,0.0,0,0.0,1,0.6387,1,0.6367,1,0.1272,1,0.6386,linear_svm,True,TP,0
+fotmob_792645,Pau Torres,Aston Villa,DEF,bukti cukup,0,2,0,0.0,1,1.0,1,0.5029,0,0.3205,0,-0.1439,0,0.3164,linear_svm,True,TN,1
+fotmob_818975,Eberechi Eze,Arsenal,MID,bukti cukup,1,2,0,0.0,0,0.0,1,0.6147,1,0.7157,1,0.5182,1,0.6785,linear_svm,True,TP,0
+fotmob_820140,Ibrahima Konaté,Liverpool,DEF,bukti cukup,1,1,0,0.0,0,0.0,1,0.8915,1,0.8349,1,0.9065,1,0.6604,linear_svm,True,TP,0
+fotmob_848034,Santiago Bueno,Wolverhampton Wanderers,DEF,bukti cukup,0,4,0,0.0,0,0.0,0,0.2232,0,0.1061,0,-0.4141,0,0.2158,linear_svm,True,TN,0
+fotmob_850354,Bruno Guimarães,Newcastle United,MID,bukti terbatas,1,5,0,0.0,0,0.0,1,0.5585,0,0.439,1,0.0851,0,0.3749,linear_svm,True,TP,2
+fotmob_873559,Zian Flemming,Burnley,FWD,bukti terbatas,0,1,0,0.0,0,0.0,0,0.3186,0,0.4175,0,-0.3434,0,0.4602,linear_svm,True,TN,0
+fotmob_877401,Calvin Bassey,Fulham,DEF,bukti cukup,0,1,0,0.0,0,0.0,0,0.2402,0,0.3296,0,-0.4758,0,0.4207,linear_svm,True,TN,0
+fotmob_917802,Wesley Fofana,Chelsea,DEF,bukti cukup,0,5,0,0.0,0,0.0,1,0.5968,0,0.3614,1,0.1642,0,0.4885,linear_svm,False,FP,2
+fotmob_923312,Bryan Mbeumo,Manchester United,FWD,bukti cukup,1,3,0,0.0,0,0.0,1,0.653,1,0.8539,1,0.2748,1,0.6573,linear_svm,True,TP,0
+fotmob_933576,Antoine Semenyo,Manchester City,FWD,bukti cukup,1,2,0,0.0,0,0.0,1,0.6836,1,0.8394,1,0.8943,1,0.8044,linear_svm,True,TP,0
+fotmob_940446,Brian Brobbey,Sunderland,FWD,bukti cukup,0,4,0,0.0,0,0.0,1,0.7496,1,0.835,1,0.2872,1,0.6536,linear_svm,False,FP,4
+fotmob_941213,Crysencio Summerville,West Ham United,FWD,bukti cukup,1,3,0,0.0,0,0.0,0,0.3654,0,0.2036,0,-0.2231,1,0.5146,linear_svm,False,FN,3
+fotmob_952322,Brenden Aaronson,Leeds United,MID,bukti cukup,0,2,0,0.0,0,0.0,1,0.5914,1,0.567,1,0.3212,1,0.5006,linear_svm,False,FP,4
