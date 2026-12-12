@@ -94,8 +94,10 @@ def test_nested_cv_shared_folds_valid_metrics_and_pipeline_isolation() -> None:
     # Every model pipeline must hold its own imputer inside sklearn.pipeline.Pipeline.
     for spec in build_model_specs(seed):
         assert "imputer" in spec["pipeline"].named_steps
-        if spec["key"] in {"logistic_regression", "linear_svm"}:
+        if spec["key"] in {"logistic_regression", "logistic_regression_selected", "linear_svm"}:
             assert "scaler" in spec["pipeline"].named_steps
+        if spec["key"] == "logistic_regression_selected":
+            assert "selector" in spec["pipeline"].named_steps
 
     res = evaluate_models_nested_cv(
         ds.X,
@@ -201,3 +203,25 @@ def test_processed_parquet_features_and_numeric_validator_guard() -> None:
         assert forbidden_validator not in ds.feature_columns
         with pytest.raises(ValueError, match="forbidden feature"):
             assert_no_forbidden_features(["all_sent_mean", forbidden_validator], ws.cfg)
+
+
+def test_bootstrap_ci_and_selectkbest_small_feature_clipping() -> None:
+    ws = load_workspace(prefer_snapshot=True)
+    ds = build_classification_dataset(ws, min_texts=10)
+    seed = int(ws.cfg["text_sample"]["random_seed"])
+    small_cols = ds.feature_sets["compact_top_aspects"][:10]
+
+    res = evaluate_models_nested_cv(
+        ds.X[small_cols],
+        ds.y,
+        seed=seed,
+        n_splits=5,
+        inner_splits=3,
+        compute_importance=False,
+    )
+    comp = res["comparison"]
+    assert "logistic_regression_selected" in set(comp["model"])
+    for row in comp.itertuples():
+        assert row.oof_macro_f1_ci_low <= row.oof_macro_f1 <= row.oof_macro_f1_ci_high
+        if not row.is_baseline:
+            assert 0.0 <= row.p_vs_dummy_stratified <= 1.0

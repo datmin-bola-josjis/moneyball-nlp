@@ -38,6 +38,7 @@ import pandas as pd
 import sklearn
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
@@ -119,7 +120,6 @@ def build_model_specs(seed: int) -> list[dict[str, Any]]:
                     (
                         "clf",
                         LogisticRegression(
-                            penalty="l2",
                             solver="liblinear",
                             max_iter=1000,
                             random_state=seed,
@@ -129,6 +129,31 @@ def build_model_specs(seed: int) -> list[dict[str, Any]]:
             ),
             "param_grid": {
                 "clf__C": [0.01, 0.05, 0.1, 0.5, 1.0],
+                "clf__class_weight": [None, "balanced"],
+            },
+        },
+        {
+            "key": "logistic_regression_selected",
+            "label": "Logistic Regression (L2 + SelectKBest)",
+            "is_baseline": False,
+            "pipeline": Pipeline(
+                [
+                    ("imputer", SimpleImputer(strategy="median")),
+                    ("scaler", StandardScaler()),
+                    ("selector", SelectKBest(f_classif)),
+                    (
+                        "clf",
+                        LogisticRegression(
+                            solver="liblinear",
+                            max_iter=1000,
+                            random_state=seed,
+                        ),
+                    ),
+                ]
+            ),
+            "param_grid": {
+                "selector__k": [8, 12, 16, 20],
+                "clf__C": [0.05, 0.1, 0.5, 1.0],
                 "clf__class_weight": [None, "balanced"],
             },
         },
@@ -259,6 +284,9 @@ def evaluate_models_nested_cv(
 
             base_pipe = sklearn.base.clone(spec["pipeline"])
             if param_grid:
+                eff_grid = dict(param_grid)
+                if "selector__k" in eff_grid:
+                    eff_grid["selector__k"] = sorted({min(int(k), X.shape[1]) for k in eff_grid["selector__k"]})
                 tr_min_class = int(y_tr.value_counts().min())
                 eff_inner = min(inner_splits, tr_min_class)
                 inner_cv = StratifiedKFold(
@@ -268,7 +296,7 @@ def evaluate_models_nested_cv(
                 )
                 search = GridSearchCV(
                     estimator=base_pipe,
-                    param_grid=param_grid,
+                    param_grid=eff_grid,
                     scoring="f1_macro",
                     cv=inner_cv,
                     n_jobs=1,
@@ -326,7 +354,13 @@ def evaluate_models_nested_cv(
             if compute_importance and not is_baseline:
                 clf = fitted.named_steps["clf"]
                 if hasattr(clf, "coef_"):
-                    linear_coefs.append(np.asarray(clf.coef_, dtype=float).ravel())
+                    raw_coef = np.asarray(clf.coef_, dtype=float).ravel()
+                    if "selector" in fitted.named_steps:
+                        full_coef = np.zeros(X.shape[1], dtype=float)
+                        full_coef[fitted.named_steps["selector"].get_support()] = raw_coef
+                        linear_coefs.append(full_coef)
+                    else:
+                        linear_coefs.append(raw_coef)
                 if hasattr(clf, "feature_importances_"):
                     rf_imps.append(np.asarray(clf.feature_importances_, dtype=float).ravel())
                 perm = permutation_importance(
@@ -470,6 +504,41 @@ def evaluate_models_nested_cv(
     comparison_df = pd.DataFrame(comparison_rows).sort_values(
         ["oof_macro_f1", "fold_macro_f1_mean"], ascending=False
     ).reset_index(drop=True)
+
+    # 1,000-iteration paired bootstrap 95% CI & one-sided p-value vs dummy_stratified
+    y_true_arr = y.to_numpy(dtype=int)
+    rng_boot = np.random.default_rng(seed + 7777)
+    n_obs = len(y_true_arr)
+    boot_idx = rng_boot.integers(0, n_obs, size=(1000, n_obs))
+    dummy_pred = oof_store.get("dummy_stratified", {}).get("pred")
+    ci_lows: list[float] = []
+    ci_highs: list[float] = []
+    p_vals: list[float] = []
+    for row in comparison_rows:
+        m_pred = oof_store[row["model"]]["pred"]
+        m_scores = np.array(
+            [f1_score(y_true_arr[idx], m_pred[idx], average="macro", zero_division=0) for idx in boot_idx],
+            dtype=float,
+        )
+        lo, hi = np.percentile(m_scores, [2.5, 97.5])
+        ci_lows.append(round(float(lo), 4))
+        ci_highs.append(round(float(hi), 4))
+        if dummy_pred is not None and row["model"] != "dummy_stratified":
+            d_scores = np.array(
+                [f1_score(y_true_arr[idx], dummy_pred[idx], average="macro", zero_division=0) for idx in boot_idx],
+                dtype=float,
+            )
+            p_vals.append(round(float(np.mean(m_scores <= d_scores)), 4))
+        else:
+            p_vals.append(float("nan"))
+
+    boot_map = {
+        row["model"]: (lo, hi, pv)
+        for row, lo, hi, pv in zip(comparison_rows, ci_lows, ci_highs, p_vals)
+    }
+    comparison_df["oof_macro_f1_ci_low"] = comparison_df["model"].map(lambda m: boot_map[m][0])
+    comparison_df["oof_macro_f1_ci_high"] = comparison_df["model"].map(lambda m: boot_map[m][1])
+    comparison_df["p_vs_dummy_stratified"] = comparison_df["model"].map(lambda m: boot_map[m][2])
     fold_df = pd.DataFrame(fold_rows)
     cm_df = pd.DataFrame(cm_rows)
     fi_df = pd.DataFrame(fi_rows)
@@ -562,7 +631,9 @@ def fit_reusable_pipelines(
     fitted_all: dict[str, Pipeline] = {}
     for key, spec in specs.items():
         pipe = sklearn.base.clone(spec["pipeline"])
-        params = chosen_params_by_model.get(key) or {}
+        params = dict(chosen_params_by_model.get(key) or {})
+        if "selector__k" in params:
+            params["selector__k"] = min(int(params["selector__k"]), dataset.X.shape[1])
         if params:
             pipe.set_params(**params)
         pipe.fit(dataset.X, dataset.y)
@@ -704,6 +775,9 @@ def build_five_track_evaluation_summary(
                 "key": best_row["model"],
                 "label": best_row["model_label"],
                 "oof_macro_f1": best_row["oof_macro_f1"],
+                "oof_macro_f1_ci_low": best_row.get("oof_macro_f1_ci_low"),
+                "oof_macro_f1_ci_high": best_row.get("oof_macro_f1_ci_high"),
+                "p_vs_dummy_stratified": best_row.get("p_vs_dummy_stratified"),
                 "oof_weighted_f1": best_row["oof_weighted_f1"],
                 "oof_accuracy": best_row["oof_accuracy"],
                 "oof_precision_pos": best_row["oof_precision_pos"],
@@ -866,6 +940,9 @@ def run_classification_pipeline(
                 "model_label",
                 "is_baseline",
                 "oof_macro_f1",
+                "oof_macro_f1_ci_low",
+                "oof_macro_f1_ci_high",
+                "p_vs_dummy_stratified",
                 "oof_weighted_f1",
                 "oof_accuracy",
                 "oof_precision_pos",
