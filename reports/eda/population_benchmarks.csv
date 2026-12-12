@@ -1,0 +1,5 @@
+position_group,pop_n_players,pop_n_rated,pop_n_unrated,pop_rating_coverage,sample_n_players,sample_n_rated,sample_n_unrated,sample_rating_coverage,rating_median,rating_median_ci_low,rating_median_ci_high,value_p40_m,value_p40_ci_low_m,value_p40_ci_high_m,sampling_rate
+GK,24,20,4,0.8333,18,15,3,0.8333,6.92,6.82,6.96,16.12,6.65,19.05,0.75
+DEF,125,95,30,0.76,18,11,7,0.6111,6.92,6.87,7.0,21.5,17.98,24.67,0.144
+MID,102,91,11,0.8922,17,17,0,1.0,6.95,6.89,7.03,25.95,20.29,32.6,0.1667
+FWD,89,82,7,0.9213,17,17,0,1.0,6.79,6.67,6.87,25.45,20.65,29.89,0.191

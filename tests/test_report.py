@@ -87,3 +87,14 @@ def test_figures_and_shortlist_write_outputs(tmp_path: Path):
     ev_path = evidence_distribution(summary, tmp_path / "ev.png", ["GK", "DEF", "MID", "FWD"])
     assert ev_path.exists()
     assert "Alpha" in shortlist_markdown(candidates)
+
+
+def test_dashboard_assets_separate_comment_sentence_units_and_include_edaml_tab():
+    from src.viz.dashboard_assets import DASHBOARD_HTML, DASHBOARD_JS
+
+    assert 'id="panel-edaml"' in DASHBOARD_HTML
+    assert "(&lt; 10 komentar)" in DASHBOARD_HTML
+    assert "text_analysis</code> 14,3%" in DASHBOARD_HTML
+    assert "komentar · kalimat:" in DASHBOARD_JS
+    assert "eda_ml_summary.json" in DASHBOARD_JS
+    assert "fallback-fig" in DASHBOARD_JS

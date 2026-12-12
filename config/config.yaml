@@ -342,3 +342,74 @@ output:
     tier2_max_numeric_cols: 6
     treat_id_as_string: true
     treat_bool_as_non_numeric: true
+eda:
+  output_dir: reports/eda
+  figures_dir: reports/figures/eda
+  processed_dir: data/processed
+  dashboard_snapshot: reports/dashboard/data.json
+  outlier_iqr_factor: 1.5
+  outlier_zscore_threshold: 2.5
+classification:
+  research_question: >-
+    Seberapa baik informasi sentimen dan aspek dari diskusi publik dapat
+    mengklasifikasikan pemain yang memiliki rating performa di atas median
+    kelompok posisinya?
+  target_column: rating_above_median
+  min_texts: 10
+  sensitivity_min_texts: 30
+  cv_splits: 5
+  inner_cv_splits: 3
+  primary_metric: macro_f1
+  exclude_text_quality_score: true
+  output_dir: reports/classification
+  figures_dir: reports/figures/classification
+  models_dir: models
+  dataset_csv: data/processed/classification_dataset.csv
+  dataset_parquet: data/processed/classification_dataset.parquet
+  forbidden_features:
+  - avg_rating
+  - rating_pos_zscore
+  - rating_pos_percentile
+  - rating_pos_rank
+  - rating_above_median
+  - market_value_eur
+  - market_value_m
+  - value_pos_percentile
+  - value_percentile
+  - price_quartile
+  - undervalued_flag
+  - hidden_gem_flag
+  - overhyped_flag
+  - candidate_initial
+  - player_id
+  - fotmob_id
+  - name_canonical
+  - name_aliases
+  - club
+  - position
+  - position_group
+  - league
+  - season
+  - nationality
+  - birth_date
+  - minutes
+  - market_value_date
+  - in_text_sample
+  - stratum
+  - text_quality_score
+  - text_quality_raw
+  - text_quality_percentile
+  - score_ci_low
+  - score_ci_high
+  - buzz_percentile
+  - buzz_censored
+  - evidence_level
+  - top_aspects
+  - matched_aspects
+  - dominant_sentiment
+  models:
+  - dummy_most_frequent
+  - dummy_stratified
+  - logistic_regression
+  - linear_svm
+  - random_forest

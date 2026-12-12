@@ -63,6 +63,10 @@ DASHBOARD_HTML = """<!doctype html>
           <span class="kbd-idx num" aria-hidden="true">4</span>
           <span>Metodologi</span>
         </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-edaml" aria-selected="false" aria-controls="panel-edaml" data-tab="edaml">
+          <span class="kbd-idx num" aria-hidden="true">5</span>
+          <span>EDA &amp; Klasifikasi</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -81,7 +85,7 @@ DASHBOARD_HTML = """<!doctype html>
       </div>
       <div class="gate-status" role="status" aria-live="polite">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Gate manusia belum dilabeli — temuan bersifat indikatif</span>
+        <span>Evaluasi NLP 136/136 selesai (VADER 52%) · Gate relevansi retrieval 0/100</span>
       </div>
     </div>
   </section>
@@ -137,16 +141,16 @@ DASHBOARD_HTML = """<!doctype html>
 
               <label class="sr-only" for="filter-evidence">Tingkat kecukupan bukti</label>
               <select id="filter-evidence">
-                <option value="ELIGIBLE">Bukti: Layak tampil (≥ 10 teks)</option>
-                <option value="bukti cukup">Bukti: Cukup (≥ 30 teks)</option>
-                <option value="bukti terbatas">Bukti: Terbatas (10–29 teks)</option>
+                <option value="ELIGIBLE">Bukti: Layak tampil (≥ 10 komentar)</option>
+                <option value="bukti cukup">Bukti: Cukup (≥ 30 komentar)</option>
+                <option value="bukti terbatas">Bukti: Terbatas (10–29 komentar)</option>
               </select>
 
               <label class="sr-only" for="sort-by">Urutkan tabel</label>
               <select id="sort-by">
                 <option value="tqs_desc">Urut: Skor Teks tertinggi</option>
                 <option value="value_asc">Urut: Harga termurah</option>
-                <option value="texts_desc">Urut: Kalimat terbanyak</option>
+                <option value="texts_desc">Urut: Komentar terbanyak</option>
                 <option value="z_desc">Urut: Rating z-score tertinggi</option>
               </select>
             </div>
@@ -168,7 +172,7 @@ DASHBOARD_HTML = """<!doctype html>
               <h2>DAFTAR PEMAIN</h2>
               <span class="screener-count num" id="visible-count">—</span>
             </div>
-            <span class="screener-rule-note">6 pemain <code>bukti tidak cukup</code> (&lt; 10 kalimat) dikeluarkan (Aturan 8)</span>
+            <span class="screener-rule-note">6 pemain <code>bukti tidak cukup</code> (&lt; 10 komentar) dikeluarkan (Aturan 8)</span>
           </div>
 
           <div id="active-filters-bar" class="active-filters-bar" aria-live="polite"></div>
@@ -265,7 +269,7 @@ DASHBOARD_HTML = """<!doctype html>
               <tr>
                 <th scope="col">Pemain &amp; Klub</th>
                 <th scope="col">Pos</th>
-                <th scope="col" class="num-col">Kalimat (Buzz)</th>
+                <th scope="col" class="num-col">Komentar (Buzz)</th>
                 <th scope="col" class="num-col">Skor Teks</th>
                 <th scope="col" class="num-col">Rating z-score</th>
                 <th scope="col">Aspek Dominan</th>
@@ -285,18 +289,27 @@ DASHBOARD_HTML = """<!doctype html>
           <ul class="audit-list">
             <li><strong>Populasi terstruktur:</strong> 340 pemain Premier League 2025/26 (menit ≥ 900) dari FotMob; sampel terkunci 70 pemain berstrata posisi × kuartil harga (<code>seed=20252026</code>).</li>
             <li><strong>Isolasi validator:</strong> <code>metrics_numeric.parquet</code> (340×32) dipisahkan sebagai validator internal Tahap A/E; statistik per-90 mentah tidak ditampilkan di halaman utama.</li>
-            <li><strong>Dual-Tier Numeric Cap:</strong> <code>texts_clean</code> 5,9%, <code>text_analysis</code> 18,2% (≤ 20%), dan <code>player_summary</code> 6/19 = 31,6% numerik (≤ 35%).</li>
-            <li><strong>Penanganan &lt;NA&gt;:</strong> 10/70 pemain sampel absen di <code>rating.json</code> FotMob dan ditandai <em>Tidak tervalidasi rating</em>.</li>
+            <li><strong>Dual-Tier Numeric Cap:</strong> <code>texts_deduped</code> 5,9%, <code>text_analysis</code> 14,3% (≤ 20%), dan <code>player_summary</code> 6/19 = 31,6% numerik (≤ 35%).</li>
+            <li><strong>Penanganan &lt;NA&gt;:</strong> 10/70 pemain sampel absen di <code>rating.json</code> FotMob dan ditandai <em>Tidak tervalidasi rating</em> (tidak diimputasi menjadi <code>False</code>).</li>
           </ul>
         </article>
         <article class="panel-card">
           <h2>KETERBATASAN &amp; STATUS GATE MANUSIA</h2>
           <ul class="audit-list">
-            <li><strong>Cakupan sampel:</strong> analisis teks mencakup 70 pemain pada satu liga (Premier League) dan satu musim (2025/26).</li>
-            <li><strong>Model NLP sederhana:</strong> VADER + kamus 8 aspek rentan terhadap sarkasme, slang sepak bola, dan negasi kompleks.</li>
+            <li><strong>Cakupan sampel:</strong> analisis teks mencakup 70 pemain (19/20 klub; Bournemouth 0 pemain) pada satu liga (Premier League) dan satu musim (2025/26).</li>
+            <li><strong>Model NLP sederhana:</strong> VADER + kamus 8 aspek mencapai akurasi sentimen 52,0% (macro-F1 0,497) dan cakupan aspek 13,6%; sarkasme dan slang masih sering salah klasifikasi.</li>
             <li><strong>Makna istilah:</strong> <em>hidden gem</em> di Premier League berarti <em>underrated</em>, bukan pemain anonim.</li>
-            <li><strong>Gate manusia:</strong> lembar relevansi retrieval (100 Reddit + 100 YouTube) dan 100 kalimat evaluasi NLP menunggu pelabelan tim.</li>
+            <li><strong>Gate manusia:</strong> evaluasi entity linking (98,0%) &amp; sentimen (52,0%) telah selesai 136/136; lembar relevansi retrieval (Reddit &amp; YouTube) masih 0/100 menunggu pelabelan tim.</li>
           </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-edaml" class="tab-panel" role="tabpanel" aria-labelledby="tab-edaml" hidden>
+      <div id="edaml-root" class="edaml-grid">
+        <article class="panel-card">
+          <h2>MEMUAT HASIL EDA &amp; KLASIFIKASI ML...</h2>
+          <p class="screener-rule-note">Jalankan <code>python -m src.ml.classify</code> atau <code>make uas-offline</code> untuk menghasilkan <code>eda_ml_summary.json</code>.</p>
         </article>
       </div>
     </section>
@@ -305,7 +318,7 @@ DASHBOARD_HTML = """<!doctype html>
   <footer class="terminal-footer">
     <div class="footer-inner num">
       <span>Sumber: FotMob 2025/26 · Reddit (Arctic Shift) · YouTube (5 kanal whitelist)</span>
-      <span>Pintasan: [/] Cari · [1-4] Tab · [↑/↓] Pilih Baris · [Esc] Tutup</span>
+      <span>Pintasan: [/] Cari · [1-5] Tab · [↑/↓] Pilih Baris · [Esc] Tutup</span>
     </div>
   </footer>
 </body>
@@ -990,6 +1003,17 @@ h2 {
 .plotly-box { width: 100%; min-height: 390px; }
 
 .audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.edaml-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.edaml-wide { grid-column: 1 / -1; }
+.edaml-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.edaml-kpi { background: var(--bg-canvas); border: 1px solid var(--border-hairline); padding: 8px 10px; border-radius: 3px; }
+.edaml-kpi .k { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+.edaml-kpi .v { font-family: var(--font-mono); font-size: 1.0rem; font-weight: 700; color: var(--ink-primary); }
+.edaml-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.edaml-fig { background: var(--bg-canvas); border: 1px solid var(--border-hairline); padding: 8px; border-radius: 3px; }
+.edaml-fig img { width: 100%; height: auto; display: block; background: #fff; border-radius: 2px; }
+.edaml-fig figcaption { font-size: 0.76rem; color: var(--ink-muted); margin-top: 6px; }
+.fallback-fig { width: 100%; height: auto; display: block; background: #fff; border-radius: 2px; }
 .audit-list { padding-left: 18px; margin: 10px 0 0 0; display: grid; gap: 10px; color: var(--ink-muted); }
 .audit-list strong { color: var(--ink-primary); }
 .audit-list code { color: var(--accent-amber); font-family: var(--font-mono); }
@@ -1060,7 +1084,8 @@ h2 {
 
 @media (max-width: 1024px) {
   .terminal-grid { grid-template-columns: 1fr; }
-  .analytics-grid, .audit-grid { grid-template-columns: 1fr; }
+  .analytics-grid, .audit-grid, .edaml-grid, .edaml-gallery { grid-template-columns: 1fr; }
+  .edaml-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .dossier-pane {
     display: none;
@@ -1110,6 +1135,7 @@ DASHBOARD_JS = """(function () {
 
   const state = {
     data: null,
+    edaMl: null,
     preset: "ALL",
     posFilter: "ALL",
     aspectFilter: "ALL",
@@ -1332,7 +1358,7 @@ DASHBOARD_JS = """(function () {
           '</button></td>' +
           '<td>' +
             '<div class="signal-aspects">' + escapeHtml(p.top_aspects) + '</div>' +
-            '<div class="signal-counts">' + p.n_texts + ' kalimat · Reddit ' + (p.reddit_count ?? 0) + ' · YT ' + (p.youtube_count ?? 0) + '</div>' +
+            '<div class="signal-counts">' + p.n_texts + ' komentar · kalimat: Reddit ' + (p.reddit_count ?? 0) + ' · YT ' + (p.youtube_count ?? 0) + '</div>' +
           '</td>' +
           '<td class="num-col num">' + divergingBarHtml(p.text_quality_score) + '</td>' +
           '<td class="num-col num">' + formatEuroM(p.market_value_eur) + '<div class="player-meta">Pct ' + Math.round(p.value_pos_percentile) + '%</div></td>' +
@@ -1353,7 +1379,7 @@ DASHBOARD_JS = """(function () {
           '</div>' +
           '<div class="player-meta">' + escapeHtml(p.club) + ' · ' + escapeHtml(p.top_aspects) + '</div>' +
           '<div class="mobile-card-meta">' +
-            '<span>' + p.n_texts + ' kalimat</span>' +
+            '<span>' + p.n_texts + ' komentar</span>' +
             '<span>' + formatEuroM(p.market_value_eur) + '</span>' +
             '<span>' + formatRatingStatus(p) + '</span>' +
           '</div>' +
@@ -1475,13 +1501,20 @@ DASHBOARD_JS = """(function () {
       '<article class="mobile-player-card">' +
         '<div class="mobile-card-top"><strong>' + escapeHtml(p.name_canonical) + '</strong><span class="val-status val-bad">z=' + p.rating_pos_zscore.toFixed(2) + '</span></div>' +
         '<div class="player-meta">' + escapeHtml(p.club) + ' · ' + escapeHtml(p.position_group) + ' · ' + escapeHtml(p.top_aspects) + '</div>' +
-        '<div class="mobile-card-meta"><span>' + p.n_texts + ' kalimat' + (p.buzz_percentile == null ? '' : ' (' + Math.round(p.buzz_percentile) + '%)') + '</span><span>Skor teks ' + (p.text_quality_score == null ? '—' : p.text_quality_score.toFixed(3)) + '</span></div>' +
+        '<div class="mobile-card-meta"><span>' + p.n_texts + ' komentar' + (p.buzz_percentile == null ? '' : ' (' + Math.round(p.buzz_percentile) + '%)') + '</span><span>Skor teks ' + (p.text_quality_score == null ? '—' : p.text_quality_score.toFixed(3)) + '</span></div>' +
       '</article>'
     )).join("");
   }
 
   function renderCharts() {
-    if (state.chartsRendered || typeof window.Plotly === "undefined") return;
+    if (state.chartsRendered) return;
+    if (typeof window.Plotly === "undefined") {
+      el("plotly-scatter").innerHTML = '<img class="fallback-fig" src="../figures/scatter_quality_vs_value.png" alt="Scatter Skor Kualitas Teks vs Nilai Pasar">';
+      el("plotly-heatmap").innerHTML = '<img class="fallback-fig" src="../figures/heatmap_aspects.png" alt="Heatmap Sentimen 8 Aspek">';
+      el("plotly-sources").innerHTML = '<img class="fallback-fig" src="../figures/eda/04_text_volume_censoring_and_sources.png" alt="Sebaran Sumber Reddit vs YouTube">';
+      state.chartsRendered = true;
+      return;
+    }
     const players = (state.data.players || []).filter(p => p.text_quality_score !== null);
 
     const groups = [
@@ -1496,7 +1529,7 @@ DASHBOARD_JS = """(function () {
         x: sub.map(p => p.market_value_eur / 1e6),
         y: sub.map(p => p.text_quality_score),
         customdata: sub.map(p => p.player_id),
-        text: sub.map(p => p.name_canonical + " (" + p.club + ", " + p.position_group + ")<br>Kalimat: " + p.n_texts + "<br>Aspek: " + p.top_aspects),
+        text: sub.map(p => p.name_canonical + " (" + p.club + ", " + p.position_group + ")<br>Komentar: " + p.n_texts + "<br>Aspek: " + p.top_aspects),
         mode: "markers",
         type: "scatter",
         name: g.name,
@@ -1572,6 +1605,113 @@ DASHBOARD_JS = """(function () {
     state.chartsRendered = true;
   }
 
+  function renderEdaMl() {
+    const root = el("edaml-root");
+    if (!root) return;
+    const d = state.edaMl;
+    if (!d) {
+      root.innerHTML =
+        '<article class="panel-card edaml-wide"><h2>EDA &amp; KLASIFIKASI ML BELUM TERMUAT</h2>' +
+        '<p class="screener-rule-note">Jalankan <code>python -m src.ml.classify</code> atau <code>make uas-offline</code> untuk menghasilkan <code>eda_ml_summary.json</code>.</p></article>';
+      return;
+    }
+    const ds = d.dataset_summary || {};
+    const models = d.models || [];
+    const tracks = d.five_tracks || {};
+    const t4 = tracks.track_4_supervised_classification || {};
+    const best = t4.best_model || {};
+    const base = t4.baselines || {};
+    const topFeats = d.top_features_lr || [];
+    const abl = d.ablation_summary || [];
+
+    const modelRows = models.map(m => {
+      const cls = m.is_baseline ? ' style="opacity:0.78"' : (m.model === best.key ? ' style="background:rgba(255,176,32,0.09)"' : "");
+      return (
+        '<tr' + cls + '>' +
+          '<td><strong>' + escapeHtml(m.model_label) + '</strong>' + (m.model === best.key ? ' <span class="cmd-tag">TERBAIK</span>' : "") + '</td>' +
+          '<td class="num-col num"><strong>' + Number(m.oof_macro_f1).toFixed(3) + '</strong></td>' +
+          '<td class="num-col num">' + Number(m.oof_precision_pos).toFixed(3) + '</td>' +
+          '<td class="num-col num">' + Number(m.oof_recall_pos).toFixed(3) + '</td>' +
+          '<td class="num-col num">' + Number(m.oof_f1_pos).toFixed(3) + '</td>' +
+          '<td class="num-col num">' + Number(m.oof_accuracy).toFixed(3) + '</td>' +
+          '<td class="num-col num">' + Number(m.fold_macro_f1_mean).toFixed(3) + ' ± ' + Number(m.fold_macro_f1_std).toFixed(3) + '</td>' +
+          '<td class="num-col num">' + (m.overfit_gap_macro_f1 >= 0 ? "+" : "") + Number(m.overfit_gap_macro_f1).toFixed(3) + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+
+    const featRows = topFeats.map(f => {
+      const v = Number(f.importance_mean);
+      const cls = v >= 0 ? "val-pos" : "val-neg";
+      return (
+        '<tr>' +
+          '<td class="mono">' + escapeHtml(f.feature) + '</td>' +
+          '<td class="num-col num ' + cls + '"><strong>' + (v >= 0 ? "+" : "") + v.toFixed(3) + '</strong></td>' +
+          '<td class="num-col num">± ' + Number(f.importance_std).toFixed(3) + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+
+    const ablRows = abl.filter(a => !a.is_baseline).map(a => (
+      '<tr>' +
+        '<td class="mono">' + escapeHtml(a.feature_set) + ' (' + a.n_features + 'f)</td>' +
+        '<td>' + escapeHtml(a.model_label) + '</td>' +
+        '<td class="num-col num"><strong>' + Number(a.oof_macro_f1).toFixed(3) + '</strong></td>' +
+        '<td class="num-col num">' + Number(a.oof_precision_pos).toFixed(3) + ' / ' + Number(a.oof_recall_pos).toFixed(3) + '</td>' +
+      '</tr>'
+    )).join("");
+
+    const t1 = tracks.track_1_retrieval_relevance || {};
+    const t2 = tracks.track_2_entity_linking || {};
+    const t3 = tracks.track_3_vader_sentiment || {};
+    const t5 = tracks.track_5_undervalued_candidate_validation || {};
+
+    root.innerHTML =
+      '<article class="panel-card edaml-wide">' +
+        '<h2>EKSPERIMEN KLASIFIKASI SUPERVISED (TARGET: rating_above_median)</h2>' +
+        '<p class="screener-rule-note">' + escapeHtml(d.research_question || "") + ' · Nested Stratified 5-Fold CV · <code>text_quality_score</code> &amp; fitur harga/rating dikeluarkan demi mencegah data leakage.</p>' +
+        '<div class="edaml-kpi-row">' +
+          '<div class="edaml-kpi"><span class="k">Sampel Eligible (≥10 komentar)</span><span class="v">' + ds.eligible_final_n + ' (' + ds.positive_above_median_n + ' pos / ' + ds.negative_at_or_below_median_n + ' neg)</span></div>' +
+          '<div class="edaml-kpi"><span class="k">Dikeluarkan (&lt;NA&gt; / &lt;10)</span><span class="v">' + ds.excluded_missing_rating_na + ' &lt;NA&gt; · ' + ds.excluded_below_min_texts + ' &lt;10</span></div>' +
+          '<div class="edaml-kpi"><span class="k">Model Terbaik (OOF Macro-F1)</span><span class="v val-amber">' + escapeHtml(best.label || "—") + ' (' + Number(best.oof_macro_f1 || 0).toFixed(3) + ')</span></div>' +
+          '<div class="edaml-kpi"><span class="k">Selisih vs Baseline Terbaik</span><span class="v ' + ((base.gain_over_best_baseline_macro_f1 || 0) > 0 ? "val-pos" : "val-neg") + '">' + ((base.gain_over_best_baseline_macro_f1 || 0) >= 0 ? "+" : "") + Number(base.gain_over_best_baseline_macro_f1 || 0).toFixed(3) + ' Macro-F1</span></div>' +
+        '</div>' +
+      '</article>' +
+      '<article class="panel-card edaml-wide">' +
+        '<h2>PERBANDINGAN MODEL (OUT-OF-FOLD NESTED 5-FOLD CV)</h2>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+          '<th>Model</th><th class="num-col">Macro F1</th><th class="num-col">Precision (+)</th><th class="num-col">Recall (+)</th><th class="num-col">F1 (+)</th><th class="num-col">Accuracy</th><th class="num-col">Fold Mean ± SD</th><th class="num-col">Overfit Δ</th>' +
+        '</tr></thead><tbody>' + modelRows + '</tbody></table></div>' +
+      '</article>' +
+      '<article class="panel-card">' +
+        '<h2>KOEFISIEN FITUR TERATAS (LOGISTIC REGRESSION)</h2>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Fitur Teks</th><th class="num-col">Bobot Std.</th><th class="num-col">SD 5-Fold</th></tr></thead><tbody>' + featRows + '</tbody></table></div>' +
+      '</article>' +
+      '<article class="panel-card">' +
+        '<h2>ABLASI FITUR (SENTIMEN MURNI VS VOLUME)</h2>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Set Fitur</th><th>Model</th><th class="num-col">Macro F1</th><th class="num-col">P / R (+)</th></tr></thead><tbody>' + ablRows + '</tbody></table></div>' +
+      '</article>' +
+      '<article class="panel-card edaml-wide">' +
+        '<h2>5 JALUR EVALUASI TERPISAH (TIDAK DICAMPUR)</h2>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Jalur Evaluasi</th><th>Cakupan</th><th>Metrik Terukur</th><th>Status</th></tr></thead><tbody>' +
+          '<tr><td><strong>1. Retrieval Relevance</strong></td><td>Komentar acak Stage B</td><td class="mono">0/100 label manusia (94% lama SUPERSEDED)</td><td>' + escapeHtml(t1.status || "UNMEASURED") + '</td></tr>' +
+          '<tr><td><strong>2. Entity Linking</strong></td><td>100 kalimat manual Stage C</td><td class="mono">Presisi ' + ((t2.precision || 0) * 100).toFixed(1) + '% (' + t2.correct + '/' + t2.total + ')</td><td>LULUS (≥ 85%)</td></tr>' +
+          '<tr><td><strong>3. Sentimen VADER</strong></td><td>98 kalimat valid Stage D</td><td class="mono">Akurasi ' + ((t3.accuracy || 0) * 100).toFixed(1) + '% · Macro-F1 ' + Number(t3.macro_f1 || 0).toFixed(3) + ' · κ=' + Number(t3.kappa_sentiment || 0).toFixed(2) + '</td><td>Di bawah 75% (dicatat)</td></tr>' +
+          '<tr><td><strong>4. Klasifikasi rating_above_median</strong></td><td>' + ds.eligible_final_n + ' pemain eligible (Nested 5-Fold)</td><td class="mono">' + escapeHtml(best.label || "") + ': Macro-F1 ' + Number(best.oof_macro_f1 || 0).toFixed(3) + ' · P=' + Number(best.oof_precision_pos || 0).toFixed(2) + ' R=' + Number(best.oof_recall_pos || 0).toFixed(2) + '</td><td>' + (base.beats_best_baseline ? "Unggul di atas baseline" : "Tidak unggul baseline") + '</td></tr>' +
+          '<tr><td><strong>5. Validasi Kandidat Undervalued</strong></td><td>Aturan Stage E (TQS≥p75, harga≤p40)</td><td class="mono">' + escapeHtml(t5.hit_rate_display || "1/3 (33%)") + ' · 1 kandidat tervalidasi (Bentancur)</td><td>Ambang dipertahankan</td></tr>' +
+        '</tbody></table></div>' +
+      '</article>' +
+      '<article class="panel-card edaml-wide">' +
+        '<h2>GALERI VISUALISASI EDA &amp; KLASIFIKASI (HIGH-DPI)</h2>' +
+        '<div class="edaml-gallery">' +
+          '<figure class="edaml-fig"><img src="../figures/eda/06_multivariate_correlations_and_aspects.png" alt="Korelasi Multivariat dan Aspek"><figcaption>Korelasi Spearman Multivariat &amp; Kekuatan 8 Aspek terhadap Rating FotMob</figcaption></figure>' +
+          '<figure class="edaml-fig"><img src="../figures/eda/07_sentiment_vs_rating_discrepancies.png" alt="Kuadran Kontras Sentimen vs Rating"><figcaption>Kuadran Sentimen vs Rating Aktual &amp; Kasus Kontras</figcaption></figure>' +
+          '<figure class="edaml-fig"><img src="../figures/classification/01_model_comparison_and_overfitting.png" alt="Perbandingan Model Klasifikasi"><figcaption>Perbandingan Model Nested 5-Fold CV &amp; Diagnostik Overfitting</figcaption></figure>' +
+          '<figure class="edaml-fig"><img src="../figures/classification/02_confusion_matrices.png" alt="Confusion Matrices"><figcaption>Out-of-Fold Confusion Matrix per Model</figcaption></figure>' +
+        '</div>' +
+      '</article>';
+  }
+
   function switchTab(tabName) {
     closeMobileDrawer();
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1586,6 +1726,8 @@ DASHBOARD_JS = """(function () {
     });
     if (tabName === "charts") {
       renderCharts();
+    } else if (tabName === "edaml") {
+      renderEdaMl();
     }
   }
 
@@ -1679,6 +1821,7 @@ DASHBOARD_JS = """(function () {
       else if (!typing && evt.key === "2") switchTab("charts");
       else if (!typing && evt.key === "3") switchTab("overhyped");
       else if (!typing && evt.key === "4") switchTab("methodology");
+      else if (!typing && evt.key === "5") switchTab("edaml");
       else if (!typing && evt.key === "ArrowDown") { evt.preventDefault(); stepSelection(1); }
       else if (!typing && evt.key === "ArrowUp") { evt.preventDefault(); stepSelection(-1); }
     });
@@ -1727,6 +1870,14 @@ DASHBOARD_JS = """(function () {
     renderAspectRail();
     renderPlayers();
     renderOverhyped();
+    try {
+      const mlRes = await fetch("eda_ml_summary.json");
+      if (mlRes.ok) {
+        state.edaMl = await mlRes.json();
+      }
+    } catch (_err) {
+      state.edaMl = null;
+    }
   }
 
   document.addEventListener("DOMContentLoaded", boot);

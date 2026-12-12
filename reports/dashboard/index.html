@@ -50,6 +50,10 @@
           <span class="kbd-idx num" aria-hidden="true">4</span>
           <span>Metodologi</span>
         </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-edaml" aria-selected="false" aria-controls="panel-edaml" data-tab="edaml">
+          <span class="kbd-idx num" aria-hidden="true">5</span>
+          <span>EDA &amp; Klasifikasi</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -68,7 +72,7 @@
       </div>
       <div class="gate-status" role="status" aria-live="polite">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Gate manusia belum dilabeli — temuan bersifat indikatif</span>
+        <span>Evaluasi NLP 136/136 selesai (VADER 52%) · Gate relevansi retrieval 0/100</span>
       </div>
     </div>
   </section>
@@ -124,16 +128,16 @@
 
               <label class="sr-only" for="filter-evidence">Tingkat kecukupan bukti</label>
               <select id="filter-evidence">
-                <option value="ELIGIBLE">Bukti: Layak tampil (≥ 10 teks)</option>
-                <option value="bukti cukup">Bukti: Cukup (≥ 30 teks)</option>
-                <option value="bukti terbatas">Bukti: Terbatas (10–29 teks)</option>
+                <option value="ELIGIBLE">Bukti: Layak tampil (≥ 10 komentar)</option>
+                <option value="bukti cukup">Bukti: Cukup (≥ 30 komentar)</option>
+                <option value="bukti terbatas">Bukti: Terbatas (10–29 komentar)</option>
               </select>
 
               <label class="sr-only" for="sort-by">Urutkan tabel</label>
               <select id="sort-by">
                 <option value="tqs_desc">Urut: Skor Teks tertinggi</option>
                 <option value="value_asc">Urut: Harga termurah</option>
-                <option value="texts_desc">Urut: Kalimat terbanyak</option>
+                <option value="texts_desc">Urut: Komentar terbanyak</option>
                 <option value="z_desc">Urut: Rating z-score tertinggi</option>
               </select>
             </div>
@@ -155,7 +159,7 @@
               <h2>DAFTAR PEMAIN</h2>
               <span class="screener-count num" id="visible-count">—</span>
             </div>
-            <span class="screener-rule-note">6 pemain <code>bukti tidak cukup</code> (&lt; 10 kalimat) dikeluarkan (Aturan 8)</span>
+            <span class="screener-rule-note">6 pemain <code>bukti tidak cukup</code> (&lt; 10 komentar) dikeluarkan (Aturan 8)</span>
           </div>
 
           <div id="active-filters-bar" class="active-filters-bar" aria-live="polite"></div>
@@ -252,7 +256,7 @@
               <tr>
                 <th scope="col">Pemain &amp; Klub</th>
                 <th scope="col">Pos</th>
-                <th scope="col" class="num-col">Kalimat (Buzz)</th>
+                <th scope="col" class="num-col">Komentar (Buzz)</th>
                 <th scope="col" class="num-col">Skor Teks</th>
                 <th scope="col" class="num-col">Rating z-score</th>
                 <th scope="col">Aspek Dominan</th>
@@ -272,18 +276,27 @@
           <ul class="audit-list">
             <li><strong>Populasi terstruktur:</strong> 340 pemain Premier League 2025/26 (menit ≥ 900) dari FotMob; sampel terkunci 70 pemain berstrata posisi × kuartil harga (<code>seed=20252026</code>).</li>
             <li><strong>Isolasi validator:</strong> <code>metrics_numeric.parquet</code> (340×32) dipisahkan sebagai validator internal Tahap A/E; statistik per-90 mentah tidak ditampilkan di halaman utama.</li>
-            <li><strong>Dual-Tier Numeric Cap:</strong> <code>texts_clean</code> 5,9%, <code>text_analysis</code> 18,2% (≤ 20%), dan <code>player_summary</code> 6/19 = 31,6% numerik (≤ 35%).</li>
-            <li><strong>Penanganan &lt;NA&gt;:</strong> 10/70 pemain sampel absen di <code>rating.json</code> FotMob dan ditandai <em>Tidak tervalidasi rating</em>.</li>
+            <li><strong>Dual-Tier Numeric Cap:</strong> <code>texts_deduped</code> 5,9%, <code>text_analysis</code> 14,3% (≤ 20%), dan <code>player_summary</code> 6/19 = 31,6% numerik (≤ 35%).</li>
+            <li><strong>Penanganan &lt;NA&gt;:</strong> 10/70 pemain sampel absen di <code>rating.json</code> FotMob dan ditandai <em>Tidak tervalidasi rating</em> (tidak diimputasi menjadi <code>False</code>).</li>
           </ul>
         </article>
         <article class="panel-card">
           <h2>KETERBATASAN &amp; STATUS GATE MANUSIA</h2>
           <ul class="audit-list">
-            <li><strong>Cakupan sampel:</strong> analisis teks mencakup 70 pemain pada satu liga (Premier League) dan satu musim (2025/26).</li>
-            <li><strong>Model NLP sederhana:</strong> VADER + kamus 8 aspek rentan terhadap sarkasme, slang sepak bola, dan negasi kompleks.</li>
+            <li><strong>Cakupan sampel:</strong> analisis teks mencakup 70 pemain (19/20 klub; Bournemouth 0 pemain) pada satu liga (Premier League) dan satu musim (2025/26).</li>
+            <li><strong>Model NLP sederhana:</strong> VADER + kamus 8 aspek mencapai akurasi sentimen 52,0% (macro-F1 0,497) dan cakupan aspek 13,6%; sarkasme dan slang masih sering salah klasifikasi.</li>
             <li><strong>Makna istilah:</strong> <em>hidden gem</em> di Premier League berarti <em>underrated</em>, bukan pemain anonim.</li>
-            <li><strong>Gate manusia:</strong> lembar relevansi retrieval (100 Reddit + 100 YouTube) dan 100 kalimat evaluasi NLP menunggu pelabelan tim.</li>
+            <li><strong>Gate manusia:</strong> evaluasi entity linking (98,0%) &amp; sentimen (52,0%) telah selesai 136/136; lembar relevansi retrieval (Reddit &amp; YouTube) masih 0/100 menunggu pelabelan tim.</li>
           </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-edaml" class="tab-panel" role="tabpanel" aria-labelledby="tab-edaml" hidden>
+      <div id="edaml-root" class="edaml-grid">
+        <article class="panel-card">
+          <h2>MEMUAT HASIL EDA &amp; KLASIFIKASI ML...</h2>
+          <p class="screener-rule-note">Jalankan <code>python -m src.ml.classify</code> atau <code>make uas-offline</code> untuk menghasilkan <code>eda_ml_summary.json</code>.</p>
         </article>
       </div>
     </section>
@@ -292,7 +305,7 @@
   <footer class="terminal-footer">
     <div class="footer-inner num">
       <span>Sumber: FotMob 2025/26 · Reddit (Arctic Shift) · YouTube (5 kanal whitelist)</span>
-      <span>Pintasan: [/] Cari · [1-4] Tab · [↑/↓] Pilih Baris · [Esc] Tutup</span>
+      <span>Pintasan: [/] Cari · [1-5] Tab · [↑/↓] Pilih Baris · [Esc] Tutup</span>
     </div>
   </footer>
 </body>

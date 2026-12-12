@@ -1,0 +1,636 @@
+{
+  "generated_from_mode": "dashboard_snapshot",
+  "research_question": "Seberapa baik informasi sentimen dan aspek dari diskusi publik dapat mengklasifikasikan pemain yang memiliki rating performa di atas median kelompok posisinya?",
+  "dataset_summary": {
+    "total_locked_sample": 70,
+    "excluded_missing_rating_na": 10,
+    "excluded_below_min_texts": 6,
+    "excluded_both_na_and_below_min_texts": 1,
+    "eligible_final_n": 55,
+    "positive_above_median_n": 23,
+    "negative_at_or_below_median_n": 32
+  },
+  "models": [
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "oof_macro_f1": 0.7727,
+      "oof_weighted_f1": 0.7802,
+      "oof_accuracy": 0.7818,
+      "oof_precision_pos": 0.7619,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.7273,
+      "oof_roc_auc": 0.7731,
+      "fold_macro_f1_mean": 0.7695,
+      "fold_macro_f1_std": 0.107,
+      "train_macro_f1_mean": 0.9113,
+      "overfit_gap_macro_f1": 0.1417
+    },
+    {
+      "model": "linear_svm",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "oof_macro_f1": 0.7385,
+      "oof_weighted_f1": 0.7455,
+      "oof_accuracy": 0.7455,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957,
+      "oof_roc_auc": 0.7663,
+      "fold_macro_f1_mean": 0.7224,
+      "fold_macro_f1_std": 0.1274,
+      "train_macro_f1_mean": 0.9154,
+      "overfit_gap_macro_f1": 0.1931
+    },
+    {
+      "model": "random_forest",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "oof_macro_f1": 0.697,
+      "oof_weighted_f1": 0.7069,
+      "oof_accuracy": 0.7091,
+      "oof_precision_pos": 0.6667,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.6364,
+      "oof_roc_auc": 0.7541,
+      "fold_macro_f1_mean": 0.695,
+      "fold_macro_f1_std": 0.1246,
+      "train_macro_f1_mean": 0.9287,
+      "overfit_gap_macro_f1": 0.2337
+    },
+    {
+      "model": "dummy_stratified",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "oof_macro_f1": 0.3969,
+      "oof_weighted_f1": 0.4274,
+      "oof_accuracy": 0.4545,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105,
+      "oof_roc_auc": 0.4151,
+      "fold_macro_f1_mean": 0.3976,
+      "fold_macro_f1_std": 0.1831,
+      "train_macro_f1_mean": 0.392,
+      "overfit_gap_macro_f1": -0.0056
+    },
+    {
+      "model": "dummy_most_frequent",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "oof_macro_f1": 0.3678,
+      "oof_weighted_f1": 0.428,
+      "oof_accuracy": 0.5818,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0,
+      "oof_roc_auc": NaN,
+      "fold_macro_f1_mean": 0.3673,
+      "fold_macro_f1_std": 0.0197,
+      "train_macro_f1_mean": 0.3678,
+      "overfit_gap_macro_f1": 0.0005
+    }
+  ],
+  "confusion_matrices": [
+    {
+      "model": "dummy_most_frequent",
+      "model_label": "Dummy (Most Frequent)",
+      "tn": 32,
+      "fp": 0,
+      "fn": 23,
+      "tp": 0,
+      "oof_macro_f1": 0.3678,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    },
+    {
+      "model": "dummy_stratified",
+      "model_label": "Dummy (Stratified)",
+      "tn": 21,
+      "fp": 11,
+      "fn": 19,
+      "tp": 4,
+      "oof_macro_f1": 0.3969,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "tn": 27,
+      "fp": 5,
+      "fn": 7,
+      "tp": 16,
+      "oof_macro_f1": 0.7727,
+      "oof_precision_pos": 0.7619,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.7273
+    },
+    {
+      "model": "linear_svm",
+      "model_label": "Linear SVM",
+      "tn": 25,
+      "fp": 7,
+      "fn": 7,
+      "tp": 16,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
+    },
+    {
+      "model": "random_forest",
+      "model_label": "Random Forest (Constrained)",
+      "tn": 25,
+      "fp": 7,
+      "fn": 9,
+      "tp": 14,
+      "oof_macro_f1": 0.697,
+      "oof_precision_pos": 0.6667,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.6364
+    }
+  ],
+  "top_features_lr": [
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "youtube_share",
+      "importance_mean": 0.31311,
+      "importance_std": 0.21258,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "asp_mean_passing",
+      "importance_mean": 0.3125,
+      "importance_std": 0.19025,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "total_sentences",
+      "importance_mean": 0.28649,
+      "importance_std": 0.24009,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "n_texts",
+      "importance_mean": 0.28455,
+      "importance_std": 0.24948,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "asp_present_positioning",
+      "importance_mean": 0.26438,
+      "importance_std": 0.27668,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "asp_share_finishing",
+      "importance_mean": -0.19845,
+      "importance_std": 0.29841,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "asp_present_finishing",
+      "importance_mean": 0.19337,
+      "importance_std": 0.20675,
+      "is_best_model": true
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "aspect_neu_ratio",
+      "importance_mean": 0.18533,
+      "importance_std": 0.24437,
+      "is_best_model": true
+    }
+  ],
+  "ablation_summary": [
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 36,
+      "oof_macro_f1": 0.7727,
+      "oof_precision_pos": 0.7619,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.7273
+    },
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "n_features": 36,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
+    },
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_features": 36,
+      "oof_macro_f1": 0.697,
+      "oof_precision_pos": 0.6667,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.6364
+    },
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "n_features": 36,
+      "oof_macro_f1": 0.3969,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105
+    },
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "n_features": 36,
+      "oof_macro_f1": 0.3678,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_features": 32,
+      "oof_macro_f1": 0.6264,
+      "oof_precision_pos": 0.5652,
+      "oof_recall_pos": 0.5652,
+      "oof_f1_pos": 0.5652
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 32,
+      "oof_macro_f1": 0.6264,
+      "oof_precision_pos": 0.5652,
+      "oof_recall_pos": 0.5652,
+      "oof_f1_pos": 0.5652
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "n_features": 32,
+      "oof_macro_f1": 0.6212,
+      "oof_precision_pos": 0.5714,
+      "oof_recall_pos": 0.5217,
+      "oof_f1_pos": 0.5455
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "n_features": 32,
+      "oof_macro_f1": 0.3969,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "n_features": 32,
+      "oof_macro_f1": 0.3678,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "n_features": 20,
+      "oof_macro_f1": 0.8132,
+      "oof_precision_pos": 0.7826,
+      "oof_recall_pos": 0.7826,
+      "oof_f1_pos": 0.7826
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 20,
+      "oof_macro_f1": 0.7957,
+      "oof_precision_pos": 0.75,
+      "oof_recall_pos": 0.7826,
+      "oof_f1_pos": 0.766
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_features": 20,
+      "oof_macro_f1": 0.697,
+      "oof_precision_pos": 0.6667,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.6364
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "n_features": 20,
+      "oof_macro_f1": 0.3969,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "n_features": 20,
+      "oof_macro_f1": 0.3678,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    }
+  ],
+  "sensitivity_summary": [
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_samples": 55,
+      "oof_macro_f1": 0.7727,
+      "oof_precision_pos": 0.7619,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.7273
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "n_samples": 55,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_samples": 55,
+      "oof_macro_f1": 0.697,
+      "oof_precision_pos": 0.6667,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.6364
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "n_samples": 55,
+      "oof_macro_f1": 0.3969,
+      "oof_precision_pos": 0.2667,
+      "oof_recall_pos": 0.1739,
+      "oof_f1_pos": 0.2105
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "n_samples": 55,
+      "oof_macro_f1": 0.3678,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_samples": 48,
+      "oof_macro_f1": 0.7,
+      "oof_precision_pos": 0.6842,
+      "oof_recall_pos": 0.619,
+      "oof_f1_pos": 0.65
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_samples": 48,
+      "oof_macro_f1": 0.7,
+      "oof_precision_pos": 0.6842,
+      "oof_recall_pos": 0.619,
+      "oof_f1_pos": 0.65
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Linear SVM",
+      "is_baseline": false,
+      "n_samples": 48,
+      "oof_macro_f1": 0.6702,
+      "oof_precision_pos": 0.6875,
+      "oof_recall_pos": 0.5238,
+      "oof_f1_pos": 0.5946
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Dummy (Stratified)",
+      "is_baseline": true,
+      "n_samples": 48,
+      "oof_macro_f1": 0.5556,
+      "oof_precision_pos": 0.5333,
+      "oof_recall_pos": 0.381,
+      "oof_f1_pos": 0.4444
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Dummy (Most Frequent)",
+      "is_baseline": true,
+      "n_samples": 48,
+      "oof_macro_f1": 0.36,
+      "oof_precision_pos": 0.0,
+      "oof_recall_pos": 0.0,
+      "oof_f1_pos": 0.0
+    }
+  ],
+  "five_tracks": {
+    "principle": "Five evaluation tracks are strictly separated: retrieval relevance, entity linking, VADER sentence sentiment, supervised player classification, and rule-based undervalued validation.",
+    "track_1_retrieval_relevance": {
+      "scope": "Stage B scraping quality (100 random comments per source, human-labelled)",
+      "status": "UNMEASURED_SUPERSEDED",
+      "human_labels_completed": 0,
+      "target": ">= 85%",
+      "note": "Prior 94% Reddit report is SUPERSEDED (stale sample + AI-assisted labels); active sheets remain 0/100."
+    },
+    "track_2_entity_linking": {
+      "scope": "Stage C sentence-level entity linking precision (100 manual sentences, 4 annotators)",
+      "status": "LENGKAP (136/136)",
+      "precision": 0.98,
+      "correct": 98,
+      "total": 100,
+      "kappa_link": 0.0,
+      "kappa_note": "kappa=0.00 reflects kappa paradox at 98% positive prevalence (p_e ~= 1.0), not annotator disagreement.",
+      "target": ">= 85% (PASS)"
+    },
+    "track_3_vader_sentiment": {
+      "scope": "Stage D sentence-level VADER + FOOTBALL_LEXICON (98 valid linked sentences)",
+      "status": "LENGKAP (136/136)",
+      "accuracy": 0.52,
+      "correct": 51,
+      "total": 98,
+      "macro_f1": 0.497,
+      "per_class": {
+        "positive": {
+          "precision": 0.59,
+          "recall": 0.61,
+          "f1": 0.6,
+          "support": 44
+        },
+        "neutral": {
+          "precision": 0.5,
+          "recall": 0.48,
+          "f1": 0.49,
+          "support": 31
+        },
+        "negative": {
+          "precision": 0.41,
+          "recall": 0.39,
+          "f1": 0.4,
+          "support": 23
+        }
+      },
+      "aspect_precision": 0.524,
+      "aspect_recall": 0.282,
+      "kappa_sentiment": 0.61,
+      "target": ">= 75% (BELOW TARGET; retained per docs/decisions.md 2026-12-05)"
+    },
+    "track_4_supervised_classification": {
+      "scope": "CRISP-DM Modeling — player-level binary classification of rating_above_median using text-only features",
+      "research_question": "Seberapa baik informasi sentimen dan aspek dari diskusi publik dapat mengklasifikasikan pemain yang memiliki rating performa di atas median kelompok posisinya?",
+      "data_source_mode": "dashboard_snapshot",
+      "excluded_counts": {
+        "total_locked_sample": 70,
+        "excluded_missing_rating_na": 10,
+        "excluded_below_min_texts": 6,
+        "excluded_both_na_and_below_min_texts": 1,
+        "eligible_final_n": 55,
+        "positive_above_median_n": 23,
+        "negative_at_or_below_median_n": 32
+      },
+      "primary_metric": "oof_macro_f1",
+      "cv_protocol": "Nested Stratified 5-Fold Outer / 3-Fold Inner CV",
+      "best_model": {
+        "key": "logistic_regression",
+        "label": "Logistic Regression (L2)",
+        "oof_macro_f1": 0.7727,
+        "oof_weighted_f1": 0.7802,
+        "oof_accuracy": 0.7818,
+        "oof_precision_pos": 0.7619,
+        "oof_recall_pos": 0.6957,
+        "oof_f1_pos": 0.7273,
+        "oof_roc_auc": 0.7731,
+        "fold_macro_f1_mean": 0.7695,
+        "fold_macro_f1_std": 0.107,
+        "train_macro_f1_mean": 0.9113,
+        "overfit_gap_macro_f1": 0.1417
+      },
+      "baselines": {
+        "dummy_most_frequent_macro_f1": 0.3678,
+        "dummy_stratified_macro_f1": 0.3969,
+        "beats_best_baseline": true,
+        "gain_over_best_baseline_macro_f1": 0.3758
+      },
+      "pure_sentiment_aspect_ablation_best": {
+        "model": "Random Forest (Constrained)",
+        "oof_macro_f1": 0.6264,
+        "oof_precision_pos": 0.5652,
+        "oof_recall_pos": 0.5652,
+        "oof_f1_pos": 0.5652
+      },
+      "text_quality_score_excluded_for_leakage_safety": true,
+      "aspect_missing_vs_neutral_audit": {
+        "finishing": {
+          "observed_players": 50,
+          "no_evidence_players_nan": 5,
+          "neutral_zero_with_evidence": 1
+        },
+        "passing": {
+          "observed_players": 38,
+          "no_evidence_players_nan": 17,
+          "neutral_zero_with_evidence": 1
+        },
+        "defending": {
+          "observed_players": 28,
+          "no_evidence_players_nan": 27,
+          "neutral_zero_with_evidence": 0
+        },
+        "stamina": {
+          "observed_players": 15,
+          "no_evidence_players_nan": 40,
+          "neutral_zero_with_evidence": 1
+        },
+        "dribbling": {
+          "observed_players": 15,
+          "no_evidence_players_nan": 40,
+          "neutral_zero_with_evidence": 0
+        },
+        "pace": {
+          "observed_players": 24,
+          "no_evidence_players_nan": 31,
+          "neutral_zero_with_evidence": 3
+        },
+        "positioning": {
+          "observed_players": 30,
+          "no_evidence_players_nan": 25,
+          "neutral_zero_with_evidence": 2
+        },
+        "mentality": {
+          "observed_players": 28,
+          "no_evidence_players_nan": 27,
+          "neutral_zero_with_evidence": 3
+        }
+      }
+    },
+    "track_5_undervalued_candidate_validation": {
+      "scope": "Stage E rule-based shortlist (TQS >= p75 & value <= p40 & bukti cukup -> checked vs rating_above_median)",
+      "initial_candidates": 4,
+      "unrated_candidates": 1,
+      "validated_above_median": 1,
+      "validated_below_median": 2,
+      "hit_rate_display": "1/3 (33%)",
+      "validated_undervalued_players": [
+        "Rodrigo Bentancur (Tottenham Hotspur, MID, z=+0.39, €23.4M)"
+      ],
+      "thresholds_preserved": true
+    }
+  }
+}

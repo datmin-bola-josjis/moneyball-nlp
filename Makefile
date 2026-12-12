@@ -4,20 +4,32 @@
 # Stages are runnable individually so a failure is cheap to isolate.
 
 # Interpreter: project venv first, then `python3`, then `python`.
-# `python3` on Windows is a Microsoft Store alias that fails when run, so it is
-# probed instead of assumed; `make test PYTHON=python` overrides.
+# Supports both POSIX shells (Linux/macOS/Git Bash) and Windows cmd/PowerShell.
 VENV := .venv
-PYTHON ?= $(shell \
-  if [ -x "$(VENV)/bin/python" ]; then echo "$(VENV)/bin/python"; \
-  elif python3 -c "print(1)" >/dev/null 2>&1; then echo python3; \
-  else echo python; fi)
+ifeq ($(OS),Windows_NT)
+  ifneq ($(wildcard $(VENV)/Scripts/python.exe),)
+    PYTHON ?= $(VENV)/Scripts/python.exe
+  else
+    PYTHON ?= python
+  endif
+else
+  PYTHON ?= $(shell \
+    if [ -x "$(VENV)/bin/python" ]; then echo "$(VENV)/bin/python"; \
+    elif python3 -c "print(1)" >/dev/null 2>&1; then echo python3; \
+    else echo python; fi)
+endif
 
 .DEFAULT_GOAL := help
-.PHONY: help setup venv check config sample metrics fetch-players lock-sample population scrape scrape-verify scrape-pilot scrape-arctic scrape-youtube cleaning review review-score labels-status scrape-articles link dedupe nlp score viz pipeline test clean
+.PHONY: help setup venv check config sample metrics fetch-players lock-sample population scrape scrape-verify scrape-pilot scrape-arctic scrape-youtube cleaning review review-score labels-status scrape-articles link dedupe nlp score viz eda classify uas-offline pipeline test clean
 
 # pytest is preferred, but the suite is plain unittest, so a machine where
 # `make setup` has not run yet can still verify the code.
-ifeq ($(shell $(PYTHON) -c "import pytest" >/dev/null 2>&1 && echo yes),yes)
+ifeq ($(OS),Windows_NT)
+  HAS_PYTEST := $(shell $(PYTHON) -c "import importlib.util; print('yes' if importlib.util.find_spec('pytest') else 'no')")
+else
+  HAS_PYTEST := $(shell $(PYTHON) -c "import pytest" >/dev/null 2>&1 && echo yes)
+endif
+ifeq ($(HAS_PYTEST),yes)
 TEST_CMD = $(PYTHON) -m pytest tests/ -q
 else
 TEST_CMD = $(PYTHON) -m unittest discover -s tests -t . $(if $(V),-v,)
@@ -98,6 +110,15 @@ score: ## Stage E - text quality score, validation, candidate flagging
 
 viz: ## Stage F - figures and candidate table
 	$(PYTHON) -m src.viz.report
+
+eda: ## CRISP-DM Stage 2 - reproducible Data Understanding & EDA (offline-capable)
+	$(PYTHON) -m src.eda.run
+
+classify: ## CRISP-DM Stage 4-5 - supervised classification on rating_above_median (nested 5-fold CV)
+	$(PYTHON) -m src.ml.classify
+
+uas-offline: config eda classify ## Run full offline UAS workflow (config + EDA + supervised classification)
+	@echo "uas-offline complete"
 
 # `pipeline` runs the retrieval path the team actually uses. `scrape` (the OAuth
 # path) is deliberately not a prerequisite: Reddit closed self-service app

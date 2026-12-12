@@ -1,0 +1,5 @@
+position_group,n_players,n_rated,n_unrated,above_median_count,above_median_rate_pct,market_value_median_m,market_value_mean_m,minutes_median,age_mean,comments_median,sentences_median,youtube_share_mean,tqs_mean,tqs_median,rating_z_mean,n_aspects_covered_mean
+GK,18,15,3,6,40.0,17.85,19.92,2857.5,30.26,61.5,57.5,0.1824,0.1653,0.1452,0.0461,3.11
+DEF,18,11,7,3,27.27,26.22,27.35,1701.0,26.9,60.0,55.0,0.1004,0.1642,0.1552,-0.4045,3.22
+MID,17,17,0,8,47.06,33.73,41.3,2252.0,26.75,61.0,57.0,0.2994,0.1585,0.148,0.0944,3.94
+FWD,17,17,0,9,52.94,28.15,34.33,1776.0,25.3,70.0,67.0,0.3003,0.1521,0.1568,-0.0087,4.53

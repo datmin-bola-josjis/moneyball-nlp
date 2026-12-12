@@ -1,0 +1,7 @@
+scope,source,n_sentences,word_mean,word_median,word_std,word_min,word_max,char_mean,char_median,sentiment_mean,sentiment_median,pos_pct,neu_pct,neg_pct
+aspect_bearing_100pct_complete,ALL,560,31.42,23.0,30.41,8,298,173.3,123.0,0.207,0.2255,54.64,18.57,26.79
+aspect_bearing_100pct_complete,Reddit,419,32.58,24.0,29.9,8,246,180.5,129.0,0.1962,0.226,53.94,17.9,28.16
+aspect_bearing_100pct_complete,YouTube,141,27.96,20.0,31.71,8,298,152.1,110.0,0.239,0.214,56.74,20.57,22.7
+curated_quotes_top25_per_player,ALL,1575,28.85,21.0,27.83,6,298,158.5,113.0,0.303,0.511,66.54,8.44,25.02
+curated_quotes_top25_per_player,Reddit,1250,30.04,22.0,28.69,7,246,165.4,117.0,0.2709,0.491,65.04,7.52,27.44
+curated_quotes_top25_per_player,YouTube,325,24.26,18.0,23.74,6,298,132.3,96.0,0.4262,0.647,72.31,12.0,15.69

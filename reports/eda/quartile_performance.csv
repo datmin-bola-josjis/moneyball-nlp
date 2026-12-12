@@ -1,0 +1,5 @@
+price_quartile,n_sample,n_rated,above_median_count,above_median_rate_pct,market_value_median_m,rating_z_mean,tqs_mean,comments_median,youtube_sentences_mean
+Q1,18,14,3,21.43,5.58,-0.6024,0.148,60.0,2.6
+Q2,17,14,5,35.71,20.52,-0.2713,0.1815,60.0,9.5
+Q3,17,16,7,43.75,33.73,0.1905,0.1565,63.0,13.9
+Q4,18,16,11,68.75,55.89,0.4302,0.1578,99.0,26.2
