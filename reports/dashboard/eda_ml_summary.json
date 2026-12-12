@@ -12,58 +12,89 @@
   },
   "models": [
     {
-      "model": "logistic_regression",
-      "model_label": "Logistic Regression (L2)",
+      "model": "linear_svm",
+      "model_label": "Linear SVM",
       "is_baseline": false,
       "oof_macro_f1": 0.7585,
+      "oof_macro_f1_ci_low": 0.647,
+      "oof_macro_f1_ci_high": 0.87,
+      "p_vs_dummy_stratified": 0.0,
       "oof_weighted_f1": 0.7643,
       "oof_accuracy": 0.7636,
       "oof_precision_pos": 0.7083,
       "oof_recall_pos": 0.7391,
       "oof_f1_pos": 0.7234,
-      "oof_roc_auc": 0.7921,
+      "oof_roc_auc": 0.803,
       "fold_macro_f1_mean": 0.7521,
       "fold_macro_f1_std": 0.0558,
       "train_macro_f1_mean": 0.9058,
       "overfit_gap_macro_f1": 0.1537
     },
     {
-      "model": "linear_svm",
-      "model_label": "Linear SVM",
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
       "is_baseline": false,
-      "oof_macro_f1": 0.7585,
-      "oof_weighted_f1": 0.7643,
-      "oof_accuracy": 0.7636,
-      "oof_precision_pos": 0.7083,
+      "oof_macro_f1": 0.7413,
+      "oof_macro_f1_ci_low": 0.6264,
+      "oof_macro_f1_ci_high": 0.8534,
+      "p_vs_dummy_stratified": 0.0,
+      "oof_weighted_f1": 0.7467,
+      "oof_accuracy": 0.7455,
+      "oof_precision_pos": 0.68,
       "oof_recall_pos": 0.7391,
-      "oof_f1_pos": 0.7234,
-      "oof_roc_auc": 0.7677,
-      "fold_macro_f1_mean": 0.7521,
-      "fold_macro_f1_std": 0.0558,
-      "train_macro_f1_mean": 0.9198,
-      "overfit_gap_macro_f1": 0.1677
+      "oof_f1_pos": 0.7083,
+      "oof_roc_auc": 0.7989,
+      "fold_macro_f1_mean": 0.7333,
+      "fold_macro_f1_std": 0.0778,
+      "train_macro_f1_mean": 0.9105,
+      "overfit_gap_macro_f1": 0.1772
+    },
+    {
+      "model": "logistic_regression_selected",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "oof_macro_f1": 0.7385,
+      "oof_macro_f1_ci_low": 0.6131,
+      "oof_macro_f1_ci_high": 0.8541,
+      "p_vs_dummy_stratified": 0.0,
+      "oof_weighted_f1": 0.7455,
+      "oof_accuracy": 0.7455,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957,
+      "oof_roc_auc": 0.7486,
+      "fold_macro_f1_mean": 0.7355,
+      "fold_macro_f1_std": 0.1057,
+      "train_macro_f1_mean": 0.8728,
+      "overfit_gap_macro_f1": 0.1373
     },
     {
       "model": "random_forest",
       "model_label": "Random Forest (Constrained)",
       "is_baseline": false,
-      "oof_macro_f1": 0.697,
-      "oof_weighted_f1": 0.7069,
-      "oof_accuracy": 0.7091,
-      "oof_precision_pos": 0.6667,
-      "oof_recall_pos": 0.6087,
-      "oof_f1_pos": 0.6364,
-      "oof_roc_auc": 0.7323,
-      "fold_macro_f1_mean": 0.695,
-      "fold_macro_f1_std": 0.1246,
-      "train_macro_f1_mean": 0.9198,
-      "overfit_gap_macro_f1": 0.2247
+      "oof_macro_f1": 0.7348,
+      "oof_macro_f1_ci_low": 0.6099,
+      "oof_macro_f1_ci_high": 0.8625,
+      "p_vs_dummy_stratified": 0.0,
+      "oof_weighted_f1": 0.7435,
+      "oof_accuracy": 0.7455,
+      "oof_precision_pos": 0.7143,
+      "oof_recall_pos": 0.6522,
+      "oof_f1_pos": 0.6818,
+      "oof_roc_auc": 0.7948,
+      "fold_macro_f1_mean": 0.7351,
+      "fold_macro_f1_std": 0.1384,
+      "train_macro_f1_mean": 0.9091,
+      "overfit_gap_macro_f1": 0.174
     },
     {
       "model": "dummy_stratified",
       "model_label": "Dummy (Stratified)",
       "is_baseline": true,
       "oof_macro_f1": 0.3969,
+      "oof_macro_f1_ci_low": 0.2873,
+      "oof_macro_f1_ci_high": 0.5229,
+      "p_vs_dummy_stratified": NaN,
       "oof_weighted_f1": 0.4274,
       "oof_accuracy": 0.4545,
       "oof_precision_pos": 0.2667,
@@ -80,6 +111,9 @@
       "model_label": "Dummy (Most Frequent)",
       "is_baseline": true,
       "oof_macro_f1": 0.3678,
+      "oof_macro_f1_ci_low": 0.3125,
+      "oof_macro_f1_ci_high": 0.4149,
+      "p_vs_dummy_stratified": 0.683,
       "oof_weighted_f1": 0.428,
       "oof_accuracy": 0.5818,
       "oof_precision_pos": 0.0,
@@ -120,14 +154,26 @@
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
-      "tn": 25,
-      "fp": 7,
+      "tn": 24,
+      "fp": 8,
       "fn": 6,
       "tp": 17,
-      "oof_macro_f1": 0.7585,
-      "oof_precision_pos": 0.7083,
+      "oof_macro_f1": 0.7413,
+      "oof_precision_pos": 0.68,
       "oof_recall_pos": 0.7391,
-      "oof_f1_pos": 0.7234
+      "oof_f1_pos": 0.7083
+    },
+    {
+      "model": "logistic_regression_selected",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "tn": 25,
+      "fp": 7,
+      "fn": 7,
+      "tp": 16,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
     },
     {
       "model": "linear_svm",
@@ -144,14 +190,14 @@
     {
       "model": "random_forest",
       "model_label": "Random Forest (Constrained)",
-      "tn": 25,
-      "fp": 7,
-      "fn": 9,
-      "tp": 14,
-      "oof_macro_f1": 0.697,
-      "oof_precision_pos": 0.6667,
-      "oof_recall_pos": 0.6087,
-      "oof_f1_pos": 0.6364
+      "tn": 26,
+      "fp": 6,
+      "fn": 8,
+      "tp": 15,
+      "oof_macro_f1": 0.7348,
+      "oof_precision_pos": 0.7143,
+      "oof_recall_pos": 0.6522,
+      "oof_f1_pos": 0.6818
     }
   ],
   "top_features_lr": [
@@ -159,86 +205,76 @@
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
-      "feature": "youtube_share",
-      "importance_mean": 0.25658,
-      "importance_std": 0.12749,
-      "is_best_model": true
+      "feature": "asp_mean_passing",
+      "importance_mean": 0.24588,
+      "importance_std": 0.1073,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
-      "feature": "asp_mean_passing",
-      "importance_mean": 0.24887,
-      "importance_std": 0.10441,
-      "is_best_model": true
+      "feature": "youtube_share",
+      "importance_mean": 0.24188,
+      "importance_std": 0.10568,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
       "feature": "total_sentences",
-      "importance_mean": 0.20138,
-      "importance_std": 0.08781,
-      "is_best_model": true
+      "importance_mean": 0.20815,
+      "importance_std": 0.09588,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
       "feature": "n_texts",
-      "importance_mean": 0.19602,
-      "importance_std": 0.08393,
-      "is_best_model": true
+      "importance_mean": 0.20278,
+      "importance_std": 0.0937,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
       "feature": "asp_present_positioning",
-      "importance_mean": 0.14905,
-      "importance_std": 0.07936,
-      "is_best_model": true
+      "importance_mean": 0.16564,
+      "importance_std": 0.11126,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
       "feature": "asp_present_defending",
-      "importance_mean": -0.13868,
-      "importance_std": 0.09518,
-      "is_best_model": true
-    },
-    {
-      "model": "logistic_regression",
-      "model_label": "Logistic Regression (L2)",
-      "importance_type": "standardized_coef",
-      "feature": "sentences_per_comment",
-      "importance_mean": 0.13599,
-      "importance_std": 0.10057,
-      "is_best_model": true
+      "importance_mean": -0.13165,
+      "importance_std": 0.076,
+      "is_best_model": false
     },
     {
       "model": "logistic_regression",
       "model_label": "Logistic Regression (L2)",
       "importance_type": "standardized_coef",
       "feature": "asp_present_finishing",
-      "importance_mean": 0.12762,
-      "importance_std": 0.12199,
-      "is_best_model": true
+      "importance_mean": 0.12798,
+      "importance_std": 0.12419,
+      "is_best_model": false
+    },
+    {
+      "model": "logistic_regression",
+      "model_label": "Logistic Regression (L2)",
+      "importance_type": "standardized_coef",
+      "feature": "sentences_per_comment",
+      "importance_mean": 0.10989,
+      "importance_std": 0.05941,
+      "is_best_model": false
     }
   ],
   "ablation_summary": [
-    {
-      "feature_set": "all_text_features",
-      "model_label": "Logistic Regression (L2)",
-      "is_baseline": false,
-      "n_features": 42,
-      "oof_macro_f1": 0.7585,
-      "oof_precision_pos": 0.7083,
-      "oof_recall_pos": 0.7391,
-      "oof_f1_pos": 0.7234
-    },
     {
       "feature_set": "all_text_features",
       "model_label": "Linear SVM",
@@ -251,13 +287,33 @@
     },
     {
       "feature_set": "all_text_features",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 42,
+      "oof_macro_f1": 0.7413,
+      "oof_precision_pos": 0.68,
+      "oof_recall_pos": 0.7391,
+      "oof_f1_pos": 0.7083
+    },
+    {
+      "feature_set": "all_text_features",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "n_features": 42,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
+    },
+    {
+      "feature_set": "all_text_features",
       "model_label": "Random Forest (Constrained)",
       "is_baseline": false,
       "n_features": 42,
-      "oof_macro_f1": 0.697,
-      "oof_precision_pos": 0.6667,
-      "oof_recall_pos": 0.6087,
-      "oof_f1_pos": 0.6364
+      "oof_macro_f1": 0.7348,
+      "oof_precision_pos": 0.7143,
+      "oof_recall_pos": 0.6522,
+      "oof_f1_pos": 0.6818
     },
     {
       "feature_set": "all_text_features",
@@ -278,6 +334,36 @@
       "oof_precision_pos": 0.0,
       "oof_recall_pos": 0.0,
       "oof_f1_pos": 0.0
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Random Forest (Constrained)",
+      "is_baseline": false,
+      "n_features": 38,
+      "oof_macro_f1": 0.5967,
+      "oof_precision_pos": 0.5185,
+      "oof_recall_pos": 0.6087,
+      "oof_f1_pos": 0.56
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "n_features": 38,
+      "oof_macro_f1": 0.5768,
+      "oof_precision_pos": 0.5,
+      "oof_recall_pos": 0.5652,
+      "oof_f1_pos": 0.5306
+    },
+    {
+      "feature_set": "pure_sentiment_aspect",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 38,
+      "oof_macro_f1": 0.5768,
+      "oof_precision_pos": 0.5,
+      "oof_recall_pos": 0.5652,
+      "oof_f1_pos": 0.5306
     },
     {
       "feature_set": "pure_sentiment_aspect",
@@ -291,26 +377,6 @@
     },
     {
       "feature_set": "pure_sentiment_aspect",
-      "model_label": "Logistic Regression (L2)",
-      "is_baseline": false,
-      "n_features": 38,
-      "oof_macro_f1": 0.5728,
-      "oof_precision_pos": 0.5,
-      "oof_recall_pos": 0.5217,
-      "oof_f1_pos": 0.5106
-    },
-    {
-      "feature_set": "pure_sentiment_aspect",
-      "model_label": "Random Forest (Constrained)",
-      "is_baseline": false,
-      "n_features": 38,
-      "oof_macro_f1": 0.5227,
-      "oof_precision_pos": 0.45,
-      "oof_recall_pos": 0.3913,
-      "oof_f1_pos": 0.4186
-    },
-    {
-      "feature_set": "pure_sentiment_aspect",
       "model_label": "Dummy (Stratified)",
       "is_baseline": true,
       "n_features": 38,
@@ -331,32 +397,42 @@
     },
     {
       "feature_set": "compact_top_aspects",
-      "model_label": "Logistic Regression (L2)",
-      "is_baseline": false,
-      "n_features": 20,
-      "oof_macro_f1": 0.8308,
-      "oof_precision_pos": 0.8182,
-      "oof_recall_pos": 0.7826,
-      "oof_f1_pos": 0.8
-    },
-    {
-      "feature_set": "compact_top_aspects",
       "model_label": "Linear SVM",
       "is_baseline": false,
       "n_features": 20,
-      "oof_macro_f1": 0.7932,
-      "oof_precision_pos": 0.7727,
-      "oof_recall_pos": 0.7391,
-      "oof_f1_pos": 0.7556
+      "oof_macro_f1": 0.8132,
+      "oof_precision_pos": 0.7826,
+      "oof_recall_pos": 0.7826,
+      "oof_f1_pos": 0.7826
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_features": 20,
+      "oof_macro_f1": 0.7957,
+      "oof_precision_pos": 0.75,
+      "oof_recall_pos": 0.7826,
+      "oof_f1_pos": 0.766
+    },
+    {
+      "feature_set": "compact_top_aspects",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "n_features": 20,
+      "oof_macro_f1": 0.7957,
+      "oof_precision_pos": 0.75,
+      "oof_recall_pos": 0.7826,
+      "oof_f1_pos": 0.766
     },
     {
       "feature_set": "compact_top_aspects",
       "model_label": "Random Forest (Constrained)",
       "is_baseline": false,
       "n_features": 20,
-      "oof_macro_f1": 0.7304,
-      "oof_precision_pos": 0.7368,
-      "oof_recall_pos": 0.6087,
+      "oof_macro_f1": 0.7418,
+      "oof_precision_pos": 0.8125,
+      "oof_recall_pos": 0.5652,
       "oof_f1_pos": 0.6667
     },
     {
@@ -383,16 +459,6 @@
   "sensitivity_summary": [
     {
       "cohort_label": "Eligible (n_texts>=10, n=55)",
-      "model_label": "Logistic Regression (L2)",
-      "is_baseline": false,
-      "n_samples": 55,
-      "oof_macro_f1": 0.7585,
-      "oof_precision_pos": 0.7083,
-      "oof_recall_pos": 0.7391,
-      "oof_f1_pos": 0.7234
-    },
-    {
-      "cohort_label": "Eligible (n_texts>=10, n=55)",
       "model_label": "Linear SVM",
       "is_baseline": false,
       "n_samples": 55,
@@ -403,13 +469,33 @@
     },
     {
       "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Logistic Regression (L2)",
+      "is_baseline": false,
+      "n_samples": 55,
+      "oof_macro_f1": 0.7413,
+      "oof_precision_pos": 0.68,
+      "oof_recall_pos": 0.7391,
+      "oof_f1_pos": 0.7083
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "n_samples": 55,
+      "oof_macro_f1": 0.7385,
+      "oof_precision_pos": 0.6957,
+      "oof_recall_pos": 0.6957,
+      "oof_f1_pos": 0.6957
+    },
+    {
+      "cohort_label": "Eligible (n_texts>=10, n=55)",
       "model_label": "Random Forest (Constrained)",
       "is_baseline": false,
       "n_samples": 55,
-      "oof_macro_f1": 0.697,
-      "oof_precision_pos": 0.6667,
-      "oof_recall_pos": 0.6087,
-      "oof_f1_pos": 0.6364
+      "oof_macro_f1": 0.7348,
+      "oof_precision_pos": 0.7143,
+      "oof_recall_pos": 0.6522,
+      "oof_f1_pos": 0.6818
     },
     {
       "cohort_label": "Eligible (n_texts>=10, n=55)",
@@ -436,30 +522,40 @@
       "model_label": "Random Forest (Constrained)",
       "is_baseline": false,
       "n_samples": 48,
-      "oof_macro_f1": 0.7,
-      "oof_precision_pos": 0.6842,
-      "oof_recall_pos": 0.619,
-      "oof_f1_pos": 0.65
+      "oof_macro_f1": 0.746,
+      "oof_precision_pos": 0.7143,
+      "oof_recall_pos": 0.7143,
+      "oof_f1_pos": 0.7143
+    },
+    {
+      "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
+      "model_label": "Logistic Regression (L2 + SelectKBest)",
+      "is_baseline": false,
+      "n_samples": 48,
+      "oof_macro_f1": 0.6841,
+      "oof_precision_pos": 0.6364,
+      "oof_recall_pos": 0.6667,
+      "oof_f1_pos": 0.6512
     },
     {
       "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
       "model_label": "Logistic Regression (L2)",
       "is_baseline": false,
       "n_samples": 48,
-      "oof_macro_f1": 0.6643,
-      "oof_precision_pos": 0.6087,
-      "oof_recall_pos": 0.6667,
-      "oof_f1_pos": 0.6364
+      "oof_macro_f1": 0.6419,
+      "oof_precision_pos": 0.5909,
+      "oof_recall_pos": 0.619,
+      "oof_f1_pos": 0.6047
     },
     {
       "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
       "model_label": "Linear SVM",
       "is_baseline": false,
       "n_samples": 48,
-      "oof_macro_f1": 0.6381,
-      "oof_precision_pos": 0.6,
+      "oof_macro_f1": 0.619,
+      "oof_precision_pos": 0.5714,
       "oof_recall_pos": 0.5714,
-      "oof_f1_pos": 0.5854
+      "oof_f1_pos": 0.5714
     },
     {
       "cohort_label": "Sufficient Only (n_texts>=30, n=48)",
@@ -504,33 +600,33 @@
     "track_3_vader_sentiment": {
       "scope": "Stage D sentence-level VADER + FOOTBALL_LEXICON (98 valid linked sentences)",
       "status": "LENGKAP (136/136)",
-      "accuracy": 0.5204,
+      "accuracy": 0.52,
       "correct": 51,
       "total": 98,
-      "macro_f1": 0.4973,
+      "macro_f1": 0.497,
       "per_class": {
         "positive": {
-          "precision": 0.587,
-          "recall": 0.6136,
+          "precision": 0.59,
+          "recall": 0.61,
           "f1": 0.6,
           "support": 44
         },
         "neutral": {
           "precision": 0.5,
-          "recall": 0.4839,
-          "f1": 0.4918,
+          "recall": 0.48,
+          "f1": 0.49,
           "support": 31
         },
         "negative": {
-          "precision": 0.4091,
-          "recall": 0.3913,
+          "precision": 0.41,
+          "recall": 0.39,
           "f1": 0.4,
           "support": 23
         }
       },
-      "aspect_precision": 0.5238,
-      "aspect_recall": 0.2821,
-      "kappa_sentiment": 0.6479,
+      "aspect_precision": 0.524,
+      "aspect_recall": 0.282,
+      "kappa_sentiment": 0.61,
       "target": ">= 75% (BELOW TARGET; retained per docs/decisions.md 2026-12-05)"
     },
     "track_4_supervised_classification": {
@@ -549,15 +645,18 @@
       "primary_metric": "oof_macro_f1",
       "cv_protocol": "Nested Stratified 5-Fold Outer / 3-Fold Inner CV",
       "best_model": {
-        "key": "logistic_regression",
-        "label": "Logistic Regression (L2)",
+        "key": "linear_svm",
+        "label": "Linear SVM",
         "oof_macro_f1": 0.7585,
+        "oof_macro_f1_ci_low": 0.647,
+        "oof_macro_f1_ci_high": 0.87,
+        "p_vs_dummy_stratified": 0.0,
         "oof_weighted_f1": 0.7643,
         "oof_accuracy": 0.7636,
         "oof_precision_pos": 0.7083,
         "oof_recall_pos": 0.7391,
         "oof_f1_pos": 0.7234,
-        "oof_roc_auc": 0.7921,
+        "oof_roc_auc": 0.803,
         "fold_macro_f1_mean": 0.7521,
         "fold_macro_f1_std": 0.0558,
         "train_macro_f1_mean": 0.9058,
@@ -570,11 +669,11 @@
         "gain_over_best_baseline_macro_f1": 0.3616
       },
       "pure_sentiment_aspect_ablation_best": {
-        "model": "Linear SVM",
-        "oof_macro_f1": 0.5768,
-        "oof_precision_pos": 0.5,
-        "oof_recall_pos": 0.5652,
-        "oof_f1_pos": 0.5306
+        "model": "Random Forest (Constrained)",
+        "oof_macro_f1": 0.5967,
+        "oof_precision_pos": 0.5185,
+        "oof_recall_pos": 0.6087,
+        "oof_f1_pos": 0.56
       },
       "text_quality_score_excluded_for_leakage_safety": true,
       "aspect_missing_vs_neutral_audit": {

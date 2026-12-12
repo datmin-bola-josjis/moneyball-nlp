@@ -44,6 +44,25 @@ Skrip `src/link/resolve.py` (`make link`) membersihkan URL, menjaga filter bahas
 | Brenden Aaronson | Leeds United | MID | 65 | +0.250 | -0.92 | di bawah median | stamina(+0.58, n=3) |
 | Rodrigo Bentancur | Tottenham Hotspur | MID | 60 | +0.213 | +0.39 | di atas median | passing(+0.33, n=4) |
 
+### Ringkasan EDA & Keterwakilan Sampel (`src/eda/`)
+
+- **Uji keterwakilan sampel (70 vs 270 populasi):** seluruh 5 variabel kontinu lolos uji Mann-Whitney U & 2-Sample KS (α = 0.05).
+- **Aspek paling informatif:** `passing` (Spearman ρ = **+0.000** terhadap `rating_pos_zscore`).
+
+### Klasifikasi Supervised `rating_above_median` (Nested Stratified 5-Fold CV, `src/ml/`)
+
+| Model | OOF Macro-F1 | 95% Bootstrap CI | p vs Dummy | Accuracy | Overfit Δ |
+|---|---:|---|---:|---:|---:|
+| Linear SVM | 0.7585 | [0.647, 0.870] | 0.0000 | 0.7636 | +0.1537 |
+| Logistic Regression (L2) | 0.7413 | [0.626, 0.853] | 0.0000 | 0.7455 | +0.1772 |
+| Logistic Regression (L2 + SelectKBest) | 0.7385 | [0.613, 0.854] | 0.0000 | 0.7455 | +0.1373 |
+| Random Forest (Constrained) | 0.7348 | [0.610, 0.863] | 0.0000 | 0.7455 | +0.1740 |
+| Dummy (Stratified) | 0.3969 | [0.287, 0.523] | — | 0.4545 | -0.0056 |
+| Dummy (Most Frequent) | 0.3678 | [0.312, 0.415] | 0.6830 | 0.5818 | +0.0005 |
+- **Uji ablasi (`pure_sentiment_aspect`, tanpa fitur volume/YouTube):** model terbaik (Random Forest (Constrained)) mencapai OOF Macro-F1 **0.5967**, mengindikasikan adanya pengaruh atensi media di samping sinyal sentimen murni.
+- **5 Jalur Evaluasi Terpisah:** Track 1 Retrieval (0/100), Track 2 Linking (98.0%), Track 3 VADER (52.0%), Track 4 Supervised (Linear SVM: Macro-F1 0.758), Track 5 Kandidat Undervalued (1/3 (33.3%)).
+- **Error analysis klasifikasi:** **7** False Positive (volume tinggi/pujian suportif namun rating rendah) dan **6** False Negative (rating solid namun sepi liputan YouTube).
+
 ## 7. Keterbatasan dan Kepatuhan Skema
 
 - **Sampel & ruang lingkup:** hanya 70 pemain sampel berstrata pada satu liga (Premier League) dan satu musim (2025/26).
