@@ -1,0 +1,151 @@
+{
+  "principle": "Five evaluation tracks are strictly separated: retrieval relevance, entity linking, VADER sentence sentiment, supervised player classification, and rule-based undervalued validation.",
+  "track_1_retrieval_relevance": {
+    "scope": "Stage B scraping quality (100 random comments per source, human-labelled)",
+    "status": "UNMEASURED_SUPERSEDED",
+    "human_labels_completed": 0,
+    "target": ">= 85%",
+    "note": "Prior 94% Reddit report is SUPERSEDED (stale sample + AI-assisted labels); active sheets remain 0/100."
+  },
+  "track_2_entity_linking": {
+    "scope": "Stage C sentence-level entity linking precision (100 manual sentences, 4 annotators)",
+    "status": "LENGKAP (136/136)",
+    "precision": 0.98,
+    "correct": 98,
+    "total": 100,
+    "kappa_link": 0.0,
+    "kappa_note": "kappa=0.00 reflects kappa paradox at 98% positive prevalence (p_e ~= 1.0), not annotator disagreement.",
+    "target": ">= 85% (PASS)"
+  },
+  "track_3_vader_sentiment": {
+    "scope": "Stage D sentence-level VADER + FOOTBALL_LEXICON (98 valid linked sentences)",
+    "status": "LENGKAP (136/136)",
+    "accuracy": 0.5204,
+    "correct": 51,
+    "total": 98,
+    "macro_f1": 0.4973,
+    "per_class": {
+      "positive": {
+        "precision": 0.587,
+        "recall": 0.6136,
+        "f1": 0.6,
+        "support": 44
+      },
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.4839,
+        "f1": 0.4918,
+        "support": 31
+      },
+      "negative": {
+        "precision": 0.4091,
+        "recall": 0.3913,
+        "f1": 0.4,
+        "support": 23
+      }
+    },
+    "aspect_precision": 0.5238,
+    "aspect_recall": 0.2821,
+    "kappa_sentiment": 0.6479,
+    "target": ">= 75% (BELOW TARGET; retained per docs/decisions.md 2026-12-05)"
+  },
+  "track_4_supervised_classification": {
+    "scope": "CRISP-DM Modeling — player-level binary classification of rating_above_median using text-only features",
+    "research_question": "Seberapa baik informasi sentimen dan aspek dari diskusi publik dapat mengklasifikasikan pemain yang memiliki rating performa di atas median kelompok posisinya?",
+    "data_source_mode": "processed_parquet",
+    "excluded_counts": {
+      "total_locked_sample": 70,
+      "excluded_missing_rating_na": 10,
+      "excluded_below_min_texts": 6,
+      "excluded_both_na_and_below_min_texts": 1,
+      "eligible_final_n": 55,
+      "positive_above_median_n": 23,
+      "negative_at_or_below_median_n": 32
+    },
+    "primary_metric": "oof_macro_f1",
+    "cv_protocol": "Nested Stratified 5-Fold Outer / 3-Fold Inner CV",
+    "best_model": {
+      "key": "logistic_regression",
+      "label": "Logistic Regression (L2)",
+      "oof_macro_f1": 0.7585,
+      "oof_weighted_f1": 0.7643,
+      "oof_accuracy": 0.7636,
+      "oof_precision_pos": 0.7083,
+      "oof_recall_pos": 0.7391,
+      "oof_f1_pos": 0.7234,
+      "oof_roc_auc": 0.7921,
+      "fold_macro_f1_mean": 0.7521,
+      "fold_macro_f1_std": 0.0558,
+      "train_macro_f1_mean": 0.9058,
+      "overfit_gap_macro_f1": 0.1537
+    },
+    "baselines": {
+      "dummy_most_frequent_macro_f1": 0.3678,
+      "dummy_stratified_macro_f1": 0.3969,
+      "beats_best_baseline": true,
+      "gain_over_best_baseline_macro_f1": 0.3616
+    },
+    "pure_sentiment_aspect_ablation_best": {
+      "model": "Linear SVM",
+      "oof_macro_f1": 0.5768,
+      "oof_precision_pos": 0.5,
+      "oof_recall_pos": 0.5652,
+      "oof_f1_pos": 0.5306
+    },
+    "text_quality_score_excluded_for_leakage_safety": true,
+    "aspect_missing_vs_neutral_audit": {
+      "finishing": {
+        "observed_players": 50,
+        "no_evidence_players_nan": 5,
+        "neutral_zero_with_evidence": 1
+      },
+      "passing": {
+        "observed_players": 38,
+        "no_evidence_players_nan": 17,
+        "neutral_zero_with_evidence": 1
+      },
+      "defending": {
+        "observed_players": 28,
+        "no_evidence_players_nan": 27,
+        "neutral_zero_with_evidence": 0
+      },
+      "stamina": {
+        "observed_players": 15,
+        "no_evidence_players_nan": 40,
+        "neutral_zero_with_evidence": 1
+      },
+      "dribbling": {
+        "observed_players": 15,
+        "no_evidence_players_nan": 40,
+        "neutral_zero_with_evidence": 0
+      },
+      "pace": {
+        "observed_players": 24,
+        "no_evidence_players_nan": 31,
+        "neutral_zero_with_evidence": 3
+      },
+      "positioning": {
+        "observed_players": 30,
+        "no_evidence_players_nan": 25,
+        "neutral_zero_with_evidence": 2
+      },
+      "mentality": {
+        "observed_players": 28,
+        "no_evidence_players_nan": 27,
+        "neutral_zero_with_evidence": 3
+      }
+    }
+  },
+  "track_5_undervalued_candidate_validation": {
+    "scope": "Stage E rule-based shortlist (TQS >= p75 & value <= p40 & bukti cukup -> checked vs rating_above_median)",
+    "initial_candidates": 4,
+    "unrated_candidates": 1,
+    "validated_above_median": 1,
+    "validated_below_median": 2,
+    "hit_rate_display": "1/3 (33%)",
+    "validated_undervalued_players": [
+      "Rodrigo Bentancur (Tottenham Hotspur, MID, z=+0.39, €23.4M)"
+    ],
+    "thresholds_preserved": true
+  }
+}

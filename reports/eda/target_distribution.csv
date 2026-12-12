@@ -1,0 +1,5 @@
+cohort,n_total,n_positive_above_median,n_negative_at_or_below_median,n_missing_na,positive_pct_of_rated,negative_pct_of_rated,imbalance_ratio_maj_to_min
+all_sample_players,70,26,34,10,43.33,56.67,1.308
+all_rated_players,60,26,34,0,43.33,56.67,1.308
+classification_eligible_n>=10,55,23,32,0,41.82,58.18,1.391
+sensitivity_sufficient_n>=30,48,21,27,0,43.75,56.25,1.286

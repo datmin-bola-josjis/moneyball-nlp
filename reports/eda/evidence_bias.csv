@@ -1,0 +1,4 @@
+evidence_level,n_players,share_pct,n_rated,above_median_rate_pct,market_value_median_m,market_value_mean_m,comments_median,sentences_median,reddit_sentences_mean,youtube_sentences_mean,rating_z_mean
+bukti cukup,57,81.43,48,43.75,28.15,32.68,63.0,60.0,54.6,14.8,-0.0018
+bukti terbatas,7,10.0,7,28.57,11.25,21.65,18.0,17.0,13.0,5.3,-0.3294
+bukti tidak cukup,6,8.57,5,60.0,19.17,20.4,3.5,3.5,1.7,1.7,0.0175

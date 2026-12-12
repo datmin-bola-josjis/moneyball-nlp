@@ -1,0 +1,22 @@
+variable,category,count,pct
+position_group,DEF,18,25.71
+position_group,GK,18,25.71
+position_group,FWD,17,24.29
+position_group,MID,17,24.29
+price_quartile,Q4,18,25.71
+price_quartile,Q1,18,25.71
+price_quartile,Q3,17,24.29
+price_quartile,Q2,17,24.29
+evidence_level,bukti cukup,57,81.43
+evidence_level,bukti terbatas,7,10.0
+evidence_level,bukti tidak cukup,6,8.57
+dominant_sentiment,positive,66,94.29
+dominant_sentiment,negative,3,4.29
+dominant_sentiment,neutral,1,1.43
+rating_above_median,False,34,48.57
+rating_above_median,True,26,37.14
+rating_above_median,<NA>,10,14.29
+undervalued_flag,False,69,98.57
+undervalued_flag,True,1,1.43
+hidden_gem_flag,False,70,100.0
+overhyped_flag,False,70,100.0

@@ -25,7 +25,6 @@ matplotlib.use("Agg")  # no display needed
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-import plotly.offline as plotly_offline  # noqa: E402
 
 from src.config import ROOT, load_config  # noqa: E402
 from src.viz.dashboard_assets import DASHBOARD_CSS, DASHBOARD_HTML, DASHBOARD_JS  # noqa: E402
@@ -421,7 +420,12 @@ def write_dashboard(
 
     payload = build_dashboard_payload(summary_df, analysis_df, cfg)
     (dashboard_dir / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    (vendor_dir / "plotly.min.js").write_text(plotly_offline.get_plotlyjs(), encoding="utf-8")
+    try:
+        import plotly.offline as plotly_offline
+
+        (vendor_dir / "plotly.min.js").write_text(plotly_offline.get_plotlyjs(), encoding="utf-8")
+    except ImportError:
+        log.warning("plotly is not installed; skipping vendor/plotly.min.js generation")
     (dashboard_dir / "styles.css").write_text(DASHBOARD_CSS, encoding="utf-8")
     (dashboard_dir / "app.js").write_text(DASHBOARD_JS, encoding="utf-8")
     index_path = dashboard_dir / "index.html"

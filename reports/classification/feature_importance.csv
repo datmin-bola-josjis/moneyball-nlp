@@ -1,0 +1,253 @@
+model,model_label,importance_type,feature,importance_mean,importance_std,is_best_model
+logistic_regression,Logistic Regression (L2),standardized_coef,dominant_sentiment_positive,-0.01462,0.06349,True
+logistic_regression,Logistic Regression (L2),standardized_coef,player_aspect_weighted_mean,0.05821,0.04849,True
+logistic_regression,Logistic Regression (L2),standardized_coef,aspect_pos_ratio,-0.00058,0.04467,True
+logistic_regression,Logistic Regression (L2),standardized_coef,aspect_neu_ratio,0.08808,0.05662,True
+logistic_regression,Logistic Regression (L2),standardized_coef,aspect_neg_ratio,-0.06919,0.02992,True
+logistic_regression,Logistic Regression (L2),standardized_coef,n_aspects_covered,0.00328,0.02401,True
+logistic_regression,Logistic Regression (L2),standardized_coef,aspect_mention_rate,-0.05825,0.03565,True
+logistic_regression,Logistic Regression (L2),standardized_coef,aspect_avg_word_count,0.04308,0.03377,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_sent_mean,0.06707,0.02105,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_sent_std,0.06572,0.04523,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_pos_ratio,-0.01235,0.01607,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_neu_ratio,0.06394,0.0287,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_neg_ratio,-0.03318,0.02231,True
+logistic_regression,Logistic Regression (L2),standardized_coef,all_avg_word_count,0.01788,0.02059,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_finishing,0.12762,0.12199,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_passing,-0.04468,0.06237,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_defending,-0.13868,0.09518,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_stamina,0.08392,0.03867,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_dribbling,-0.06642,0.03958,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_pace,-0.0362,0.03648,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_positioning,0.14905,0.07936,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_present_mentality,-0.01047,0.01654,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_finishing,0.06946,0.03527,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_passing,0.24887,0.10441,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_defending,-0.05956,0.06132,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_stamina,-0.06433,0.02466,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_dribbling,-0.07601,0.06175,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_pace,0.04164,0.03398,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_positioning,0.08951,0.0608,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_mean_mentality,0.09335,0.05237,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_finishing,-0.079,0.05821,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_passing,0.08461,0.05897,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_defending,-0.07334,0.07244,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_stamina,-0.01322,0.02751,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_dribbling,-0.09313,0.04331,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_pace,-0.07883,0.05603,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_positioning,-0.00579,0.0294,True
+logistic_regression,Logistic Regression (L2),standardized_coef,asp_share_mentality,-0.0456,0.02045,True
+logistic_regression,Logistic Regression (L2),standardized_coef,n_texts,0.19602,0.08393,True
+logistic_regression,Logistic Regression (L2),standardized_coef,total_sentences,0.20138,0.08781,True
+logistic_regression,Logistic Regression (L2),standardized_coef,youtube_share,0.25658,0.12749,True
+logistic_regression,Logistic Regression (L2),standardized_coef,sentences_per_comment,0.13599,0.10057,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,dominant_sentiment_positive,-0.01609,0.03598,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,player_aspect_weighted_mean,0.00564,0.0126,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,aspect_pos_ratio,0.00939,0.01329,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,aspect_neu_ratio,0.01333,0.01862,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,aspect_neg_ratio,0.02706,0.05067,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,n_aspects_covered,0.00573,0.01816,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,aspect_mention_rate,0.01879,0.02895,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,aspect_avg_word_count,-0.00715,0.03817,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_sent_mean,0.00394,0.00831,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_sent_std,0.01559,0.04092,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_pos_ratio,0.0,0.0,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_neu_ratio,0.03756,0.05457,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_neg_ratio,-0.00706,0.01579,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,all_avg_word_count,-0.00532,0.00785,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_finishing,-0.00733,0.0603,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_passing,0.0,0.0,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_defending,0.04619,0.05257,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_stamina,0.00958,0.02143,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_dribbling,0.00385,0.00861,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_pace,0.00027,0.01945,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_positioning,0.03527,0.04328,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_present_mentality,-0.00161,0.01627,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_finishing,0.02123,0.04194,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_passing,0.06199,0.05049,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_defending,0.0247,0.06314,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_stamina,0.00962,0.03738,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_dribbling,-0.00518,0.05611,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_pace,-0.00358,0.008,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_positioning,0.01898,0.03295,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_mean_mentality,-0.00114,0.05505,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_finishing,0.01155,0.0364,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_passing,-0.00109,0.04704,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_defending,0.02303,0.05438,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_stamina,0.00756,0.02239,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_dribbling,0.02135,0.03424,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_pace,-0.00536,0.01199,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_positioning,0.00577,0.03069,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,asp_share_mentality,0.00788,0.04442,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,n_texts,0.07355,0.08651,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,total_sentences,0.07981,0.07867,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,youtube_share,0.07316,0.07172,True
+logistic_regression,Logistic Regression (L2),permutation_oof_macro_f1,sentences_per_comment,0.00893,0.02316,True
+linear_svm,Linear SVM,standardized_coef,dominant_sentiment_positive,-0.03194,0.06584,False
+linear_svm,Linear SVM,standardized_coef,player_aspect_weighted_mean,0.01957,0.03666,False
+linear_svm,Linear SVM,standardized_coef,aspect_pos_ratio,-0.01115,0.02893,False
+linear_svm,Linear SVM,standardized_coef,aspect_neu_ratio,0.06039,0.04801,False
+linear_svm,Linear SVM,standardized_coef,aspect_neg_ratio,-0.03243,0.02794,False
+linear_svm,Linear SVM,standardized_coef,n_aspects_covered,-0.00695,0.02323,False
+linear_svm,Linear SVM,standardized_coef,aspect_mention_rate,-0.03969,0.0317,False
+linear_svm,Linear SVM,standardized_coef,aspect_avg_word_count,0.02585,0.03128,False
+linear_svm,Linear SVM,standardized_coef,all_sent_mean,0.047,0.0201,False
+linear_svm,Linear SVM,standardized_coef,all_sent_std,0.03298,0.03284,False
+linear_svm,Linear SVM,standardized_coef,all_pos_ratio,-0.01479,0.02235,False
+linear_svm,Linear SVM,standardized_coef,all_neu_ratio,0.04678,0.01931,False
+linear_svm,Linear SVM,standardized_coef,all_neg_ratio,-0.01641,0.01899,False
+linear_svm,Linear SVM,standardized_coef,all_avg_word_count,0.0188,0.01005,False
+linear_svm,Linear SVM,standardized_coef,asp_present_finishing,0.09207,0.04736,False
+linear_svm,Linear SVM,standardized_coef,asp_present_passing,-0.05128,0.09275,False
+linear_svm,Linear SVM,standardized_coef,asp_present_defending,-0.09478,0.06502,False
+linear_svm,Linear SVM,standardized_coef,asp_present_stamina,0.06181,0.04634,False
+linear_svm,Linear SVM,standardized_coef,asp_present_dribbling,-0.04753,0.0385,False
+linear_svm,Linear SVM,standardized_coef,asp_present_pace,-0.0495,0.0579,False
+linear_svm,Linear SVM,standardized_coef,asp_present_positioning,0.11204,0.05207,False
+linear_svm,Linear SVM,standardized_coef,asp_present_mentality,-0.01271,0.01372,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_finishing,0.04865,0.03379,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_passing,0.16185,0.07331,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_defending,-0.03108,0.03776,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_stamina,-0.03889,0.0367,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_dribbling,-0.07239,0.06273,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_pace,0.02389,0.01381,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_positioning,0.07655,0.0561,False
+linear_svm,Linear SVM,standardized_coef,asp_mean_mentality,0.05142,0.01766,False
+linear_svm,Linear SVM,standardized_coef,asp_share_finishing,-0.0809,0.07107,False
+linear_svm,Linear SVM,standardized_coef,asp_share_passing,0.07154,0.04662,False
+linear_svm,Linear SVM,standardized_coef,asp_share_defending,-0.02027,0.04988,False
+linear_svm,Linear SVM,standardized_coef,asp_share_stamina,-0.02212,0.03438,False
+linear_svm,Linear SVM,standardized_coef,asp_share_dribbling,-0.06397,0.02662,False
+linear_svm,Linear SVM,standardized_coef,asp_share_pace,-0.03451,0.01787,False
+linear_svm,Linear SVM,standardized_coef,asp_share_positioning,-0.00781,0.02532,False
+linear_svm,Linear SVM,standardized_coef,asp_share_mentality,-0.0199,0.02672,False
+linear_svm,Linear SVM,standardized_coef,n_texts,0.11692,0.05349,False
+linear_svm,Linear SVM,standardized_coef,total_sentences,0.12074,0.05396,False
+linear_svm,Linear SVM,standardized_coef,youtube_share,0.15915,0.07822,False
+linear_svm,Linear SVM,standardized_coef,sentences_per_comment,0.09465,0.05341,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,dominant_sentiment_positive,0.00582,0.01301,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,player_aspect_weighted_mean,-0.01073,0.01938,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,aspect_pos_ratio,0.0,0.0,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,aspect_neu_ratio,0.01879,0.04201,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,aspect_neg_ratio,-0.00894,0.01548,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,n_aspects_covered,0.0,0.0,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,aspect_mention_rate,-0.00536,0.01199,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,aspect_avg_word_count,-0.01609,0.03598,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_sent_mean,0.00027,0.01281,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_sent_std,-0.00348,0.02033,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_pos_ratio,0.0,0.0,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_neu_ratio,-0.00324,0.02006,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_neg_ratio,-0.01073,0.02399,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,all_avg_word_count,-0.00348,0.00779,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_finishing,0.02979,0.08307,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_passing,-0.01252,0.02798,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_defending,0.01873,0.05805,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_stamina,0.02593,0.05798,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_dribbling,-0.00715,0.01599,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_pace,-0.00894,0.01264,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_positioning,0.03458,0.04191,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_present_mentality,-0.00536,0.01199,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_finishing,-0.00518,0.02354,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_passing,0.0656,0.05471,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_defending,-0.011,0.0246,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_stamina,-0.00358,0.008,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_dribbling,0.00123,0.03148,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_pace,-0.00248,0.01497,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_positioning,-0.00051,0.02143,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_mean_mentality,-0.01082,0.04664,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_finishing,-0.01948,0.01814,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_passing,-0.00947,0.06644,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_defending,0.01152,0.02577,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_stamina,0.00852,0.01264,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_dribbling,0.01118,0.04758,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_pace,-0.00536,0.01199,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_positioning,-0.00348,0.00779,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,asp_share_mentality,-0.00903,0.01272,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,n_texts,0.05216,0.0621,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,total_sentences,0.0661,0.07736,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,youtube_share,0.10385,0.07985,False
+linear_svm,Linear SVM,permutation_oof_macro_f1,sentences_per_comment,0.00142,0.05365,False
+random_forest,Random Forest (Constrained),gini_importance,dominant_sentiment_positive,0.0,0.0,False
+random_forest,Random Forest (Constrained),gini_importance,player_aspect_weighted_mean,0.05569,0.01996,False
+random_forest,Random Forest (Constrained),gini_importance,aspect_pos_ratio,0.01824,0.00828,False
+random_forest,Random Forest (Constrained),gini_importance,aspect_neu_ratio,0.01254,0.00835,False
+random_forest,Random Forest (Constrained),gini_importance,aspect_neg_ratio,0.01562,0.0034,False
+random_forest,Random Forest (Constrained),gini_importance,n_aspects_covered,0.00373,0.0023,False
+random_forest,Random Forest (Constrained),gini_importance,aspect_mention_rate,0.03745,0.01384,False
+random_forest,Random Forest (Constrained),gini_importance,aspect_avg_word_count,0.01541,0.00885,False
+random_forest,Random Forest (Constrained),gini_importance,all_sent_mean,0.02902,0.01961,False
+random_forest,Random Forest (Constrained),gini_importance,all_sent_std,0.03254,0.01729,False
+random_forest,Random Forest (Constrained),gini_importance,all_pos_ratio,0.01151,0.00284,False
+random_forest,Random Forest (Constrained),gini_importance,all_neu_ratio,0.01128,0.00663,False
+random_forest,Random Forest (Constrained),gini_importance,all_neg_ratio,0.03123,0.01048,False
+random_forest,Random Forest (Constrained),gini_importance,all_avg_word_count,0.02924,0.0132,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_finishing,0.0,0.0,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_passing,0.00468,0.00394,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_defending,0.00895,0.00538,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_stamina,0.006,0.00629,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_dribbling,0.00417,0.00434,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_pace,0.00271,0.00188,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_positioning,0.01196,0.01041,False
+random_forest,Random Forest (Constrained),gini_importance,asp_present_mentality,0.00162,0.0016,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_finishing,0.01783,0.00874,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_passing,0.12864,0.02339,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_defending,0.01321,0.00913,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_stamina,0.00175,0.00267,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_dribbling,0.00144,0.00178,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_pace,0.00173,0.00248,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_positioning,0.01267,0.00713,False
+random_forest,Random Forest (Constrained),gini_importance,asp_mean_mentality,0.01413,0.00805,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_finishing,0.02726,0.0064,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_passing,0.01443,0.00766,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_defending,0.02154,0.01376,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_stamina,0.00891,0.00814,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_dribbling,0.00172,0.00236,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_pace,0.00962,0.00878,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_positioning,0.02347,0.01383,False
+random_forest,Random Forest (Constrained),gini_importance,asp_share_mentality,0.00963,0.00418,False
+random_forest,Random Forest (Constrained),gini_importance,n_texts,0.09761,0.02381,False
+random_forest,Random Forest (Constrained),gini_importance,total_sentences,0.11608,0.02752,False
+random_forest,Random Forest (Constrained),gini_importance,youtube_share,0.09564,0.01382,False
+random_forest,Random Forest (Constrained),gini_importance,sentences_per_comment,0.03911,0.01998,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,dominant_sentiment_positive,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,player_aspect_weighted_mean,-0.00969,0.08617,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,aspect_pos_ratio,0.01773,0.03964,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,aspect_neu_ratio,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,aspect_neg_ratio,0.02216,0.04955,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,n_aspects_covered,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,aspect_mention_rate,0.02493,0.05574,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,aspect_avg_word_count,0.00222,0.00496,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_sent_mean,-0.00715,0.01598,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_sent_std,-0.00536,0.01198,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_pos_ratio,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_neu_ratio,0.01773,0.03964,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_neg_ratio,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,all_avg_word_count,0.00187,0.03958,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_finishing,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_passing,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_defending,0.00222,0.00496,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_stamina,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_dribbling,0.00443,0.00991,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_pace,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_positioning,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_present_mentality,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_finishing,0.01995,0.0446,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_passing,0.04473,0.04862,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_defending,0.00222,0.00496,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_stamina,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_dribbling,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_pace,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_positioning,-0.01438,0.03216,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_mean_mentality,0.00886,0.01982,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_finishing,0.02286,0.05112,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_passing,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_defending,-0.00786,0.01757,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_stamina,0.0,0.0,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_dribbling,0.00443,0.00991,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_pace,0.00665,0.01487,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_positioning,-0.00715,0.01598,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,asp_share_mentality,0.01108,0.02478,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,n_texts,0.01467,0.04643,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,total_sentences,0.02157,0.11343,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,youtube_share,0.01257,0.05484,False
+random_forest,Random Forest (Constrained),permutation_oof_macro_f1,sentences_per_comment,-0.02341,0.03215,False

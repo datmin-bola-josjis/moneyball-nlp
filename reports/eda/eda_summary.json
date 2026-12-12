@@ -1,0 +1,651 @@
+{
+  "data_source_mode": "processed_parquet",
+  "consistency_audit": {
+    "data_source_mode": "processed_parquet",
+    "integrity_checks": {
+      "player_id_set_identical": true,
+      "aspect_totals_reconciled": true,
+      "sentence_totals_reconciled": true,
+      "aspect_sentences_100pct_complete": true,
+      "resolve_mode": "in_memory_post_unify_from_texts_deduped",
+      "tier2_recomputed_in_memory": true,
+      "disk_parquets_untouched": true
+    },
+    "local_artifacts": {
+      "processed_files": {
+        "text_sample.parquet": true,
+        "players.parquet": false,
+        "metrics_numeric.parquet": true,
+        "texts_deduped.parquet": true,
+        "texts_linked.parquet": true,
+        "text_analysis.parquet": true,
+        "player_summary.parquet": true,
+        "player_diagnostics.parquet": false,
+        "candidates.csv": false
+      },
+      "missing_processed_files": [
+        "players.parquet",
+        "player_diagnostics.parquet",
+        "candidates.csv"
+      ],
+      "raw_fotmob_present": false,
+      "raw_youtube_present": true,
+      "raw_csv_present": true,
+      "manual_labels_present": true,
+      "manual_label_files": [
+        "_key.csv",
+        "label_A.csv",
+        "label_B.csv",
+        "label_C.csv",
+        "label_D.csv"
+      ],
+      "stale_untracked_files": [
+        {
+          "path": "data/interim/texts_reddit_full.jsonl",
+          "rows": 7061,
+          "unique_players": 65,
+          "overlap_with_locked_sample": 24,
+          "locked_sample_size": 70,
+          "status": "STALE_PRE_RELOCK_SAMPLE"
+        },
+        {
+          "path": "data/interim/texts_youtube_full.jsonl",
+          "rows": 2159,
+          "unique_players": 50,
+          "overlap_with_locked_sample": 17,
+          "locked_sample_size": 70,
+          "status": "STALE_PRE_RELOCK_SAMPLE"
+        },
+        {
+          "path": "data/interim/review_relevance.csv",
+          "rows": 100,
+          "overlap_with_locked_sample": 9,
+          "locked_sample_size": 70,
+          "status": "STALE_PRE_RELOCK_SAMPLE"
+        }
+      ]
+    },
+    "units": {
+      "players": 70,
+      "comments_n_texts_sum": 4334,
+      "sentences_total": 4108,
+      "sentences_reddit": 3216,
+      "sentences_youtube": 892,
+      "aspect_bearing_sentences": 558,
+      "aspect_mentions_total": 655,
+      "curated_quotes_rows": 4108
+    }
+  },
+  "duplicate_checks": {
+    "players_master_duplicate_player_id": 0,
+    "players_master_duplicate_fotmob_id": 0,
+    "players_master_duplicate_name_canonical": 0,
+    "quotes_duplicate_player_text": 0,
+    "aspect_sentences_duplicate_player_text": 0
+  },
+  "quota_censoring": {
+    "reddit_comment_quota": 60,
+    "youtube_comment_quota": 40,
+    "players_at_or_above_60_comments": 52,
+    "players_at_or_above_60_comments_pct": 74.29,
+    "players_at_exact_60_comments": 14,
+    "players_at_100_combined_cap": 13,
+    "players_with_zero_reddit_sentences": 3,
+    "players_with_zero_youtube_sentences": 21
+  },
+  "position_kruskal_tests": {
+    "market_value_m": {
+      "kruskal_h": 6.8656,
+      "p_value": 0.0763
+    },
+    "minutes": {
+      "kruskal_h": 12.827,
+      "p_value": 0.005
+    },
+    "n_texts": {
+      "kruskal_h": 1.9648,
+      "p_value": 0.5798
+    },
+    "text_quality_score": {
+      "kruskal_h": 0.1924,
+      "p_value": 0.9788
+    },
+    "rating_pos_zscore": {
+      "kruskal_h": 1.669,
+      "p_value": 0.6438
+    }
+  },
+  "source_length_test": {
+    "scope": "all_sentences",
+    "reddit_n": 3216,
+    "youtube_n": 892,
+    "reddit_word_median": 18.0,
+    "youtube_word_median": 15.0,
+    "mannwhitney_u": 1705184.0,
+    "p_value": 0.0
+  },
+  "source_sentiment_test": {
+    "scope": "all_sentences",
+    "reddit_mean": 0.1575,
+    "youtube_mean": 0.2324,
+    "reddit_median": 0.0772,
+    "youtube_median": 0.25,
+    "mannwhitney_u": 1296551.0,
+    "p_value": 1e-05
+  },
+  "population_analysis": {
+    "population_total": 340,
+    "population_rated": 288,
+    "population_unrated": 52,
+    "population_above_median_n": 141,
+    "population_at_or_below_median_n": 147,
+    "position_chi2_test": {
+      "chi2_stat": 37.6951,
+      "p_value": 0.0,
+      "note": "Stratified sampling deliberately over-samples GK (33%) to fill all 4x4 strata cells."
+    },
+    "pop_mv_vs_avg_rating": {
+      "n": 288,
+      "spearman_rho": 0.3939,
+      "p_value": 0.0
+    },
+    "pop_mv_vs_rating_z": {
+      "n": 288,
+      "spearman_rho": 0.4016,
+      "p_value": 0.0
+    },
+    "representativeness_tests": [
+      {
+        "variable": "market_value_m",
+        "sample_n": 70,
+        "population_n": 340,
+        "non_sample_n": 270,
+        "sample_mean": 30.5237,
+        "sample_median": 26.5325,
+        "pop_mean": 33.5317,
+        "pop_median": 27.8098,
+        "mannwhitney_u": 8614.0,
+        "mannwhitney_p": 0.2543,
+        "ks_stat": 0.1048,
+        "ks_p": 0.5371,
+        "representative_at_05": true
+      },
+      {
+        "variable": "minutes",
+        "sample_n": 70,
+        "population_n": 340,
+        "non_sample_n": 270,
+        "sample_mean": 2134.1286,
+        "sample_median": 2080.5,
+        "pop_mean": 2034.5147,
+        "pop_median": 1913.5,
+        "mannwhitney_u": 10355.0,
+        "mannwhitney_p": 0.2171,
+        "ks_stat": 0.1212,
+        "ks_p": 0.3566,
+        "representative_at_05": true
+      },
+      {
+        "variable": "avg_rating",
+        "sample_n": 60,
+        "population_n": 288,
+        "non_sample_n": 228,
+        "sample_mean": 6.8973,
+        "sample_median": 6.87,
+        "pop_mean": 6.9093,
+        "pop_median": 6.91,
+        "mannwhitney_u": 6442.0,
+        "mannwhitney_p": 0.4886,
+        "ks_stat": 0.0886,
+        "ks_p": 0.816,
+        "representative_at_05": true
+      },
+      {
+        "variable": "rating_pos_zscore",
+        "sample_n": 60,
+        "population_n": 288,
+        "non_sample_n": 228,
+        "sample_mean": -0.0384,
+        "sample_median": -0.2291,
+        "pop_mean": -0.0,
+        "pop_median": -0.0525,
+        "mannwhitney_u": 6471.5,
+        "mannwhitney_p": 0.5214,
+        "ks_stat": 0.1518,
+        "ks_p": 0.2015,
+        "representative_at_05": true
+      },
+      {
+        "variable": "age_years",
+        "sample_n": 70,
+        "population_n": 340,
+        "non_sample_n": 270,
+        "sample_mean": 27.3389,
+        "sample_median": 26.8077,
+        "pop_mean": 26.9282,
+        "pop_median": 26.5914,
+        "mannwhitney_u": 9800.5,
+        "mannwhitney_p": 0.6329,
+        "ks_stat": 0.1074,
+        "ks_p": 0.5055,
+        "representative_at_05": true
+      }
+    ]
+  },
+  "missing_clubs_in_sample": [
+    "Bournemouth"
+  ],
+  "key_correlations_eligible": {
+    "market_value_vs_rating": {
+      "n": 55,
+      "spearman_rho": 0.4262,
+      "p_value": 0.0012
+    },
+    "tqs_vs_rating": {
+      "n": 55,
+      "spearman_rho": 0.2505,
+      "p_value": 0.0651
+    },
+    "all_sent_mean_vs_rating": {
+      "n": 55,
+      "spearman_rho": 0.2375,
+      "p_value": 0.0809
+    },
+    "tqs_vs_market_value": {
+      "n": 55,
+      "spearman_rho": 0.0591,
+      "p_value": 0.6683
+    },
+    "n_texts_vs_market_value": {
+      "n": 55,
+      "spearman_rho": 0.4761,
+      "p_value": 0.0002
+    },
+    "youtube_count_vs_market_value": {
+      "n": 55,
+      "spearman_rho": 0.4504,
+      "p_value": 0.0006
+    },
+    "reddit_count_vs_market_value": {
+      "n": 55,
+      "spearman_rho": 0.2237,
+      "p_value": 0.1006
+    },
+    "youtube_count_vs_rating": {
+      "n": 55,
+      "spearman_rho": 0.4895,
+      "p_value": 0.0001
+    },
+    "aspect_weighted_mean_vs_rating": {
+      "n": 54,
+      "spearman_rho": 0.2407,
+      "p_value": 0.0796
+    }
+  },
+  "most_informative_aspect": {
+    "aspect": "passing",
+    "eligible_players_observed": 38,
+    "eligible_coverage_pct": 69.09,
+    "exact_zero_mean_observed": 1,
+    "mean_sent_above_median": 0.3608,
+    "mean_sent_below_or_eq_median": -0.1027,
+    "mean_diff_above_minus_below": 0.4634,
+    "spearman_mean_vs_rating_z": 0.5068,
+    "spearman_p": 0.0012,
+    "pearson_mean_vs_rating_z": 0.4824,
+    "mannwhitney_p": 0.0003,
+    "spearman_share_vs_rating_z": -0.0286,
+    "spearman_share_p": 0.8359
+  },
+  "initial_text_price_candidates": [
+    {
+      "player_id": "fotmob_744494",
+      "name_canonical": "Gabriel Gudmundsson",
+      "club": "Leeds United",
+      "position_group": "DEF",
+      "text_quality_score": 0.293,
+      "market_value_m": 18.73,
+      "rating_pos_zscore": -0.783,
+      "rating_above_median": false,
+      "undervalued_flag": false
+    },
+    {
+      "player_id": "fotmob_258269",
+      "name_canonical": "Victor Nilsson Lindelöf",
+      "club": "Aston Villa",
+      "position_group": "DEF",
+      "text_quality_score": 0.2727,
+      "market_value_m": 5.52,
+      "rating_pos_zscore": null,
+      "rating_above_median": null,
+      "undervalued_flag": false
+    },
+    {
+      "player_id": "fotmob_952322",
+      "name_canonical": "Brenden Aaronson",
+      "club": "Leeds United",
+      "position_group": "MID",
+      "text_quality_score": 0.25,
+      "market_value_m": 20.52,
+      "rating_pos_zscore": -0.92,
+      "rating_above_median": false,
+      "undervalued_flag": false
+    },
+    {
+      "player_id": "fotmob_620618",
+      "name_canonical": "Rodrigo Bentancur",
+      "club": "Tottenham Hotspur",
+      "position_group": "MID",
+      "text_quality_score": 0.2124,
+      "market_value_m": 23.43,
+      "rating_pos_zscore": 0.391,
+      "rating_above_median": true,
+      "undervalued_flag": true
+    }
+  ],
+  "top_high_sentiment_low_rating": [
+    {
+      "name_canonical": "Gabriel Gudmundsson",
+      "club": "Leeds United",
+      "position_group": "DEF",
+      "text_quality_score": 0.29298465010375996,
+      "rating_pos_zscore": -0.7830210876992345,
+      "market_value_m": 18.726793
+    },
+    {
+      "name_canonical": "Brenden Aaronson",
+      "club": "Leeds United",
+      "position_group": "MID",
+      "text_quality_score": 0.24997011822993867,
+      "rating_pos_zscore": -0.9204509083171531,
+      "market_value_m": 20.516088
+    },
+    {
+      "name_canonical": "Callum Wilson",
+      "club": "West Ham United",
+      "position_group": "FWD",
+      "text_quality_score": 0.21616448383426312,
+      "rating_pos_zscore": -1.2990043102367872,
+      "market_value_m": 5.397482
+    },
+    {
+      "name_canonical": "Pau Torres",
+      "club": "Aston Villa",
+      "position_group": "DEF",
+      "text_quality_score": 0.2332551592191182,
+      "rating_pos_zscore": -0.8314501263264642,
+      "market_value_m": 31.929074
+    },
+    {
+      "name_canonical": "Brian Brobbey",
+      "club": "Sunderland",
+      "position_group": "FWD",
+      "text_quality_score": 0.22776555306581103,
+      "rating_pos_zscore": -0.90245832091479,
+      "market_value_m": 27.451733
+    }
+  ],
+  "top_low_sentiment_high_rating": [
+    {
+      "name_canonical": "Diego Gómez",
+      "club": "Brighton",
+      "position_group": "FWD",
+      "text_quality_score": 0.03614748306940233,
+      "rating_pos_zscore": 0.37869025997166605,
+      "market_value_m": 2.8224
+    },
+    {
+      "name_canonical": "Bruno Guimarães",
+      "club": "Newcastle United",
+      "position_group": "MID",
+      "text_quality_score": 0.14292667716503826,
+      "rating_pos_zscore": 1.8016186729355677,
+      "market_value_m": 76.749553
+    },
+    {
+      "name_canonical": "Mohamed Salah",
+      "club": "Liverpool",
+      "position_group": "FWD",
+      "text_quality_score": 0.12585297926083006,
+      "rating_pos_zscore": 1.0802716256951987,
+      "market_value_m": 43.337469
+    },
+    {
+      "name_canonical": "Ibrahima Konaté",
+      "club": "Liverpool",
+      "position_group": "DEF",
+      "text_quality_score": 0.1278250332127533,
+      "rating_pos_zscore": 0.9604243028810762,
+      "market_value_m": 35.597491
+    },
+    {
+      "name_canonical": "Crysencio Summerville",
+      "club": "West Ham United",
+      "position_group": "FWD",
+      "text_quality_score": 0.13131911274517727,
+      "rating_pos_zscore": 0.7447327116535075,
+      "market_value_m": 28.145834
+    }
+  ],
+  "quadrant_counts": {
+    "Aligned Low (Low Text, Below/Eq Median)": 17,
+    "Contrast: High Sentiment / Low Rating": 15,
+    "Aligned High (High Text, Above Median)": 13,
+    "Contrast: Low Sentiment / High Rating": 10
+  },
+  "manual_eval_summary": {
+    "source": "data/interim/labels/ (live computation via src.eval.labeling)",
+    "status": "LENGKAP (136/136)",
+    "entity_linking_precision": 0.98,
+    "entity_linking_correct": 98,
+    "entity_linking_total": 100,
+    "entity_linking_ci95": [
+      0.93,
+      0.9945
+    ],
+    "vader_accuracy": 0.5204,
+    "vader_correct": 51,
+    "vader_total": 98,
+    "vader_macro_f1": 0.4973,
+    "vader_per_class": {
+      "positive": {
+        "precision": 0.587,
+        "recall": 0.6136,
+        "f1": 0.6,
+        "support": 44
+      },
+      "neutral": {
+        "precision": 0.5,
+        "recall": 0.4839,
+        "f1": 0.4918,
+        "support": 31
+      },
+      "negative": {
+        "precision": 0.4091,
+        "recall": 0.3913,
+        "f1": 0.4,
+        "support": 23
+      }
+    },
+    "vader_confusion": {
+      "positive": {
+        "positive": 27,
+        "neutral": 10,
+        "negative": 7
+      },
+      "neutral": {
+        "positive": 10,
+        "neutral": 15,
+        "negative": 6
+      },
+      "negative": {
+        "positive": 9,
+        "neutral": 5,
+        "negative": 9
+      }
+    },
+    "aspect_precision": 0.5238,
+    "aspect_recall": 0.2821,
+    "aspect_tp": 11,
+    "aspect_fp": 10,
+    "aspect_fn": 28,
+    "kappa_sentiment": 0.6479,
+    "kappa_link": 0.0,
+    "sentiment_error_examples": [
+      {
+        "gold": "neutral",
+        "pred": "positive",
+        "text": "Win win scenario for semenyo in the title race"
+      },
+      {
+        "gold": "negative",
+        "pred": "neutral",
+        "text": "Tchatchoua just tackled Mane."
+      },
+      {
+        "gold": "neutral",
+        "pred": "positive",
+        "text": "I think Cuenca has been outstanding since Bassey left for AFCON and I wouldn’t drop him."
+      },
+      {
+        "gold": "positive",
+        "pred": "neutral",
+        "text": "Jensen is a bees legend."
+      },
+      {
+        "gold": "neutral",
+        "pred": "positive",
+        "text": "RJ - Colwill - Fofana - Cucurella our defense has literally nothing to do with the chuckle brothers."
+      },
+      {
+        "gold": "positive",
+        "pred": "neutral",
+        "text": "I'm not saying he needs to bulk up to Brobbey level."
+      },
+      {
+        "gold": "negative",
+        "pred": "positive",
+        "text": "Ramsdale C: He ultimately wasn’t as trustworthy long term as an aging and underperforming Nick Pope."
+      },
+      {
+        "gold": "negative",
+        "pred": "neutral",
+        "text": "I would have said Bassey but Robinson has been iffy lately..."
+      },
+      {
+        "gold": "neutral",
+        "pred": "negative",
+        "text": "Most likely the referee saw the challenge by Pope and gave the penalty yet was taken on a detour by VAR on Pope's contact with the ball which was a complete red herring."
+      },
+      {
+        "gold": "negative",
+        "pred": "positive",
+        "text": "I'm all for selling Ramsdale, hopefully Southampton won't notice."
+      },
+      {
+        "gold": "positive",
+        "pred": "negative",
+        "text": "Why are we not playing rodrigo gomes, and anyone other than mosquera, I would take tolu over him."
+      },
+      {
+        "gold": "positive",
+        "pred": "negative",
+        "text": "Off the top of my head these are the ones I remember from Saturday: No nay never Josh Cullen never gives the ball away In our Lancashire home Leeds are falling apart We all hate Leeds Bastards get battered everywhere the"
+      }
+    ],
+    "format_problems": {
+      "aspek tidak dikenali": 0
+    }
+  },
+  "retrieval_relevance_status": {
+    "status": "UNMEASURED_SUPERSEDED",
+    "human_labels_completed": 0,
+    "target_labels": 100
+  },
+  "nlp_corpus_summary": {
+    "total_sentences": 4108,
+    "mean_vader": 0.1738,
+    "median_vader": 0.1167,
+    "std_vader": 0.4423,
+    "aspect_bearing_sentences": 558,
+    "aspect_bearing_pct": 13.58,
+    "sentiment_counts": {
+      "positive": 2144,
+      "neutral": 992,
+      "negative": 972
+    }
+  },
+  "linking_funnel": {
+    "input_deduped_rows": 8955,
+    "dropped_bot": 0,
+    "dropped_non_english": 96,
+    "dropped_min_words": 403,
+    "dropped_negative_collision": 0,
+    "dropped_parent_filtered": 4,
+    "dropped_article_context": 0,
+    "dropped_duplicate": 10,
+    "output_linked_rows": 8442,
+    "output_comments": 4334,
+    "output_sentences": 4108
+  },
+  "dedupe_inputs": {
+    "reddit": {
+      "rows": 6994,
+      "comments": 3387,
+      "sentences": 3607
+    },
+    "youtube": {
+      "rows": 1985,
+      "comments": 951,
+      "sentences": 1034
+    },
+    "cross_source_duplicates": 0
+  },
+  "notes": [
+    "Loaded full processed parquet artifacts from data/processed/ (metrics_numeric.parquet 340 players + Stage C-E text parquets).",
+    "Applied current src.link.resolve filters & src.score.rank Tier-2 scoring in-memory from texts_deduped.parquet + text_analysis.parquet + metrics_numeric.parquet; original disk parquets remain untouched so data/interim/labels/_key.csv retains 100/100 alignment."
+  ],
+  "artifacts": {
+    "tables_dir": "reports\\eda",
+    "figures_dir": "reports\\figures\\eda",
+    "csv_files": [
+      "dataset_inventory.csv",
+      "schema_profile.csv",
+      "numeric_summary.csv",
+      "categorical_summary.csv",
+      "outliers.csv",
+      "target_distribution.csv",
+      "position_comparison.csv",
+      "club_distribution.csv",
+      "stratification_matrix.csv",
+      "quartile_performance.csv",
+      "population_benchmarks.csv",
+      "population_representativeness.csv",
+      "population_club_distribution.csv",
+      "population_correlations.csv",
+      "aspect_corpus.csv",
+      "aspect_heatmap.csv",
+      "source_breakdown.csv",
+      "evidence_bias.csv",
+      "text_length_stats.csv",
+      "correlation_matrix_spearman.csv",
+      "correlation_matrix_pearson.csv",
+      "pairwise_correlations.csv",
+      "aspect_performance.csv",
+      "binary_target_tests.csv",
+      "discrepancy_players.csv",
+      "players_eda_master.csv"
+    ],
+    "figure_files": [
+      "01_profiling_missingness_and_target.png",
+      "02_club_and_sample_representativeness.png",
+      "03_market_value_and_rating_by_position.png",
+      "04_text_volume_censoring_and_sources.png",
+      "05_sentiment_and_eight_aspects.png",
+      "06_multivariate_correlations_and_aspects.png",
+      "07_sentiment_vs_rating_discrepancies.png",
+      "08_vader_limitations_and_popularity_bias.png",
+      "09_population_vs_sample_and_rating.png"
+    ]
+  }
+}
