@@ -8,7 +8,7 @@ untuk dua file masukan yang disebut di sini, bukan untuk run lain.
 | Sumber | File | Baris | Komentar | Kalimat |
 |---|---|---|---|---|
 | Reddit | `texts_reddit_full.jsonl` | 6994 | 3387 | 3607 |
-| YouTube | `texts_youtube_full.jsonl` | 1961 | 951 | 1010 |
+| YouTube | `texts_youtube_full.jsonl` | 1985 | 951 | 1034 |
 
 ## Aturan yang dipakai
 
@@ -37,8 +37,8 @@ untuk dua file masukan yang disebut di sini, bukan untuk run lain.
 | Yang dipertahankan | Baris |
 |---|---|
 | Reddit | 6994 |
-| YouTube | 1961 |
-| **Total** | **8955** |
+| YouTube | 1985 |
+| **Total** | **8979** |
 
 **Tidak ada duplikat silang yang ditemukan.** Ini temuan, bukan
 kegagalan: komentar Reddit dan komentar YouTube hampir tidak pernah
@@ -52,8 +52,8 @@ apa pun. Fungsinya menunjukkan bahwa dedupe naif akan merusak data:
 
 | Pola | Reddit | YouTube |
 |---|---|---|
-| Baris | 6994 | 1961 |
-| Hash unik | 5708 | 1474 |
+| Baris | 6994 | 1985 |
+| Hash unik | 5708 | 1498 |
 | Hash dipakai lebih dari sekali | 1163 | 481 |
 | Hash dipakai lebih dari satu pemain | 307 | 10 |
 | Hash dipakai komentar **dan** kalimatnya | 877 | 474 |

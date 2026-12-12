@@ -152,3 +152,21 @@ def test_run_writes_the_report(tmp_path: Path) -> None:
     text = target.read_text(encoding="utf-8")
     assert "Tabel Cleaning YouTube" in text
     assert "`full-1`" in text
+
+
+def test_transcript_filters_render_in_own_section_not_unmapped() -> None:
+    payload = summary()
+    payload["filters"]["dropped"].update(
+        {
+            "transcript_too_short": 1,
+            "transcript_not_english": 2,
+            "transcript_sentence_too_short": 4188,
+            "transcript_name_not_resolved": 8210,
+        }
+    )
+
+    text = cleaning.render(payload, "full-1")
+
+    assert "## Transkrip" in text
+    assert "8210" in text
+    assert "Filter yang belum punya baris di tabel" not in text

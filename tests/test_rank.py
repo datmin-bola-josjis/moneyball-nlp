@@ -195,3 +195,22 @@ def test_shortlist_keeps_candidates_the_numbers_do_not_back():
     status = dict(zip(table["name_canonical"], table["validasi_rating"]))
     assert status[cands[0]] == "di bawah median" and status[cands[1]] == "tidak ada rating"
     assert set(status.values()) <= {"di atas median", "di bawah median", "tidak ada rating"}
+
+
+def test_tier2_projection_enforces_19_cols_and_canonical_evidence():
+    from src.score.rank import PLAYER_SUMMARY_COLUMNS, project_tier2_summary
+
+    players, analysis, linked = _world()
+    analysis_slim = analysis.drop(columns=["engagement", "link_confidence"], errors="ignore")
+    metrics = pd.DataFrame({
+        "player_id": players["player_id"],
+        "rating_above_median": pd.array([True] * len(players), dtype="boolean"),
+        "value_pos_percentile": [10.0 * i for i in range(len(players))],
+    })
+    summary = build_player_summary(analysis_slim, linked, players, CFG, metrics=metrics)
+    tier2 = project_tier2_summary(summary, analysis_slim, CFG)
+    assert list(tier2.columns) == PLAYER_SUMMARY_COLUMNS
+    assert len(tier2.columns) == 19
+    assert set(tier2["evidence_level"]) <= {"bukti cukup", "bukti terbatas", "bukti tidak cukup"}
+    insufficient = tier2[tier2["evidence_level"] == "bukti tidak cukup"]
+    assert insufficient["text_quality_score"].isna().all()

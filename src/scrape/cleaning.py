@@ -42,6 +42,12 @@ COMMENT_FILTERS = [
 SENTENCE_FILTERS = [
     ("sentence_not_resolved", "Nama tidak teratasi", "aturan 17 / `AliasIndex`"),
 ]
+TRANSCRIPT_FILTERS = [
+    ("transcript_too_short", "Transkrip terlalu pendek", "kurang dari `min_words` kata (config)"),
+    ("transcript_not_english", "Transkrip bukan bahasa Inggris", "deteksi bahasa"),
+    ("transcript_sentence_too_short", "Kalimat transkrip terlalu pendek", "kurang dari `min_words` kata (config)"),
+    ("transcript_name_not_resolved", "Nama di transkrip tidak teratasi", "aturan 17 / `AliasIndex`"),
+]
 
 
 def latest_summary(base: Path | None = None) -> Path:
@@ -116,6 +122,17 @@ def render(summary: dict, run_name: str) -> str:
     for key, label, reason in SENTENCE_FILTERS:
         lines.append(f"| {label} | {int(dropped.get(key, 0))} | {reason} |")
 
+    if any(key in dropped for key, _, _ in TRANSCRIPT_FILTERS):
+        lines += [
+            "",
+            "## Transkrip",
+            "",
+            "| Filter | Dibuang | Alasan |",
+            "|---|---|---|",
+        ]
+        for key, label, reason in TRANSCRIPT_FILTERS:
+            lines.append(f"| {label} | {int(dropped.get(key, 0))} | {reason} |")
+
     channels = summary.get("per_channel") or {}
     videos_per_channel = summary.get("per_channel_videos") or {}
     if channels:
@@ -148,7 +165,11 @@ def render(summary: dict, run_name: str) -> str:
                 lines.append(f"| {name} | {int(value)} | {_share(int(value), total)} |")
             lines.append(f"| **Total** | **{total}** | 100% |")
     unaccounted = examined - kept - sum(int(dropped.get(k, 0)) for k, _, _ in COMMENT_FILTERS)
-    known = {key for key, _, _ in COMMENT_FILTERS} | {key for key, _, _ in SENTENCE_FILTERS}
+    known = (
+        {key for key, _, _ in COMMENT_FILTERS}
+        | {key for key, _, _ in SENTENCE_FILTERS}
+        | {key for key, _, _ in TRANSCRIPT_FILTERS}
+    )
     unknown = {key: int(value) for key, value in dropped.items() if key not in known}
     if unknown:
         # A filter added to the collector but not to the table above would

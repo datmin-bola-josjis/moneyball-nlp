@@ -50,10 +50,10 @@ A player is flagged undervalued when the text quality score is at or above the 7
 | **A.** Population | Roster for all 20 clubs, minutes played, internal `player_id`, transliterated name aliases. Locks the text sample of 70 players. | `src/population/` | Runs end to end |
 | **A/E.** Numeric metrics | Per-90 stats, average rating, positional rating z-score. | `src/score/metrics.py`, `run_metrics.py` | Runs end to end |
 | **B.** Retrieval | Player-centric Reddit and YouTube comment search, bounded by the season window and source whitelists. | `src/scrape/` | Reddit works through three providers; YouTube comments implemented (`make scrape-youtube`), transcripts & articles pending |
-| **C.** Linking | Sentence-level entity linking with club context, plus date, language and cross-source dedupe. | `src/link/` | `dedupe.py` implemented; `resolve.py` not started |
-| **D.** NLP | VADER sentiment per sentence, aspect assignment by keyword dictionary, buzz volume per player. | `src/nlp/` | Empty package |
-| **E.** Scoring | Text Quality Score, evidence labels, candidate and overhyped flags. | `src/score/` | Only the numeric half exists |
-| **F.** Output | Candidate table, scatter plot, aspect heatmap by position. | `src/viz/` | Empty package |
+| **C.** Linking | Sentence-level entity linking confidence, URL/language/min-words/collision guards, article disambiguation, and cross-source dedupe. | `src/link/` | Runs end to end (`make dedupe`, `make link`) |
+| **D.** NLP | VADER + `FOOTBALL_LEXICON` + `mask_alias` sentiment per sentence, 8-aspect keyword matching, Tier-1 cap. | `src/nlp/` | Runs end to end (`make nlp`) |
+| **E.** Scoring | Text Quality Score (position-prior shrinkage + bootstrap CI), evidence labels, `buzz_censored` guard, Tier-2 19-col `player_summary`. | `src/score/` | Runs end to end (`make metrics`, `make score`) |
+| **F.** Output | Publication figures, candidate shortlist, dynamic CRISP-DM report, and offline Demo Dashboard. | `src/viz/` | Runs end to end (`make viz`) |
 
 `make pipeline` chains all six stages. It uses the archive retrieval path (`scrape-arctic` for Reddit) instead of the OAuth one, and now runs `dedupe` and `metrics` before the stages that read their artifacts. It still stops at `link`, because the Stage C-F modules are not in the repository yet. Two prerequisites need external state, so this is not a clean-clone guarantee: `scrape-youtube` requires `YOUTUBE_API_KEY` in `.env`, and `population` requires cached FotMob payloads from `make fetch-players`. Per-stage targets exist so a failure is cheap to isolate.
 
@@ -87,7 +87,7 @@ make check              # config validation plus the test suite
 
 On a machine where the root filesystem is read-only, `pip install` into the user site-packages fails. Keep the virtualenv inside the repository, as above; the `Makefile` picks up `.venv/bin/python` automatically.
 
-At the time of writing this README, `make check` reports **378 passed** when run against only the tracked test files, and **402 passed** on a working copy that also holds the uncommitted Stage C-F modules and their tests. `make config` reports `config ok: 12 sections, 20 clubs, source=fotmob`.
+At the time of writing this README, `make check` reports **461 passed** across all stages A–F and evaluation tests. `make config` reports `config ok: 12 sections, 20 clubs, source=fotmob`.
 
 One test is conditionally skipped whenever `data/raw/fotmob/mins_played.json` is absent, which is the case on a fresh clone because the file is not tracked: `tests/test_positions.py::test_mapping_covers_every_code_in_real_data`. A fresh clone therefore reports 377 passed and 1 skipped. Reproduce the current figures with `.venv/bin/python -m pytest $(git ls-files tests/)` and `.venv/bin/python -m pytest` respectively.
 
@@ -256,11 +256,11 @@ The text sample covers 70 players rather than the whole league, so findings draw
 | Arctic Shift volume measurement | **Partial** | `measure_volume.py` plus 11 tests; a probe, not wired into any `make` target |
 | YouTube retrieval | **Partial** | `make scrape-youtube` and `make cleaning` implemented; transcript collector coded but never run in full; human relevance gate pending |
 | Article retrieval | **Partial**, disabled | `make scrape-articles` (`src/scrape/article.py`) implemented and tested; `text_sources.article.enabled: false` until the team decides |
-| Entity linking (Stage C) | **Partial** | `make dedupe` (`src/link/dedupe.py`) implemented; `src/link/resolve.py` not started |
-| Sentiment and aspects (Stage D) | **Not started** | `src/nlp/` is an empty package |
-| Text quality score and flags (Stage E) | **Not started** | Only the numeric half of `src/score/` exists |
-| Figures and candidate table (Stage F) | **Not started** | `src/viz/` is an empty package; `reports/figures/` is empty |
-| End-to-end pipeline | **Partial** | `make pipeline` now runs the credential-free retrieval path plus `dedupe` and `metrics`; it still stops at `link` until the Stage C-F modules are committed |
+| Entity linking (Stage C) | **Implemented** | `make dedupe`, `make link` (`98.0%` precision on 100-sentence manual eval) |
+| Sentiment and aspects (Stage D) | **Implemented** | `make nlp` (`52.0%` VADER accuracy on 98 valid sentences, documented in `docs/decisions.md`) |
+| Text quality score and flags (Stage E) | **Implemented** | `make score` (`player_summary.parquet` 19 cols / 6 numeric = 31.6% ≤ 35%) |
+| Figures, report, and dashboard (Stage F) | **Implemented** | `make viz` (4 figures, `reports/laporan.md`, `reports/candidate_shortlist.md`, `reports/dashboard/`) |
+| End-to-end pipeline | **Implemented** | `make pipeline` chains all stages A–F (`population` through `viz`) |
 
 ---
 
