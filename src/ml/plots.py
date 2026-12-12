@@ -228,10 +228,15 @@ def plot_04_ablation_and_sensitivity(ablation_df: pd.DataFrame, out_dir: Path) -
     if not abl.empty:
         models = abl["model_label"].unique().tolist()
         fsets = ["all_text_features", "pure_sentiment_aspect", "compact_top_aspects"]
+        nf_map = {
+            fs: int(abl.loc[abl["feature_set"] == fs, "n_features"].iloc[0])
+            for fs in fsets
+            if not abl.loc[abl["feature_set"] == fs].empty
+        }
         fset_labels = {
-            "all_text_features": "All Text + Volume/YT (36f)",
-            "pure_sentiment_aspect": "Pure Sentiment + Aspects Only (32f)",
-            "compact_top_aspects": "Compact Top Aspects + Vol (20f)",
+            "all_text_features": f"All Text + Volume/YT ({nf_map.get('all_text_features', '?')}f)",
+            "pure_sentiment_aspect": f"Pure Sentiment + Aspects Only ({nf_map.get('pure_sentiment_aspect', '?')}f)",
+            "compact_top_aspects": f"Compact Top Aspects + Vol ({nf_map.get('compact_top_aspects', '?')}f)",
         }
         colors = [PALETTE["navy"], PALETTE["emerald"], PALETTE["amber"]]
         x = np.arange(len(models))

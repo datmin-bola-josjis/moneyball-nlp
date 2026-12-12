@@ -73,6 +73,39 @@ VARIABLE_INTERPRETATIONS: dict[str, tuple[str, str, str]] = {
     "undervalued_flag": ("rule_flag", "player", "Existing Stage E rule: cukup & TQS>=p75 & price<=p40 & rating_above_median"),
     "hidden_gem_flag": ("rule_flag", "player", "Existing Stage E rule: undervalued & buzz<=p40 (False when buzz censored)"),
     "overhyped_flag": ("rule_flag", "player", "Secondary avoid list: buzz>=p75 & rating below median (False when buzz censored)"),
+    "avg_rating": ("numeric_validator", "player", "FotMob season average match rating (raw scale; validator only, forbidden in ML)"),
+    "goals": ("numeric_validator", "player", "Premier League 2025/26 goals scored (validator only)"),
+    "xg": ("numeric_validator", "player", "Expected goals xG (validator only)"),
+    "xa": ("numeric_validator", "player", "Expected assists xA (validator only)"),
+    "xg_per90": ("numeric_validator", "player", "Expected goals per 90 minutes (validator only)"),
+    "xa_per90": ("numeric_validator", "player", "Expected assists per 90 minutes (validator only)"),
+    "tackles_per90": ("numeric_validator", "player", "Tackles won per 90 minutes (validator only)"),
+    "interceptions_per90": ("numeric_validator", "player", "Interceptions per 90 minutes (validator only)"),
+    "accurate_pass_per90": ("numeric_validator", "player", "Accurate passes per 90 minutes (validator only)"),
+    "saves_per90": ("numeric_validator", "player", "Goalkeeper saves per 90 minutes (validator only)"),
+    "rating_pos_percentile": ("numeric_validator", "player", "Within-position FotMob rating percentile (validator only)"),
+    "rating_pos_rank": ("numeric_validator", "player", "Within-position FotMob rating rank (validator only)"),
+    "n_eff": ("numeric_text_score", "player", "Effective weighted sentence count in Stage E scoring"),
+    "text_quality_raw": ("numeric_text_score", "player", "Unshrunk weighted VADER score prior to positional shrinkage"),
+    "score_ci_low": ("numeric_text_score", "player", "Bootstrap 95% CI lower bound for text_quality_score"),
+    "score_ci_high": ("numeric_text_score", "player", "Bootstrap 95% CI upper bound for text_quality_score"),
+    "candidate_initial": ("rule_flag", "player", "Stage E text+price shortlist flag before rating validation"),
+    "all_sent_mean": ("numeric_text_sentiment", "sentence", "Mean VADER compound across ALL valid linked sentences for player"),
+    "all_sent_std": ("numeric_text_sentiment", "sentence", "Std dev of VADER compound across ALL valid linked sentences"),
+    "all_sent_median": ("numeric_text_sentiment", "sentence", "Median VADER compound across ALL valid linked sentences"),
+    "all_sent_iqr": ("numeric_text_sentiment", "sentence", "IQR of VADER compound across ALL valid linked sentences"),
+    "all_pos_ratio": ("numeric_text_sentiment", "sentence", "Share of positive VADER sentences across ALL valid sentences"),
+    "all_neu_ratio": ("numeric_text_sentiment", "sentence", "Share of neutral VADER sentences across ALL valid sentences"),
+    "all_neg_ratio": ("numeric_text_sentiment", "sentence", "Share of negative VADER sentences across ALL valid sentences"),
+    "all_pos_neg_balance": ("numeric_text_sentiment", "sentence", "Net sentiment balance (all_pos_ratio - all_neg_ratio)"),
+    "all_avg_word_count": ("numeric_text_length", "sentence", "Mean word count across ALL valid linked sentences"),
+    "all_avg_char_count": ("numeric_text_length", "sentence", "Mean character count across ALL valid linked sentences"),
+    "reddit_sent_mean": ("numeric_text_sentiment", "sentence", "Mean VADER compound over player's Reddit sentences (NaN if 0)"),
+    "youtube_sent_mean": ("numeric_text_sentiment", "sentence", "Mean VADER compound over player's YouTube sentences (NaN if 0)"),
+    "mean_link_confidence": ("numeric_text_linking", "sentence", "Mean Stage C entity-linking confidence across player sentences"),
+    "crowded_sentence_ratio": ("numeric_text_linking", "sentence", "Share of player sentences flagged as crowded (>=2 other entities)"),
+    "lowercase_only_ratio": ("numeric_text_linking", "sentence", "Share of player sentences matched only in lowercase"),
+    "mean_engagement": ("numeric_text_volume", "sentence", "Mean upvote/like score across player sentences (EDA only)"),
 }
 
 
@@ -361,12 +394,202 @@ def evidence_bias_summary(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def quote_length_and_source_stats(quotes_df: pd.DataFrame, aspect_sentences_df: pd.DataFrame) -> pd.DataFrame:
-    """Text length and sentiment summary by source for untruncated aspect sentences and curated quotes."""
+def build_dataset_inventory(ws: LoadedWorkspace) -> pd.DataFrame:
+    """Profile dimensions, unit of analysis, missingness, duplicates, and player_id overlap across all tables."""
+    locked_ids = set(ws.text_sample["player_id"].astype(str))
+    pop_ids = set(ws.metrics_df["player_id"].astype(str)) if ws.metrics_df is not None else set()
+    entries: list[tuple[str, str, pd.DataFrame | None, list[str]]] = [
+        ("metrics_numeric.parquet", "player (full PL population)", ws.metrics_df, ["player_id"]),
+        ("text_sample.parquet (locked)", "player (stratified sample)", ws.text_sample, ["player_id"]),
+        ("texts_deduped.parquet / 1_raw_data.csv", "comment + sentence (Stage B/C)", ws.texts_deduped_df, ["text_id"]),
+        ("texts_linked (post-unify resolved)", "comment + sentence (Stage C)", ws.texts_linked_df, ["text_id"]),
+        ("text_analysis (post-unify resolved)", "sentence x aspect (Stage D)", ws.text_analysis_df, ["text_id", "aspect"]),
+        ("sentences_unique (quotes_df)", "sentence (unique)", ws.quotes_df, ["text_id"] if "text_id" in ws.quotes_df.columns else ["player_id", "text_clean"]),
+        ("players_master (EDA table)", "player (enriched sample)", ws.players_master, ["player_id"]),
+    ]
     rows: list[dict[str, Any]] = []
+    for name, unit, frame, key_cols in entries:
+        if frame is None or frame.empty:
+            continue
+        total_cells = frame.shape[0] * frame.shape[1]
+        miss_cells = int(frame.isna().sum().sum())
+        valid_keys = [c for c in key_cols if c in frame.columns]
+        dup_keys = int(frame.duplicated(valid_keys).sum()) if valid_keys else 0
+        pids = set(frame["player_id"].dropna().astype(str)) if "player_id" in frame.columns else set()
+        rows.append(
+            {
+                "dataset": name,
+                "unit_of_analysis": unit,
+                "n_rows": int(frame.shape[0]),
+                "n_cols": int(frame.shape[1]),
+                "missing_cells_pct": round(miss_cells / total_cells * 100.0, 2) if total_cells else 0.0,
+                "duplicate_key_rows": dup_keys,
+                "unique_player_ids": len(pids),
+                "overlap_with_locked_70": len(pids & locked_ids),
+                "overlap_with_pop_340": len(pids & pop_ids) if pop_ids else np.nan,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def population_representativeness_analysis(
+    metrics_df: pd.DataFrame | None,
+    text_sample: pd.DataFrame,
+    clubs: list[str],
+    positions: list[str],
+    season_end: str,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Full 340-player population EDA: sample representativeness tests, 20-club table, and population correlations."""
+    if metrics_df is None or metrics_df.empty:
+        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame(), {}
+
+    pop = metrics_df.copy()
+    pop["market_value_eur"] = pd.to_numeric(pop["market_value_eur"], errors="coerce")
+    pop["market_value_m"] = pop["market_value_eur"] / 1e6
+    pop["minutes"] = pd.to_numeric(pop["minutes"], errors="coerce")
+    pop["avg_rating"] = pd.to_numeric(pop.get("avg_rating"), errors="coerce")
+    pop["rating_pos_zscore"] = pd.to_numeric(pop.get("rating_pos_zscore"), errors="coerce")
+    if "birth_date" in pop.columns:
+        end_ts = pd.Timestamp(season_end)
+        pop["age_years"] = (end_ts - pd.to_datetime(pop["birth_date"], errors="coerce")).dt.days / 365.25
+
+    locked_ids = set(text_sample["player_id"].astype(str))
+    pop["in_locked"] = pop["player_id"].astype(str).isin(locked_ids)
+
+    # 1. Sample (n=70) vs Non-sample (n=270) distribution tests
+    rep_rows: list[dict[str, Any]] = []
+    for col in ("market_value_m", "minutes", "avg_rating", "rating_pos_zscore", "age_years"):
+        if col not in pop.columns:
+            continue
+        samp_v = pd.to_numeric(pop.loc[pop["in_locked"], col], errors="coerce").dropna()
+        rest_v = pd.to_numeric(pop.loc[~pop["in_locked"], col], errors="coerce").dropna()
+        all_v = pd.to_numeric(pop[col], errors="coerce").dropna()
+        if len(samp_v) < 3 or len(rest_v) < 3:
+            continue
+        mw_u, mw_p = stats.mannwhitneyu(samp_v, rest_v, alternative="two-sided")
+        ks_d, ks_p = stats.ks_2samp(samp_v, rest_v)
+        rep_rows.append(
+            {
+                "variable": col,
+                "sample_n": int(len(samp_v)),
+                "population_n": int(len(all_v)),
+                "non_sample_n": int(len(rest_v)),
+                "sample_mean": round(float(samp_v.mean()), 4),
+                "sample_median": round(float(samp_v.median()), 4),
+                "pop_mean": round(float(all_v.mean()), 4),
+                "pop_median": round(float(all_v.median()), 4),
+                "mannwhitney_u": round(float(mw_u), 2),
+                "mannwhitney_p": round(float(mw_p), 4),
+                "ks_stat": round(float(ks_d), 4),
+                "ks_p": round(float(ks_p), 4),
+                "representative_at_05": bool(mw_p >= 0.05 and ks_p >= 0.05),
+            }
+        )
+    rep_df = pd.DataFrame(rep_rows)
+
+    # Chi-square test on position_group proportions (sample vs 340-player population)
+    pop_pos_counts = pop["position_group"].value_counts().reindex(positions, fill_value=0)
+    samp_pos_counts = pop.loc[pop["in_locked"], "position_group"].value_counts().reindex(positions, fill_value=0)
+    expected_pos = pop_pos_counts / pop_pos_counts.sum() * samp_pos_counts.sum()
+    if (expected_pos > 0).all():
+        chi2_stat, chi2_p = stats.chisquare(f_obs=samp_pos_counts, f_exp=expected_pos)
+        pos_chi2 = {
+            "chi2_stat": round(float(chi2_stat), 4),
+            "p_value": round(float(chi2_p), 4),
+            "note": "Stratified sampling deliberately over-samples GK (33%) to fill all 4x4 strata cells.",
+        }
+    else:
+        pos_chi2 = {}
+
+    # 2. Population club distribution (all 20 clubs)
+    club_rows: list[dict[str, Any]] = []
+    for club in clubs:
+        sub = pop[pop["club"] == club]
+        rated = sub[sub["avg_rating"].notna()]
+        samp_sub = sub[sub["in_locked"]]
+        club_rows.append(
+            {
+                "club": club,
+                "n_pop_players": int(len(sub)),
+                "n_pop_rated": int(len(rated)),
+                "n_sample_players": int(len(samp_sub)),
+                "sample_share_pct": round(len(samp_sub) / len(sub) * 100.0, 2) if len(sub) else 0.0,
+                "pop_mv_median_m": _round_stat(sub["market_value_m"].median(), 2),
+                "pop_mv_mean_m": _round_stat(sub["market_value_m"].mean(), 2),
+                "pop_rating_mean": _round_stat(rated["avg_rating"].mean(), 3) if len(rated) else np.nan,
+                "pop_above_median_pct": round(float((rated["rating_above_median"] == True).mean() * 100.0), 2)  # noqa: E712
+                if len(rated)
+                else np.nan,
+            }
+        )
+    pop_club_df = pd.DataFrame(club_rows).sort_values(["n_pop_players", "club"], ascending=[False, True]).reset_index(drop=True)
+
+    # 3. Population-wide numeric correlations (n=288 rated) & per-position Market Value vs Rating
+    rated_pop = pop[pop["avg_rating"].notna()].copy()
+    pop_pairs = [
+        ("market_value_m", "avg_rating"),
+        ("market_value_m", "rating_pos_zscore"),
+        ("value_pos_percentile", "rating_pos_zscore"),
+        ("minutes", "avg_rating"),
+        ("minutes", "market_value_m"),
+        ("age_years", "market_value_m"),
+        ("age_years", "avg_rating"),
+        ("xg_per90", "avg_rating"),
+        ("xa_per90", "avg_rating"),
+        ("tackles_per90", "avg_rating"),
+        ("interceptions_per90", "avg_rating"),
+        ("accurate_pass_per90", "avg_rating"),
+        ("saves_per90", "avg_rating"),
+    ]
+    pop_corr_all = pairwise_correlations(rated_pop, pop_pairs, f"population_rated_n={len(rated_pop)}")
+    pos_corr_frames = [pop_corr_all]
+    for pos in positions:
+        sub_p = rated_pop[rated_pop["position_group"] == pos]
+        pos_corr_frames.append(
+            pairwise_correlations(sub_p, [("market_value_m", "avg_rating"), ("minutes", "avg_rating")], f"population_{pos}_n={len(sub_p)}")
+        )
+    pop_corr_df = pd.concat(pos_corr_frames, ignore_index=True)
+
+    mv_rt_row = pop_corr_all[(pop_corr_all["var_x"] == "market_value_m") & (pop_corr_all["var_y"] == "avg_rating")]
+    mv_z_row = pop_corr_all[(pop_corr_all["var_x"] == "market_value_m") & (pop_corr_all["var_y"] == "rating_pos_zscore")]
+    pop_insights = {
+        "population_total": int(len(pop)),
+        "population_rated": int(len(rated_pop)),
+        "population_unrated": int(len(pop) - len(rated_pop)),
+        "population_above_median_n": int((rated_pop["rating_above_median"] == True).sum()),  # noqa: E712
+        "population_at_or_below_median_n": int((rated_pop["rating_above_median"] == False).sum()),  # noqa: E712
+        "position_chi2_test": pos_chi2,
+        "pop_mv_vs_avg_rating": {
+            "n": int(mv_rt_row.iloc[0]["n"]),
+            "spearman_rho": float(mv_rt_row.iloc[0]["spearman_rho"]),
+            "p_value": float(mv_rt_row.iloc[0]["spearman_p"]),
+        }
+        if not mv_rt_row.empty
+        else {},
+        "pop_mv_vs_rating_z": {
+            "n": int(mv_z_row.iloc[0]["n"]),
+            "spearman_rho": float(mv_z_row.iloc[0]["spearman_rho"]),
+            "p_value": float(mv_z_row.iloc[0]["spearman_p"]),
+        }
+        if not mv_z_row.empty
+        else {},
+        "representativeness_tests": rep_df.to_dict("records"),
+    }
+    return rep_df, pop_club_df, pop_corr_df, pop_insights
+
+
+def quote_length_and_source_stats(
+    quotes_df: pd.DataFrame,
+    aspect_sentences_df: pd.DataFrame,
+    *,
+    is_full_corpus: bool = False,
+) -> pd.DataFrame:
+    """Text length and sentiment summary by source for untruncated aspect sentences and all/curated sentences."""
+    rows: list[dict[str, Any]] = []
+    main_scope = "all_valid_sentences_100pct_complete" if is_full_corpus else "curated_quotes_top25_per_player"
     for scope_name, frame in [
         ("aspect_bearing_100pct_complete", aspect_sentences_df),
-        ("curated_quotes_top25_per_player", quotes_df),
+        (main_scope, quotes_df),
     ]:
         if frame.empty:
             continue
@@ -561,12 +784,14 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
     suff_texts = int(cls_cfg.get("sensitivity_min_texts", int(cfg["scoring"]["limited_texts_max"]) + 1))
 
     # Pillar A — Dataset Profiling
+    dataset_inv_df = build_dataset_inventory(ws)
     schema_df = profile_schema(df)
     key_numeric_cols = [
         "market_value_m",
         "value_pos_percentile",
         "minutes",
         "age_years",
+        "avg_rating",
         "n_texts",
         "reddit_count",
         "youtube_count",
@@ -574,6 +799,13 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         "reddit_share",
         "youtube_share",
         "sentences_per_comment",
+        "all_sent_mean",
+        "all_sent_std",
+        "all_pos_ratio",
+        "all_neg_ratio",
+        "all_pos_neg_balance",
+        "all_avg_word_count",
+        "mean_link_confidence",
         "text_quality_score",
         "player_aspect_weighted_mean",
         "aspect_sent_mean",
@@ -626,9 +858,16 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         else 0,
     }
 
-    # Pillar B — Player & Market Value Analysis
+    # Pillar B — Player & Market Value Analysis (+ Full 340-player population representativeness)
     pos_comp_df = position_comparison(df, positions)
     club_dist_df = club_distribution(df, clubs)
+    pop_rep_df, pop_club_df, pop_corr_df, pop_insights = population_representativeness_analysis(
+        ws.metrics_df,
+        ws.text_sample,
+        clubs,
+        positions,
+        str(cfg["league"]["season_end"]),
+    )
     strat_matrix_df = (
         df.groupby(["position_group", "price_quartile"])
         .size()
@@ -670,7 +909,10 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
 
     # Pillar C — Text & NLP Analysis
     evidence_bias_df = evidence_bias_summary(df)
-    text_length_df = quote_length_and_source_stats(ws.quotes_df, ws.aspect_sentences_df)
+    is_full_corpus = not bool(ws.corpus_meta.get("quotes_non_aspect_truncated", True))
+    text_length_df = quote_length_and_source_stats(
+        ws.quotes_df, ws.aspect_sentences_df, is_full_corpus=is_full_corpus
+    )
 
     # Quota censoring statistics
     reddit_quota = int(cfg["text_sources"]["reddit"]["max_texts_per_player"])
@@ -686,18 +928,35 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         "players_with_zero_youtube_sentences": int((df["youtube_count"] == 0).sum()),
     }
 
-    # Reddit vs YouTube quote length Mann-Whitney U test
+    # Reddit vs YouTube sentence length AND sentiment Mann-Whitney U tests
     source_length_test: dict[str, Any] = {}
+    source_sentiment_test: dict[str, Any] = {}
     if not ws.quotes_df.empty:
         r_len = ws.quotes_df.loc[ws.quotes_df["source_label"] == "Reddit", "word_count"].to_numpy()
         y_len = ws.quotes_df.loc[ws.quotes_df["source_label"] == "YouTube", "word_count"].to_numpy()
         if len(r_len) >= 2 and len(y_len) >= 2:
             u_stat, u_p = stats.mannwhitneyu(r_len, y_len, alternative="two-sided")
             source_length_test = {
+                "scope": "all_sentences" if is_full_corpus else "curated_quotes",
+                "reddit_n": int(len(r_len)),
+                "youtube_n": int(len(y_len)),
                 "reddit_word_median": float(np.median(r_len)),
                 "youtube_word_median": float(np.median(y_len)),
                 "mannwhitney_u": round(float(u_stat), 2),
                 "p_value": round(float(u_p), 5),
+            }
+        r_snt = ws.quotes_df.loc[ws.quotes_df["source_label"] == "Reddit", "sentiment_score"].dropna().to_numpy()
+        y_snt = ws.quotes_df.loc[ws.quotes_df["source_label"] == "YouTube", "sentiment_score"].dropna().to_numpy()
+        if len(r_snt) >= 2 and len(y_snt) >= 2:
+            us_stat, us_p = stats.mannwhitneyu(r_snt, y_snt, alternative="two-sided")
+            source_sentiment_test = {
+                "scope": "all_sentences" if is_full_corpus else "curated_quotes",
+                "reddit_mean": round(float(np.mean(r_snt)), 4),
+                "youtube_mean": round(float(np.mean(y_snt)), 4),
+                "reddit_median": round(float(np.median(r_snt)), 4),
+                "youtube_median": round(float(np.median(y_snt)), 4),
+                "mannwhitney_u": round(float(us_stat), 2),
+                "p_value": round(float(us_p), 5),
             }
 
     # Pillar D — Multivariate Analysis
@@ -707,11 +966,16 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         "value_pos_percentile",
         "minutes",
         "age_years",
+        "avg_rating",
         "n_texts",
         "reddit_count",
         "youtube_count",
         "total_sentences",
         "youtube_share",
+        "all_sent_mean",
+        "all_pos_neg_balance",
+        "all_avg_word_count",
+        "mean_link_confidence",
         "n_aspects_covered",
         "aspect_mention_rate",
         "player_aspect_weighted_mean",
@@ -725,6 +989,7 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
 
     key_pairs = [
         ("market_value_m", "rating_pos_zscore"),
+        ("market_value_m", "avg_rating"),
         ("value_pos_percentile", "rating_pos_zscore"),
         ("minutes", "rating_pos_zscore"),
         ("age_years", "market_value_m"),
@@ -734,7 +999,12 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         ("youtube_count", "market_value_m"),
         ("youtube_share", "market_value_m"),
         ("text_quality_score", "rating_pos_zscore"),
+        ("text_quality_score", "avg_rating"),
         ("text_quality_score", "market_value_m"),
+        ("all_sent_mean", "rating_pos_zscore"),
+        ("all_pos_neg_balance", "rating_pos_zscore"),
+        ("all_avg_word_count", "rating_pos_zscore"),
+        ("mean_link_confidence", "rating_pos_zscore"),
         ("player_aspect_weighted_mean", "rating_pos_zscore"),
         ("aspect_sent_mean", "rating_pos_zscore"),
         ("n_aspects_covered", "rating_pos_zscore"),
@@ -765,6 +1035,12 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
     binary_group_tests: list[dict[str, Any]] = []
     for col in [
         "text_quality_score",
+        "all_sent_mean",
+        "all_pos_ratio",
+        "all_neg_ratio",
+        "all_pos_neg_balance",
+        "all_avg_word_count",
+        "mean_link_confidence",
         "player_aspect_weighted_mean",
         "aspect_sent_mean",
         "aspect_pos_ratio",
@@ -848,10 +1124,13 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         "quota_censoring": quota_stats,
         "position_kruskal_tests": pos_tests,
         "source_length_test": source_length_test,
+        "source_sentiment_test": source_sentiment_test,
+        "population_analysis": pop_insights,
         "missing_clubs_in_sample": missing_clubs,
         "key_correlations_eligible": {
             "market_value_vs_rating": _lookup_rho("market_value_m", "rating_pos_zscore"),
             "tqs_vs_rating": _lookup_rho("text_quality_score", "rating_pos_zscore"),
+            "all_sent_mean_vs_rating": _lookup_rho("all_sent_mean", "rating_pos_zscore"),
             "tqs_vs_market_value": _lookup_rho("text_quality_score", "market_value_m"),
             "n_texts_vs_market_value": _lookup_rho("n_texts", "market_value_m"),
             "youtube_count_vs_market_value": _lookup_rho("youtube_count", "market_value_m"),
@@ -898,6 +1177,7 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
 
     return {
         "players_master": df,
+        "dataset_inventory": dataset_inv_df,
         "schema_profile": schema_df,
         "numeric_summary": num_stats_df,
         "categorical_summary": cat_stats_df,
@@ -908,6 +1188,9 @@ def run_eda_analytics(ws: LoadedWorkspace) -> dict[str, Any]:
         "stratification_matrix": strat_matrix_df,
         "quartile_performance": quartile_perf_df,
         "population_benchmarks": ws.population_benchmarks,
+        "population_representativeness": pop_rep_df,
+        "population_club_distribution": pop_club_df,
+        "population_correlations": pop_corr_df,
         "aspect_corpus": ws.aspect_corpus,
         "aspect_heatmap": ws.aspect_heatmap,
         "source_breakdown": ws.source_breakdown,

@@ -1669,7 +1669,7 @@ DASHBOARD_JS = """(function () {
     root.innerHTML =
       '<article class="panel-card edaml-wide">' +
         '<h2>EKSPERIMEN KLASIFIKASI SUPERVISED (TARGET: rating_above_median)</h2>' +
-        '<p class="screener-rule-note">' + escapeHtml(d.research_question || "") + ' · Nested Stratified 5-Fold CV · <code>text_quality_score</code> &amp; fitur harga/rating dikeluarkan demi mencegah data leakage.</p>' +
+        '<p class="screener-rule-note">' + escapeHtml(d.research_question || "") + ' · Mode data: <code>' + escapeHtml(d.generated_from_mode || "offline") + '</code> · Nested Stratified 5-Fold CV · <code>text_quality_score</code> &amp; fitur harga/rating dikeluarkan demi mencegah data leakage.</p>' +
         '<div class="edaml-kpi-row">' +
           '<div class="edaml-kpi"><span class="k">Sampel Eligible (≥10 komentar)</span><span class="v">' + ds.eligible_final_n + ' (' + ds.positive_above_median_n + ' pos / ' + ds.negative_at_or_below_median_n + ' neg)</span></div>' +
           '<div class="edaml-kpi"><span class="k">Dikeluarkan (&lt;NA&gt; / &lt;10)</span><span class="v">' + ds.excluded_missing_rating_na + ' &lt;NA&gt; · ' + ds.excluded_below_min_texts + ' &lt;10</span></div>' +
@@ -1704,10 +1704,13 @@ DASHBOARD_JS = """(function () {
       '<article class="panel-card edaml-wide">' +
         '<h2>GALERI VISUALISASI EDA &amp; KLASIFIKASI (HIGH-DPI)</h2>' +
         '<div class="edaml-gallery">' +
+          '<figure class="edaml-fig"><img src="../figures/eda/09_population_vs_sample_and_rating.png" alt="Populasi 340 Pemain vs Sampel 70"><figcaption>Populasi Penuh 340 Pemain (n=288 Ber-Rating): Harga Pasar vs Rating FotMob &amp; Uji Keterwakilan Sampel</figcaption></figure>' +
           '<figure class="edaml-fig"><img src="../figures/eda/06_multivariate_correlations_and_aspects.png" alt="Korelasi Multivariat dan Aspek"><figcaption>Korelasi Spearman Multivariat &amp; Kekuatan 8 Aspek terhadap Rating FotMob</figcaption></figure>' +
           '<figure class="edaml-fig"><img src="../figures/eda/07_sentiment_vs_rating_discrepancies.png" alt="Kuadran Kontras Sentimen vs Rating"><figcaption>Kuadran Sentimen vs Rating Aktual &amp; Kasus Kontras</figcaption></figure>' +
           '<figure class="edaml-fig"><img src="../figures/classification/01_model_comparison_and_overfitting.png" alt="Perbandingan Model Klasifikasi"><figcaption>Perbandingan Model Nested 5-Fold CV &amp; Diagnostik Overfitting</figcaption></figure>' +
           '<figure class="edaml-fig"><img src="../figures/classification/02_confusion_matrices.png" alt="Confusion Matrices"><figcaption>Out-of-Fold Confusion Matrix per Model</figcaption></figure>' +
+          '<figure class="edaml-fig"><img src="../figures/classification/03_feature_importance.png" alt="Feature Importance"><figcaption>Interpretasi Fitur Teratas (Logistic Regression &amp; Permutation Importance)</figcaption></figure>' +
+          '<figure class="edaml-fig"><img src="../figures/classification/04_ablation_and_sensitivity.png" alt="Ablasi dan Sensitivitas"><figcaption>Uji Ablasi Fitur (Sentimen Murni vs Volume) &amp; Sensitivitas Kecukupan Bukti</figcaption></figure>' +
         '</div>' +
       '</article>';
   }

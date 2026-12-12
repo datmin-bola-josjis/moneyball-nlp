@@ -69,7 +69,8 @@ def test_eda_pipeline_writes_tables_json_and_figures(tmp_path: Path) -> None:
         prefer_snapshot=True,
     )
     assert len(res["csvs"]) >= 20
-    assert len(res["figures"]) == 8
+    expected_figs = 9 if res["workspace"].metrics_df is not None else 8
+    assert len(res["figures"]) == expected_figs
     for p in res["figures"]:
         assert p.exists() and p.stat().st_size > 1000
 
@@ -221,3 +222,35 @@ def test_load_workspace_processed_parquet_mode(tmp_path: Path) -> None:
     assert "all_sent_mean" in ws.players_master.columns
     eda = run_eda_analytics(ws)
     assert not eda["schema_profile"].empty
+
+
+def test_processed_parquet_full_population_and_live_labels() -> None:
+    """When full team parquets are present locally, verify 340-player EDA and live 136/136 eval."""
+    from src.config import ROOT
+
+    needed = [
+        ROOT / "data/processed/metrics_numeric.parquet",
+        ROOT / "data/processed/texts_deduped.parquet",
+        ROOT / "data/processed/texts_linked.parquet",
+        ROOT / "data/processed/text_analysis.parquet",
+        ROOT / "data/processed/player_summary.parquet",
+    ]
+    if not all(p.exists() for p in needed):
+        pytest.skip("Optional gitignored team processed parquets absent on clean clone")
+
+    ws = load_workspace(prefer_snapshot=False)
+    assert ws.mode == "processed_parquet"
+    assert ws.metrics_df is not None and len(ws.metrics_df) == 340
+    assert ws.population_df is not None and len(ws.population_df) == 340
+    assert ws.consistency_audit["units"]["comments_n_texts_sum"] == 4334
+    assert ws.players_master.loc[ws.players_master["undervalued_flag"], "name_canonical"].tolist() == [
+        "Rodrigo Bentancur"
+    ]
+    assert ws.corpus_meta["manual_eval"]["entity_linking_precision"] == pytest.approx(0.98, abs=1e-4)
+    assert ws.corpus_meta["manual_eval"]["vader_accuracy"] == pytest.approx(0.5204, abs=1e-3)
+
+    eda = run_eda_analytics(ws)
+    assert not eda["dataset_inventory"].empty
+    assert not eda["population_representativeness"].empty
+    assert eda["population_representativeness"]["representative_at_05"].all()
+    assert not eda["population_correlations"].empty

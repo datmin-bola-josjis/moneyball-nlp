@@ -341,7 +341,9 @@ def plot_04_text_volume_censoring_and_sources(ws: LoadedWorkspace, eda: dict[str
         ax.set_ylabel("Density")
         p_txt = eda["insights"].get("source_length_test", {}).get("p_value")
         p_str = (", MW p<0.0001" if p_txt < 0.0001 else f", MW p={p_txt:.4f}") if p_txt is not None else ""
-        ax.set_title(f"C3. Sentence Length (n={len(q)} Quotes{p_str})")
+        is_full = not bool(ws.corpus_meta.get("quotes_non_aspect_truncated", True))
+        unit_lbl = "Sentences" if is_full else "Quotes"
+        ax.set_title(f"C3. Sentence Length (n={len(q):,} {unit_lbl}{p_str})")
         ax.legend(loc="upper right", frameon=True, fontsize=8)
 
     fig.suptitle("Pillar C — Text Volume Censoring, Source Composition, and Sentence Length Characteristics", y=1.03)
@@ -358,7 +360,7 @@ def plot_05_sentiment_and_aspects(ws: LoadedWorkspace, eda: dict[str, Any], out_
 
     fig, axes = plt.subplots(1, 3, figsize=(16.2, 5.0))
 
-    # Panel 1: Full-corpus sentiment vs untruncated aspect sentences vs curated quotes
+    # Panel 1: Sentiment polarity breakdown (by source in full-corpus mode, or quote-bias check in snapshot mode)
     ax = axes[0]
     labels = ["Positive", "Neutral", "Negative"]
     full_tot = sum(nlp_counts.values()) or 1
@@ -366,21 +368,39 @@ def plot_05_sentiment_and_aspects(ws: LoadedWorkspace, eda: dict[str, Any], out_
     asp_s = ws.aspect_sentences_df
     asp_pct = [float((asp_s["sentiment_label"] == k).mean() * 100.0) if not asp_s.empty else 0.0 for k in ("positive", "neutral", "negative")]
     q_s = ws.quotes_df
-    q_pct = [float((q_s["sentiment_label"] == k).mean() * 100.0) if not q_s.empty else 0.0 for k in ("positive", "neutral", "negative")]
+    is_full = not bool(ws.corpus_meta.get("quotes_non_aspect_truncated", True))
 
     x = np.arange(3)
-    w = 0.26
-    ax.bar(x - w, full_pct, width=w, color=PALETTE["navy"], label=f"Full Corpus (n={full_tot:,})")
-    ax.bar(x, asp_pct, width=w, color=PALETTE["teal"], label=f"Aspect Sentences (n={len(asp_s)})")
-    ax.bar(x + w, q_pct, width=w, color=PALETTE["amber"], alpha=0.85, label=f"Curated Quotes (n={len(q_s):,})")
-    for i in range(3):
-        ax.text(i - w, full_pct[i] + 1.0, f"{full_pct[i]:.1f}%", ha="center", fontsize=7.4)
-        ax.text(i, asp_pct[i] + 1.0, f"{asp_pct[i]:.1f}%", ha="center", fontsize=7.4)
-        ax.text(i + w, q_pct[i] + 1.0, f"{q_pct[i]:.1f}%", ha="center", fontsize=7.4)
+    if is_full and not q_s.empty:
+        red_s = q_s[q_s["source_label"] == "Reddit"]
+        yt_s = q_s[q_s["source_label"] == "YouTube"]
+        red_pct = [float((red_s["sentiment_label"] == k).mean() * 100.0) if not red_s.empty else 0.0 for k in ("positive", "neutral", "negative")]
+        yt_pct = [float((yt_s["sentiment_label"] == k).mean() * 100.0) if not yt_s.empty else 0.0 for k in ("positive", "neutral", "negative")]
+        w = 0.25
+        ax.bar(x - w, red_pct, width=w, color=PALETTE["amber"], label=f"Reddit (n={len(red_s):,})")
+        ax.bar(x, yt_pct, width=w, color=PALETTE["teal"], label=f"YouTube (n={len(yt_s):,})")
+        ax.bar(x + w, asp_pct, width=w, color=PALETTE["navy"], label=f"Aspect-Bearing (n={len(asp_s)})")
+        for i in range(3):
+            ax.text(i - w, red_pct[i] + 1.0, f"{red_pct[i]:.1f}%", ha="center", fontsize=7.2)
+            ax.text(i, yt_pct[i] + 1.0, f"{yt_pct[i]:.1f}%", ha="center", fontsize=7.2)
+            ax.text(i + w, asp_pct[i] + 1.0, f"{asp_pct[i]:.1f}%", ha="center", fontsize=7.2)
+        sent_p = eda["insights"].get("source_sentiment_test", {}).get("p_value")
+        p_note = ("MW p<0.0001" if sent_p < 0.0001 else f"MW p={sent_p:.4f}") if sent_p is not None else ""
+        ax.set_title(f"C4. VADER Polarity: Reddit vs YouTube vs Aspect ({p_note})")
+    else:
+        q_pct = [float((q_s["sentiment_label"] == k).mean() * 100.0) if not q_s.empty else 0.0 for k in ("positive", "neutral", "negative")]
+        w = 0.26
+        ax.bar(x - w, full_pct, width=w, color=PALETTE["navy"], label=f"Full Corpus (n={full_tot:,})")
+        ax.bar(x, asp_pct, width=w, color=PALETTE["teal"], label=f"Aspect Sentences (n={len(asp_s)})")
+        ax.bar(x + w, q_pct, width=w, color=PALETTE["amber"], alpha=0.85, label=f"Curated Quotes (n={len(q_s):,})")
+        for i in range(3):
+            ax.text(i - w, full_pct[i] + 1.0, f"{full_pct[i]:.1f}%", ha="center", fontsize=7.4)
+            ax.text(i, asp_pct[i] + 1.0, f"{asp_pct[i]:.1f}%", ha="center", fontsize=7.4)
+            ax.text(i + w, q_pct[i] + 1.0, f"{q_pct[i]:.1f}%", ha="center", fontsize=7.4)
+        ax.set_title("C4. Sentiment Distribution & Quote Selection Bias")
     ax.set_xticks(x, labels)
     ax.set_ylim(0, 82)
     ax.set_ylabel("Share of Sentences (%)")
-    ax.set_title("C4. Sentiment Distribution & Quote Selection Bias")
     ax.legend(loc="upper right", fontsize=7.5, frameon=True)
     ax.grid(axis="x", visible=False)
 
@@ -389,8 +409,8 @@ def plot_05_sentiment_and_aspects(ws: LoadedWorkspace, eda: dict[str, Any], out_
     y = np.arange(len(asp_df))
     bars = ax.barh(y, asp_df["mention_count"], color=PALETTE["teal"], alpha=0.88)
     ax.set_yticks(y, asp_df["aspect"])
-    ax.set_xlim(0, max(asp_df["mention_count"]) * 1.42)
-    ax.set_xlabel("Matched Sentences (Total Mentions = 657)")
+    ax.set_xlim(0, max(asp_df["mention_count"]) * 1.44)
+    ax.set_xlabel(f"Matched Sentences (Total Mentions = {int(asp_df['mention_count'].sum()):,})")
     ax.set_title("C5. 8-Aspect Coverage & Mean VADER")
     ax.grid(axis="y", visible=False)
     for bar, r in zip(bars, asp_df.itertuples()):
@@ -710,9 +730,122 @@ def plot_08_vader_limitations_and_volume_bias(ws: LoadedWorkspace, eda: dict[str
     return _save(fig, out_dir / "08_vader_limitations_and_popularity_bias.png")
 
 
+def plot_09_population_vs_sample_and_rating(ws: LoadedWorkspace, eda: dict[str, Any], out_dir: Path) -> Path | None:
+    """Pillar B (Full 340-Player Population): Market Value vs FotMob Rating & Sample Representativeness."""
+    if ws.metrics_df is None or ws.metrics_df.empty:
+        return None
+    _apply_style()
+    pop = ws.metrics_df.copy()
+    pop["market_value_m"] = pd.to_numeric(pop["market_value_eur"], errors="coerce") / 1e6
+    pop["avg_rating"] = pd.to_numeric(pop["avg_rating"], errors="coerce")
+    pop["minutes"] = pd.to_numeric(pop["minutes"], errors="coerce")
+    locked_ids = set(ws.text_sample["player_id"].astype(str))
+    pop["in_locked"] = pop["player_id"].astype(str).isin(locked_ids)
+
+    fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.4), gridspec_kw={"width_ratios": [1.3, 1.0]})
+
+    # Panel 1: All 288 rated Premier League players — Market Value vs Actual FotMob Rating
+    ax = axes[0]
+    rated = pop[pop["avg_rating"].notna()].copy()
+    non_samp = rated[~rated["in_locked"]]
+    samp = rated[rated["in_locked"]]
+    ax.scatter(
+        non_samp["market_value_m"],
+        non_samp["avg_rating"],
+        c=PALETTE["muted"],
+        s=34,
+        alpha=0.55,
+        edgecolors="white",
+        linewidth=0.4,
+        label=f"Non-Sample PL Rated (n={len(non_samp)})",
+    )
+    ax.scatter(
+        samp["market_value_m"],
+        samp["avg_rating"],
+        c=PALETTE["teal"],
+        s=52,
+        alpha=0.9,
+        edgecolors="#0F172A",
+        linewidth=0.6,
+        label=f"Locked Sample Rated (n={len(samp)})",
+    )
+    # Highlight validated undervalued player (Rodrigo Bentancur)
+    uv_ids = set(eda["players_master"].loc[eda["players_master"]["undervalued_flag"].astype(bool), "player_id"].astype(str))
+    uv_pop = rated[rated["player_id"].astype(str).isin(uv_ids)]
+    if not uv_pop.empty:
+        ax.scatter(
+            uv_pop["market_value_m"],
+            uv_pop["avg_rating"],
+            s=190,
+            facecolors="none",
+            edgecolors=PALETTE["crimson"],
+            linewidth=2.2,
+            label="Validated Undervalued (Stage E)",
+        )
+        for r in uv_pop.itertuples():
+            ax.annotate(
+                f"{r.name_canonical}\n(€{r.market_value_m:.1f}M, {r.avg_rating:.2f})",
+                (r.market_value_m, r.avg_rating),
+                xytext=(-90, 26),
+                textcoords="offset points",
+                fontsize=7.8,
+                fontweight="bold",
+                arrowprops={"arrowstyle": "->", "color": PALETTE["crimson"], "lw": 1.0},
+                bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": PALETTE["crimson"], "alpha": 0.92},
+            )
+    logx = np.log10(rated["market_value_m"].clip(lower=0.5))
+    slope, intercept = np.polyfit(logx, rated["avg_rating"], 1)
+    xs = np.linspace(rated["market_value_m"].min(), rated["market_value_m"].max(), 120)
+    ax.plot(xs, slope * np.log10(xs) + intercept, color=PALETTE["navy"], linestyle="--", linewidth=1.6, label="Population Log-Linear Fit")
+    ax.set_xscale("log")
+    ax.set_xlabel("FotMob Market Value (€ Millions, log scale)")
+    ax.set_ylabel("FotMob Season Average Rating")
+    pop_mv_rt = eda["insights"].get("population_analysis", {}).get("pop_mv_vs_avg_rating", {})
+    rho_p = pop_mv_rt.get("spearman_rho", float("nan"))
+    p_p = pop_mv_rt.get("p_value", float("nan"))
+    p_lbl = "p<0.0001" if pd.notna(p_p) and p_p < 0.0001 else f"p={p_p:.4f}"
+    ax.set_title(f"B7. Full PL Population (n={len(rated)} Rated): Market Value vs Rating (ρ={rho_p:+.2f}, {p_lbl})")
+    ax.legend(loc="lower right", frameon=True, fontsize=7.8)
+
+    # Panel 2: Sample vs Population Representativeness (Normalized Quantile / KS & MW p-values)
+    ax = axes[1]
+    rep_df = eda["population_representativeness"]
+    if not rep_df.empty:
+        vars_order = ["market_value_m", "minutes", "avg_rating", "rating_pos_zscore", "age_years"]
+        rep_sub = rep_df.set_index("variable").reindex([v for v in vars_order if v in rep_df["variable"].values]).reset_index()
+        nice = {
+            "market_value_m": "Market Value (€M)",
+            "minutes": "Minutes Played",
+            "avg_rating": "FotMob Avg Rating",
+            "rating_pos_zscore": "Rating Z-Score",
+            "age_years": "Age (Years)",
+        }
+        y = np.arange(len(rep_sub))
+        w = 0.34
+        mw_ps = rep_sub["mannwhitney_p"].to_numpy()
+        ks_ps = rep_sub["ks_p"].to_numpy()
+        ax.barh(y - w / 2, mw_ps, height=w, color=PALETTE["navy"], alpha=0.88, label="Mann-Whitney U p-value")
+        ax.barh(y + w / 2, ks_ps, height=w, color=PALETTE["teal"], alpha=0.88, label="2-Sample KS p-value")
+        ax.axvline(0.05, color=PALETTE["crimson"], linestyle="--", linewidth=1.4, label="α = 0.05 (No Bias Threshold)")
+        ax.set_yticks(y, [nice.get(v, v) for v in rep_sub["variable"]])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1.15)
+        ax.set_xlabel("Two-Sided Test p-value (Sample n=70 vs Non-Sample n=270)")
+        ax.set_title("B8. Formal Representativeness Tests (Higher p = Closer Match)")
+        ax.grid(axis="y", visible=False)
+        for i, (mp, kp) in enumerate(zip(mw_ps, ks_ps)):
+            ax.text(mp + 0.02, i - w / 2, f"{mp:.3f}", va="center", fontsize=7.8)
+            ax.text(kp + 0.02, i + w / 2, f"{kp:.3f}", va="center", fontsize=7.8)
+        ax.legend(loc="lower right", frameon=True, fontsize=7.8)
+
+    fig.suptitle("Pillar B (Full 340-Player Population) — Price vs Actual Rating and Sample Representativeness Audit", y=1.02)
+    fig.tight_layout()
+    return _save(fig, out_dir / "09_population_vs_sample_and_rating.png")
+
+
 def generate_all_eda_plots(ws: LoadedWorkspace, eda: dict[str, Any], out_dir: Path) -> list[Path]:
-    """Generate all 8 high-DPI EDA figures and return their file paths."""
-    return [
+    """Generate all high-DPI EDA figures (8 core + 9th full-population chart when metrics_numeric is present)."""
+    paths = [
         plot_01_profiling_missingness_and_target(eda, out_dir),
         plot_02_club_and_representativeness(eda, out_dir),
         plot_03_market_value_and_rating(eda, out_dir),
@@ -722,3 +855,7 @@ def generate_all_eda_plots(ws: LoadedWorkspace, eda: dict[str, Any], out_dir: Pa
         plot_07_sentiment_vs_rating_discrepancies(eda, out_dir),
         plot_08_vader_limitations_and_volume_bias(ws, eda, out_dir),
     ]
+    p9 = plot_09_population_vs_sample_and_rating(ws, eda, out_dir)
+    if p9 is not None:
+        paths.append(p9)
+    return paths

@@ -29,6 +29,15 @@ from src.eda.loader import LoadedWorkspace
 DEFAULT_FORBIDDEN_FEATURES: frozenset[str] = frozenset(
     {
         "avg_rating",
+        "goals",
+        "xg",
+        "xa",
+        "xg_per90",
+        "xa_per90",
+        "tackles_per90",
+        "interceptions_per90",
+        "accurate_pass_per90",
+        "saves_per90",
         "rating_pos_zscore",
         "rating_pos_percentile",
         "rating_pos_rank",
@@ -54,6 +63,7 @@ DEFAULT_FORBIDDEN_FEATURES: frozenset[str] = frozenset(
         "nationality",
         "birth_date",
         "minutes",
+        "age_years",
         "market_value_date",
         "in_text_sample",
         "stratum",
@@ -62,12 +72,14 @@ DEFAULT_FORBIDDEN_FEATURES: frozenset[str] = frozenset(
         "text_quality_percentile",
         "score_ci_low",
         "score_ci_high",
+        "n_eff",
         "buzz_percentile",
         "buzz_censored",
         "evidence_level",
         "top_aspects",
         "matched_aspects",
         "dominant_sentiment",
+        "mean_engagement",
     }
 )
 
@@ -79,6 +91,7 @@ METADATA_COLUMNS: tuple[str, ...] = (
     "evidence_level",
     "price_quartile",
     "market_value_m",
+    "avg_rating",
     "rating_pos_zscore",
     "text_quality_score",
     "top_aspects",
@@ -171,7 +184,14 @@ def build_classification_dataset(
     # If full processed parquets provided exact all-sentence stats, include them cleanly too.
     sentiment_cols = list(SENTIMENT_SUMMARY_FEATURES)
     if ws.mode == "processed_parquet":
-        for extra in ("all_sent_mean", "all_pos_ratio", "all_neu_ratio", "all_neg_ratio", "all_avg_word_count"):
+        for extra in (
+            "all_sent_mean",
+            "all_sent_std",
+            "all_pos_ratio",
+            "all_neu_ratio",
+            "all_neg_ratio",
+            "all_avg_word_count",
+        ):
             if extra in eligible.columns:
                 sentiment_cols.append(extra)
 

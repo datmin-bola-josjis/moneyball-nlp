@@ -1,0 +1,6 @@
+variable,sample_n,population_n,non_sample_n,sample_mean,sample_median,pop_mean,pop_median,mannwhitney_u,mannwhitney_p,ks_stat,ks_p,representative_at_05
+market_value_m,70,340,270,30.5237,26.5325,33.5317,27.8098,8614.0,0.2543,0.1048,0.5371,True
+minutes,70,340,270,2134.1286,2080.5,2034.5147,1913.5,10355.0,0.2171,0.1212,0.3566,True
+avg_rating,60,288,228,6.8973,6.87,6.9093,6.91,6442.0,0.4886,0.0886,0.816,True
+rating_pos_zscore,60,288,228,-0.0384,-0.2291,-0.0,-0.0525,6471.5,0.5214,0.1518,0.2015,True
+age_years,70,340,270,27.3389,26.8077,26.9282,26.5914,9800.5,0.6329,0.1074,0.5055,True

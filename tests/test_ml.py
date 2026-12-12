@@ -178,3 +178,26 @@ def test_reusable_pipeline_joblib_roundtrip_and_five_tracks(tmp_path: Path) -> N
     assert tracks["track_2_entity_linking"]["precision"] == pytest.approx(0.98)
     assert tracks["track_3_vader_sentiment"]["accuracy"] == pytest.approx(0.52)
     assert tracks["track_4_supervised_classification"]["text_quality_score_excluded_for_leakage_safety"] is True
+
+
+def test_processed_parquet_features_and_numeric_validator_guard() -> None:
+    """When full processed parquets are present, verify full-sentence features and strict validator ban."""
+    from src.config import ROOT
+
+    if not (ROOT / "data/processed/metrics_numeric.parquet").exists() or not (
+        ROOT / "data/processed/text_analysis.parquet"
+    ).exists():
+        pytest.skip("Optional gitignored team processed parquets absent on clean clone")
+
+    ws = load_workspace(prefer_snapshot=False)
+    ds = build_classification_dataset(ws, min_texts=10)
+    assert ds.excluded_counts["eligible_final_n"] == 55
+    assert ds.excluded_counts["positive_above_median_n"] == 23
+    assert ds.excluded_counts["negative_at_or_below_median_n"] == 32
+    for expected in ("all_sent_mean", "all_sent_std", "all_pos_ratio", "all_neg_ratio", "all_avg_word_count"):
+        assert expected in ds.feature_columns
+
+    for forbidden_validator in ("avg_rating", "goals", "xg_per90", "xa_per90", "tackles_per90", "saves_per90", "n_eff"):
+        assert forbidden_validator not in ds.feature_columns
+        with pytest.raises(ValueError, match="forbidden feature"):
+            assert_no_forbidden_features(["all_sent_mean", forbidden_validator], ws.cfg)

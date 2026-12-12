@@ -61,6 +61,7 @@ def run_eda_pipeline(
     eda = run_eda_analytics(ws)
 
     csv_exports: dict[str, pd.DataFrame] = {
+        "dataset_inventory.csv": eda["dataset_inventory"],
         "schema_profile.csv": eda["schema_profile"],
         "numeric_summary.csv": eda["numeric_summary"],
         "categorical_summary.csv": eda["categorical_summary"],
@@ -71,6 +72,9 @@ def run_eda_pipeline(
         "stratification_matrix.csv": eda["stratification_matrix"].reset_index(),
         "quartile_performance.csv": eda["quartile_performance"],
         "population_benchmarks.csv": eda["population_benchmarks"],
+        "population_representativeness.csv": eda["population_representativeness"],
+        "population_club_distribution.csv": eda["population_club_distribution"],
+        "population_correlations.csv": eda["population_correlations"],
         "aspect_corpus.csv": eda["aspect_corpus"],
         "aspect_heatmap.csv": eda["aspect_heatmap"].reset_index(),
         "source_breakdown.csv": eda["source_breakdown"],
