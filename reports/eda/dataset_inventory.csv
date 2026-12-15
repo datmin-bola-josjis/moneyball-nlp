@@ -1,8 +1,8 @@
 dataset,unit_of_analysis,n_rows,n_cols,missing_cells_pct,duplicate_key_rows,unique_player_ids,overlap_with_locked_70,overlap_with_pop_340
 metrics_numeric.parquet,player (full PL population),340,32,8.31,0,340,70,340
 text_sample.parquet (locked),player (stratified sample),70,17,0.0,0,70,70,70
-texts_deduped.parquet / 1_raw_data.csv,comment + sentence (Stage B/C),8955,17,12.04,0,70,70,70
-texts_linked (post-unify resolved),comment + sentence (Stage C),8442,21,12.62,0,70,70,70
-text_analysis (post-unify resolved),sentence x aspect (Stage D),4205,23,14.13,0,70,70,70
-sentences_unique (quotes_df),sentence (unique),4108,28,11.76,0,70,70,70
-players_master (EDA table),player (enriched sample),70,116,8.13,0,70,70,70
+texts_deduped.parquet / 1_raw_data.csv,comment + sentence (Stage B/C),8979,17,12.02,0,70,70,70
+texts_linked (post-unify resolved),comment + sentence (Stage C),8466,21,12.6,0,70,70,70
+text_analysis (post-unify resolved),sentence x aspect (Stage D),4229,22,14.76,0,70,70,70
+sentences_unique (quotes_df),sentence (unique),4132,28,15.33,0,70,70,70
+players_master (EDA table),player (enriched sample),70,116,8.99,0,70,70,70

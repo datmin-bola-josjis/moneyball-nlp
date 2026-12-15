@@ -1626,10 +1626,16 @@ DASHBOARD_JS = """(function () {
 
     const modelRows = models.map(m => {
       const cls = m.is_baseline ? ' style="opacity:0.78"' : (m.model === best.key ? ' style="background:rgba(255,176,32,0.09)"' : "");
+      const ciTxt = (m.oof_macro_f1_ci_low != null && m.oof_macro_f1_ci_high != null)
+        ? ' <span class="muted">[' + Number(m.oof_macro_f1_ci_low).toFixed(2) + ', ' + Number(m.oof_macro_f1_ci_high).toFixed(2) + ']</span>'
+        : "";
+      const pTxt = (m.p_vs_dummy_stratified != null && !isNaN(Number(m.p_vs_dummy_stratified)))
+        ? ' <span class="muted">(p=' + Number(m.p_vs_dummy_stratified).toFixed(3) + ')</span>'
+        : "";
       return (
         '<tr' + cls + '>' +
           '<td><strong>' + escapeHtml(m.model_label) + '</strong>' + (m.model === best.key ? ' <span class="cmd-tag">TERBAIK</span>' : "") + '</td>' +
-          '<td class="num-col num"><strong>' + Number(m.oof_macro_f1).toFixed(3) + '</strong></td>' +
+          '<td class="num-col num"><strong>' + Number(m.oof_macro_f1).toFixed(3) + '</strong>' + ciTxt + pTxt + '</td>' +
           '<td class="num-col num">' + Number(m.oof_precision_pos).toFixed(3) + '</td>' +
           '<td class="num-col num">' + Number(m.oof_recall_pos).toFixed(3) + '</td>' +
           '<td class="num-col num">' + Number(m.oof_f1_pos).toFixed(3) + '</td>' +

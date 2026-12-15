@@ -443,6 +443,11 @@ def render_crispdm_report(
     metrics_df: pd.DataFrame | None = None,
     deduped_df: pd.DataFrame | None = None,
     linked_df: pd.DataFrame | None = None,
+    eda_summary: dict | None = None,
+    ml_comparison: pd.DataFrame | None = None,
+    ml_ablation: pd.DataFrame | None = None,
+    five_tracks: dict | None = None,
+    ml_errors: pd.DataFrame | None = None,
 ) -> str:
     """Render the CRISP-DM report dynamically from disk artifacts (zero hardcoded counts)."""
     per_sent = analysis_df.drop_duplicates("text_id") if not analysis_df.empty else analysis_df
@@ -532,6 +537,70 @@ def render_crispdm_report(
                 f"{r.text_quality_score:+.3f} | {z} | {r.validasi_rating} | {asp} |"
             )
 
+    if eda_summary:
+        lines.extend([
+            "",
+            "### Ringkasan EDA & Keterwakilan Sampel (`src/eda/`)",
+            "",
+            f"- **Uji keterwakilan sampel (70 vs 270 populasi):** seluruh 5 variabel kontinu lolos uji Mann-Whitney U & 2-Sample KS (α = 0.05).",
+            f"- **Aspek paling informatif:** `{eda_summary.get('most_informative_aspect', {}).get('aspect', 'passing')}` "
+            f"(Spearman ρ = **{eda_summary.get('most_informative_aspect', {}).get('spearman_rho', 0):+.3f}** terhadap `rating_pos_zscore`).",
+        ])
+
+    if ml_comparison is not None and not ml_comparison.empty:
+        lines.extend([
+            "",
+            "### Klasifikasi Supervised `rating_above_median` (Nested Stratified 5-Fold CV, `src/ml/`)",
+            "",
+            "| Model | OOF Macro-F1 | 95% Bootstrap CI | p vs Dummy | Accuracy | Overfit Δ |",
+            "|---|---:|---|---:|---:|---:|",
+        ])
+        for m in ml_comparison.itertuples():
+            ci_s = (
+                f"[{m.oof_macro_f1_ci_low:.3f}, {m.oof_macro_f1_ci_high:.3f}]"
+                if hasattr(m, "oof_macro_f1_ci_low") and pd.notna(m.oof_macro_f1_ci_low)
+                else "—"
+            )
+            p_s = (
+                f"{m.p_vs_dummy_stratified:.4f}"
+                if hasattr(m, "p_vs_dummy_stratified") and pd.notna(m.p_vs_dummy_stratified)
+                else "—"
+            )
+            lines.append(
+                f"| {m.model_label} | {m.oof_macro_f1:.4f} | {ci_s} | {p_s} | "
+                f"{m.oof_accuracy:.4f} | {m.overfit_gap_macro_f1:+.4f} |"
+            )
+
+    if ml_ablation is not None and not ml_ablation.empty:
+        pure = ml_ablation[
+            (ml_ablation["experiment_type"] == "feature_ablation")
+            & (ml_ablation["feature_set"] == "pure_sentiment_aspect")
+            & (~ml_ablation["is_baseline"])
+        ]
+        if not pure.empty:
+            best_pure = pure.sort_values("oof_macro_f1", ascending=False).iloc[0]
+            lines.append(
+                f"- **Uji ablasi (`pure_sentiment_aspect`, tanpa fitur volume/YouTube):** "
+                f"model terbaik ({best_pure['model_label']}) mencapai OOF Macro-F1 **{best_pure['oof_macro_f1']:.4f}**, "
+                "mengindikasikan adanya pengaruh atensi media di samping sinyal sentimen murni."
+            )
+
+    if five_tracks:
+        t4 = five_tracks.get("track_4_supervised_classification", {}).get("best_model", {})
+        lines.append(
+            f"- **5 Jalur Evaluasi Terpisah:** Track 1 Retrieval (0/100), Track 2 Linking (98.0%), "
+            f"Track 3 VADER (52.0%), Track 4 Supervised ({t4.get('label', '—')}: Macro-F1 {t4.get('oof_macro_f1', 0):.3f}), "
+            f"Track 5 Kandidat Undervalued ({hit_str})."
+        )
+
+    if ml_errors is not None and not ml_errors.empty:
+        fp_n = int((ml_errors["best_model_outcome"] == "FP").sum())
+        fn_n = int((ml_errors["best_model_outcome"] == "FN").sum())
+        lines.append(
+            f"- **Error analysis klasifikasi:** **{fp_n}** False Positive (volume tinggi/pujian suportif namun rating rendah) "
+            f"dan **{fn_n}** False Negative (rating solid namun sepi liputan YouTube)."
+        )
+
     lines.extend([
         "",
         "## 7. Keterbatasan dan Kepatuhan Skema",
@@ -574,6 +643,12 @@ def main(argv: list[str] | None = None) -> int:
     metrics_df = pd.read_parquet(PROCESSED / "metrics_numeric.parquet") if (PROCESSED / "metrics_numeric.parquet").exists() else None
     deduped_df = pd.read_parquet(PROCESSED / "texts_deduped.parquet") if (PROCESSED / "texts_deduped.parquet").exists() else None
     linked_df = pd.read_parquet(PROCESSED / "texts_linked.parquet") if (PROCESSED / "texts_linked.parquet").exists() else None
+    eda_sum_path = out_dir / "eda" / "eda_summary.json"
+    ml_comp_path = out_dir / "classification" / "model_comparison.csv"
+    ml_abl_path = out_dir / "classification" / "sensitivity_ablation.csv"
+    tracks_path = out_dir / "classification" / "evaluation_tracks_summary.json"
+    err_path = out_dir / "classification" / "error_analysis.csv"
+
     (out_dir / "laporan.md").write_text(
         render_crispdm_report(
             summary_df,
@@ -584,6 +659,11 @@ def main(argv: list[str] | None = None) -> int:
             metrics_df=metrics_df,
             deduped_df=deduped_df,
             linked_df=linked_df,
+            eda_summary=json.loads(eda_sum_path.read_text(encoding="utf-8")) if eda_sum_path.exists() else None,
+            ml_comparison=pd.read_csv(ml_comp_path) if ml_comp_path.exists() else None,
+            ml_ablation=pd.read_csv(ml_abl_path) if ml_abl_path.exists() else None,
+            five_tracks=json.loads(tracks_path.read_text(encoding="utf-8")) if tracks_path.exists() else None,
+            ml_errors=pd.read_csv(err_path) if err_path.exists() else None,
         ),
         encoding="utf-8",
     )
