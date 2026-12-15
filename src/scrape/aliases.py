@@ -16,7 +16,7 @@ from src.scrape.players import Player, club_needles
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "`": "'"})
 
-
+#regex
 _POSSESSIVE = re.compile(r"(?<=[a-z0-9])'s\b")
 # An apostrophe only survives between letters, so "N'Golo" is kept and the
 # dangling one in "Jones' pass" is dropped.

@@ -217,7 +217,7 @@ def generate_aliases(full_name: str) -> list[str]:
 
     return ordered
 
-
+#regex
 def alias_key(text: str) -> str:
     """Matching key: accent-folded, lowercase, punctuation removed.
 

@@ -1,4 +1,4 @@
-# Gambaran Besar dan Pembagian Peran
+`# Gambaran Besar dan Pembagian Peran
 
 Dokumen ini adalah versi ringkas yang dibaca semua orang di Hari 1 sebelum menyentuh kode. Untuk detail teknis, lihat [`PRD.md`](PRD.md); untuk jadwal harian, lihat [`PLAN-1WEEK.md`](PLAN-1WEEK.md).
 
